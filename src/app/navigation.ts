@@ -6,6 +6,7 @@ export const SCREEN_PATHS = [
   '/learning',
   '/atlas',
   '/quiz',
+  '/membrane',
   '/lab',
   '/results',
   '/progress',

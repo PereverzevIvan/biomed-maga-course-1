@@ -178,7 +178,7 @@ export function QuizScreen() {
     step === 'check'
       ? errors.length > 0
         ? () => openNumber(errors[0].id)
-        : () => navigate('/lab')
+        : () => navigate('/membrane')
       : allComplete
         ? openCheck
         : undefined;

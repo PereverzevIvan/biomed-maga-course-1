@@ -4,6 +4,7 @@ import { LearningScreen } from '../features/learning/LearningScreen';
 import { DetailRoute } from '../features/learning/DetailScreen';
 import { AtlasScreen } from '../features/atlas/AtlasScreen';
 import { QuizScreen } from '../features/quiz/QuizScreen';
+import { MembraneIntroScreen } from '../features/membrane-lab/MembraneIntroScreen';
 import { MembraneLabScreen } from '../features/membrane-lab/MembraneLabScreen';
 import { ResultsScreen } from '../features/results/ResultsScreen';
 import { ProgressScreen } from '../features/progress/ProgressScreen';
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="/learning/:slug" element={<DetailRoute />} />
         <Route path="/atlas" element={<AtlasScreen />} />
         <Route path="/quiz" element={<QuizScreen />} />
+        <Route path="/membrane" element={<MembraneIntroScreen />} />
         <Route path="/lab" element={<MembraneLabScreen />} />
         <Route path="/results" element={<ResultsScreen />} />
         <Route path="/progress" element={<ProgressScreen />} />
