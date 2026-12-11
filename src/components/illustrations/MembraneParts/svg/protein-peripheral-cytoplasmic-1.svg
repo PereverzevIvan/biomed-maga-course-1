@@ -1,0 +1,14 @@
+<svg width="84.0" height="57.0" viewBox="0 0 84.0 57.0" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="paint56_linear_0_1" x1="197.163" y1="308.481" x2="212.04" y2="357.109" gradientUnits="userSpaceOnUse">
+<stop stop-color="#93D8ED"/>
+<stop offset="0.6" stop-color="#54AFD4"/>
+<stop offset="1" stop-color="#338BB5"/>
+</linearGradient></defs>
+<g transform="translate(-190.0 -301.0)">
+
+<path id="Vector_278" d="M198 323C199 310 212 305 222 311C227 316 231 316 237 313C249 308 263 317 266 331C270 346 256 354 243 350C234 347 230 354 217 349C205 346 194 337 198 323Z" fill="url(#paint56_linear_0_1)" stroke-width="1.8" stroke="#337F9E"/>
+<path id="Vector_279" opacity="0.65" d="M205 322C209 313 216 315 221 319C226 325 234 323 240 320C246 318 251 322 253 326C243 322 238 333 225 329C215 326 211 322 205 327V322Z" fill="#B2E4EF"/>
+<path id="Vector_280" opacity="0.45" d="M211 340C217 344.667 223.333 345.667 230 343C240 342.333 247.333 343 252 345" stroke-width="2" stroke-linecap="round" stroke="#287FA7"/>
+
+</g>
+</svg>

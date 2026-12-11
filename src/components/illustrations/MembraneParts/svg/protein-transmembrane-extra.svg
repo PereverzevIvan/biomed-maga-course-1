@@ -1,0 +1,21 @@
+<svg width="89.0" height="235.0" viewBox="0 0 89.0 235.0" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="paint73_linear_0_1" x1="615" y1="110" x2="648.352" y2="110.974" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BBA3DB"/>
+<stop offset="0.45" stop-color="#A286C8"/>
+<stop offset="1" stop-color="#8166AD"/>
+</linearGradient><linearGradient id="paint74_linear_0_1" x1="656.087" y1="111.514" x2="690.744" y2="112.571" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BBA3DB"/>
+<stop offset="0.45" stop-color="#A286C8"/>
+<stop offset="1" stop-color="#8166AD"/>
+</linearGradient></defs>
+<g transform="translate(-608.57 -102.2)">
+
+<path id="Vector_315" d="M637.573 119.2C646.906 114.533 656.906 115.2 667.573 121.2V319.2C656.906 324.533 646.573 324.533 636.573 319.2L637.573 119.2Z" fill="#E2F2EF" stroke-width="1.5" stroke="#8266A5"/>
+<path id="Vector_316" d="M637.573 111.2C621.573 106.2 612.573 117.2 615.573 137.2C617.573 160.2 625.573 183.2 622.573 211.2C621.573 245.2 614.573 270.2 616.573 299.2C616.573 318.2 626.573 333.2 638.573 329.2C650.573 326.2 647.573 311.2 643.573 290.2C639.573 264.2 641.573 245.2 643.573 225.2C646.573 200.2 639.573 177.2 640.573 155.2C640.573 135.2 650.573 117.2 637.573 111.2Z" fill="url(#paint73_linear_0_1)" stroke-width="1.8" stroke="#785A9C"/>
+<path id="Vector_317" d="M668.573 112.2C684.573 108.2 693.573 122.2 687.573 141.2C680.573 164.2 680.573 188.2 683.573 213.2C686.573 240.2 679.573 264.2 682.573 290.2C686.573 310.2 681.573 329.2 669.573 330.2C655.573 331.2 653.573 317.2 658.573 296.2C662.573 274.2 659.573 247.2 658.573 225.2C656.573 201.2 661.573 179.2 659.573 157.2C656.573 135.2 654.573 117.2 668.573 112.2Z" fill="url(#paint74_linear_0_1)" stroke-width="1.8" stroke="#785A9C"/>
+<path id="Vector_318" opacity="0.8" d="M628.573 122.2C623.573 141.2 632.573 166.2 631.573 187.2M629.573 242.2C625.573 269.2 624.573 299.2 631.573 315.2" stroke-width="5" stroke-linecap="round" stroke="#D5C2EC"/>
+<path id="Vector_319" opacity="0.7" d="M673.573 124.2C679.573 137.2 669.573 160.2 672.573 180.2" stroke-width="4" stroke-linecap="round" stroke="#C8AFE3"/>
+<path id="Vector_320" opacity="0.45" d="M672.573 207.2C677.573 242.2 668.573 274.2 673.573 301.2" stroke-width="2.5" stroke-linecap="round" stroke="#705390"/>
+
+</g>
+</svg>

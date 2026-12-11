@@ -1,0 +1,21 @@
+<svg width="48.5" height="121.5" viewBox="0 0 48.5 121.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="paint75_linear_0_1" x1="140" y1="111" x2="156.676" y2="111.487" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BBA3DB"/>
+<stop offset="0.45" stop-color="#A286C8"/>
+<stop offset="1" stop-color="#8166AD"/>
+</linearGradient><linearGradient id="paint76_linear_0_1" x1="160.543" y1="111.757" x2="177.872" y2="112.286" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BBA3DB"/>
+<stop offset="0.45" stop-color="#A286C8"/>
+<stop offset="1" stop-color="#8166AD"/>
+</linearGradient></defs>
+<g transform="translate(-134.79 -105.1)">
+
+<path id="Vector_321" d="M151.286 115.6C155.953 113.267 160.953 113.6 166.286 116.6V215.6C160.953 218.267 155.786 218.267 150.786 215.6L151.286 115.6Z" fill="#E2F2EF" stroke-width="0.75" stroke="#8266A5"/>
+<path id="Vector_322" d="M151.286 111.6C143.286 109.1 138.786 114.6 140.286 124.6C141.286 136.1 145.286 147.6 143.786 161.6C143.286 178.6 139.786 191.1 140.786 205.6C140.786 215.1 145.786 222.6 151.786 220.6C157.786 219.1 156.286 211.6 154.286 201.1C152.286 188.1 153.286 178.6 154.286 168.6C155.786 156.1 152.286 144.6 152.786 133.6C152.786 123.6 157.786 114.6 151.286 111.6Z" fill="url(#paint75_linear_0_1)" stroke-width="0.9" stroke="#785A9C"/>
+<path id="Vector_323" d="M166.786 112.1C174.786 110.1 179.286 117.1 176.286 126.6C172.786 138.1 172.786 150.1 174.286 162.6C175.786 176.1 172.286 188.1 173.786 201.1C175.786 211.1 173.286 220.6 167.286 221.1C160.286 221.6 159.286 214.6 161.786 204.1C163.786 193.1 162.286 179.6 161.786 168.6C160.786 156.6 163.286 145.6 162.286 134.6C160.786 123.6 159.786 114.6 166.786 112.1Z" fill="url(#paint76_linear_0_1)" stroke-width="0.9" stroke="#785A9C"/>
+<path id="Vector_324" opacity="0.8" d="M146.786 117.1C144.286 126.6 148.786 139.1 148.286 149.6M147.286 177.1C145.286 190.6 144.786 205.6 148.286 213.6" stroke-width="2.5" stroke-linecap="round" stroke="#D5C2EC"/>
+<path id="Vector_325" opacity="0.7" d="M169.286 118.1C172.286 124.6 167.286 136.1 168.786 146.1" stroke-width="2" stroke-linecap="round" stroke="#C8AFE3"/>
+<path id="Vector_326" opacity="0.45" d="M168.786 159.6C171.286 177.1 166.786 193.1 169.286 206.6" stroke-width="1.25" stroke-linecap="round" stroke="#705390"/>
+
+</g>
+</svg>

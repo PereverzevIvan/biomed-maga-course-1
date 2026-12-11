@@ -1,0 +1,16 @@
+<svg width="35.0" height="98.5" viewBox="0 0 35.0 98.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="paint0_linear_0_1" x1="2.5" y1="126.5" x2="20.05" y2="153.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A3E5E6"/>
+<stop offset="0.45" stop-color="#53C1CE"/>
+<stop offset="1" stop-color="#2693AD"/>
+</linearGradient></defs>
+<g transform="translate(1.5 -122.5)">
+
+<path id="Vector_4" d="M10 150C4.00001 164 13 172 9.00001 184C5.00001 196 5.00001 201 8.00001 217M22 150C17 163 27 172 23 184C19 196 19 202 24 217" stroke-width="5" stroke-linecap="round" stroke="#C9943B"/>
+<path id="Vector_5" d="M10 150C4.00001 164 13 172 9.00001 184C5.00001 196 5.00001 201 8.00001 217M22 150C17 163 27 172 23 184C19 196 19 202 24 217" stroke-width="2.6" stroke-linecap="round" stroke="#F8D57C"/>
+<path id="Vector_6" d="M16 153.5C23.4558 153.5 29.5 147.456 29.5 140C29.5 132.544 23.4558 126.5 16 126.5C8.54416 126.5 2.5 132.544 2.5 140C2.5 147.456 8.54416 153.5 16 153.5Z" fill="url(#paint0_linear_0_1)" stroke-width="1.5" stroke="#338DA1"/>
+<path id="Vector_7" opacity="0.85" d="M7 138C7 133 11 130 16 130" stroke-width="2.2" stroke-linecap="round" stroke="#CFF5ED"/>
+<path id="Vector_8" opacity="0.55" d="M19 150C23 149.333 25.3333 147.333 26 144" stroke-width="1.2" stroke-linecap="round" stroke="#248DA6"/>
+
+</g>
+</svg>
