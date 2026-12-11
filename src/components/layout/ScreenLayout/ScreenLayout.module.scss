@@ -1,0 +1,54 @@
+@use '../../../styles/tokens' as *;
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0 20px 20px;
+  padding: 0 40px 24px;
+  background-color: $color-lab-canvas;
+  border-radius: $radius-screen;
+}
+
+.content {
+  flex: 1;
+  padding-top: $space-4;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 $space-1;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: $color-caption;
+}
+
+.title {
+  margin: 0 0 $space-2;
+  font-size: $font-size-heading;
+  line-height: $line-height-heading;
+  color: $color-blue-950;
+}
+
+.subtitle {
+  max-width: 720px;
+  margin: 0 auto $space-3;
+  color: $color-caption;
+}
+
+.noteFooter {
+  padding-top: $space-2;
+  font-size: $font-size-caption;
+  text-align: center;
+  color: $color-caption;
+}

@@ -1,0 +1,334 @@
+@use '../../styles/tokens' as *;
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-bottom: $space-3;
+}
+
+.moreCaption {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-caption;
+}
+
+.diagramGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  gap: $space-3;
+  align-items: start;
+  text-align: left;
+}
+
+.diagramCard {
+  min-width: 0;
+}
+
+.cardsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-2;
+  text-align: left;
+}
+
+.card {
+  padding: $space-3;
+  border-radius: $radius-card;
+  background-color: $color-surface;
+}
+
+.cardTitle {
+  margin: 0 0 $space-1;
+  font-size: 17px;
+  color: $color-blue-950;
+}
+
+.cardText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: $color-caption;
+}
+
+// ── Раскладка «Молекулярный состав» (02e) ───────────────────────────
+.molecularGrid {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: $space-2;
+  align-items: start;
+  text-align: left;
+}
+
+.waterHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-1;
+}
+
+.waterShare {
+  font-size: 30px;
+  font-weight: 700;
+  color: $color-blue-950;
+}
+
+.waterNote {
+  font-size: 11px;
+  text-align: right;
+  color: $color-caption;
+}
+
+.divider {
+  margin: $space-2 0;
+  border: none;
+  border-top: 1px solid rgba(12, 67, 84, 0.12);
+}
+
+.ions {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: $color-blue-950;
+}
+
+.leadIn {
+  margin: $space-1 0;
+  font-size: 12px;
+  text-align: center;
+  color: $color-caption;
+}
+
+.textChips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-1;
+}
+
+.textChip {
+  padding: 12px 8px;
+  border-radius: 12px;
+  background-color: $color-teal-100;
+  color: $color-blue-950;
+  font-size: 12px;
+  text-align: center;
+}
+
+.organicCaption {
+  margin: 0 0 $space-2;
+  font-size: 11px;
+  color: $color-caption;
+}
+
+.substanceRow {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: $space-2;
+  padding: $space-2 0;
+  border-top: 1px solid rgba(12, 67, 84, 0.12);
+
+  &:first-of-type {
+    padding-top: 0;
+    border-top: none;
+  }
+}
+
+.substanceTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: $color-teal-500;
+}
+
+.substanceBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scale {
+  min-width: 0;
+}
+
+.scaleTrack {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background-color: rgba(21, 156, 176, 0.25);
+}
+
+.scaleRange {
+  position: absolute;
+  top: 0;
+  height: 8px;
+  border-radius: 4px;
+  background-color: $color-blue-800;
+}
+
+.scaleTick {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 14px;
+  background-color: $color-blue-800;
+}
+
+.scaleTicks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 10px;
+  color: $color-caption;
+}
+
+// ── Раскладка «Справки» (02d–02e) ───────────────────────────────────
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: $space-2;
+}
+
+.treeLabel {
+  padding: 8px 24px;
+  border-radius: $radius-button;
+  background-color: $color-teal-100;
+  color: $color-blue-800;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.treeLines {
+  width: 760px;
+  max-width: 100%;
+  height: 34px;
+
+  path {
+    fill: none;
+    stroke: $color-teal-500;
+    stroke-width: 1.5;
+  }
+}
+
+.elementsGrid {
+  display: grid;
+  grid-template-columns: 2.6fr 1fr 1fr;
+  gap: $space-2;
+  align-items: start;
+  text-align: left;
+}
+
+.groupCard {
+  padding: $space-3;
+  border-radius: $radius-card;
+  background-color: $color-surface;
+}
+
+.groupHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $space-1;
+  margin-bottom: $space-2;
+}
+
+.groupTitle {
+  margin: 0;
+  font-size: 17px;
+  color: $color-blue-950;
+}
+
+.groupShare {
+  font-size: 22px;
+  font-weight: 700;
+  color: $color-blue-950;
+}
+
+.block {
+  margin-bottom: $space-2;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.blockLabel {
+  margin: 0 0 $space-1;
+  font-size: 13px;
+  font-weight: 600;
+  color: $color-blue-800;
+}
+
+.chips {
+  display: grid;
+  gap: $space-1;
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background-color: $color-teal-100;
+}
+
+.chipSymbol {
+  font-size: 17px;
+  font-weight: 700;
+  color: $color-blue-950;
+}
+
+.chipName {
+  font-size: 10px;
+  color: $color-caption;
+}
+
+.blockLine {
+  margin: $space-1 0 0;
+  font-size: 12px;
+  color: $color-caption;
+}
+
+.footnotes {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-2;
+  margin-top: $space-2;
+
+  p {
+    margin: 0;
+    font-size: 11px;
+    color: $color-caption;
+  }
+}
+
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .diagramGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .elementsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .molecularGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .substanceRow {
+    grid-template-columns: 1fr;
+    gap: $space-1;
+  }
+}

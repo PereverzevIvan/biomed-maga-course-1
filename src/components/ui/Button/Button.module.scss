@@ -1,0 +1,81 @@
+@use 'sass:color';
+@use '../../../styles/tokens' as *;
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-1;
+  padding: 14px 28px;
+  border: none;
+  border-radius: $radius-button;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+
+  &:focus-visible {
+    outline: 2px solid $color-teal-500;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+// Коралловая CTA-кнопка со смещённой тенью-«наклейкой».
+.primary {
+  background-color: $color-coral-500;
+  color: #fff;
+  box-shadow: 0 3px 0 color.adjust($color-coral-500, $lightness: -12%);
+
+  &:hover:not(:disabled) {
+    background-color: color.adjust($color-coral-500, $lightness: -6%);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 color.adjust($color-coral-500, $lightness: -12%);
+  }
+
+  &:disabled {
+    background-color: $color-disabled;
+    color: rgba(255, 255, 255, 0.85);
+    box-shadow: none;
+  }
+}
+
+// Бирюзовая вторичная кнопка.
+.teal {
+  background-color: $color-teal-100;
+  color: $color-blue-950;
+
+  &:hover:not(:disabled) {
+    background-color: color.adjust($color-teal-100, $lightness: -4%);
+  }
+
+  &:disabled {
+    background-color: $color-disabled;
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+// Белая кнопка с тонкой рамкой («← Назад»).
+.outline {
+  background-color: $color-surface;
+  color: $color-blue-950;
+  border: 1px solid $color-border-light;
+
+  &:hover:not(:disabled) {
+    background-color: color.adjust($color-surface, $lightness: -3%);
+  }
+
+  &:disabled {
+    color: rgba(12, 67, 84, 0.4);
+    border-color: rgba(12, 67, 84, 0.12);
+  }
+}

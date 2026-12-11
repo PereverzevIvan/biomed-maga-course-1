@@ -1,0 +1,33 @@
+@use '../../styles/tokens' as *;
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1;
+  margin-bottom: $space-2;
+}
+
+.tab {
+  padding: 8px 16px;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-button;
+  background-color: $color-surface;
+  color: $color-blue-800;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    border-color: $color-teal-500;
+  }
+}
+
+.tabActive {
+  background-color: $color-blue-950;
+  border-color: $color-blue-950;
+  color: #fff;
+}

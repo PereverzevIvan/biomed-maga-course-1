@@ -1,0 +1,68 @@
+import type { ReactNode } from 'react';
+import { Header } from '../Header/Header';
+import { FooterNav } from '../FooterNav/FooterNav';
+import styles from './ScreenLayout.module.scss';
+
+export interface ScreenLayoutProps {
+  /** Надзаголовок, например «02 / АТЛАС КЛЕТКИ». */
+  eyebrow?: string;
+  /** Заголовок экрана. */
+  title?: string;
+  /** Подзаголовок под заголовком. */
+  subtitle?: string;
+  /** Количество активных этапов в шапке (0–4). */
+  activeStages?: number;
+  /** Подпись шага в нижней навигации; без неё навигация не рендерится. */
+  stepLabel?: string;
+  /** Текст кнопки «Назад» (по умолчанию «Назад»). */
+  backLabel?: string;
+  nextLabel?: string;
+  onBack?: () => void;
+  onNext?: () => void;
+  /** Подпись в нижней строке без кнопок (экран «00 / Старт»). */
+  footerNote?: string;
+  children?: ReactNode;
+}
+
+/** Каркас экрана: шапка + кремовая карточка с рабочей областью
+ *  и нижней навигацией (макет: 1440×960 на тёмном фоне). */
+export function ScreenLayout({
+  eyebrow,
+  title,
+  subtitle,
+  activeStages,
+  stepLabel,
+  backLabel,
+  nextLabel,
+  onBack,
+  onNext,
+  footerNote,
+  children,
+}: ScreenLayoutProps) {
+  return (
+    <div className={styles.screen}>
+      <Header activeStages={activeStages} />
+
+      <div className={styles.card}>
+        <main className={styles.content}>
+          {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
+          {title && <h1 className={styles.title}>{title}</h1>}
+          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+          {children}
+        </main>
+
+        {stepLabel ? (
+          <FooterNav
+            stepLabel={stepLabel}
+            backLabel={backLabel}
+            nextLabel={nextLabel}
+            onBack={onBack}
+            onNext={onNext}
+          />
+        ) : (
+          footerNote && <footer className={styles.noteFooter}>{footerNote}</footer>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,17 @@
+@use './tokens' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-family-base;
+  font-size: $font-size-body;
+  line-height: $line-height-body;
+  color: $color-blue-950;
+  background-color: $color-page-bg;
+  -webkit-font-smoothing: antialiased;
+}

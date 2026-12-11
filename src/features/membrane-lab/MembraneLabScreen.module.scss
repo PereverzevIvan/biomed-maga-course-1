@@ -1,0 +1,109 @@
+@use '../../styles/tokens' as *;
+
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1;
+  margin: 0 0 $space-3;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.stepActive {
+  background-color: $color-teal-100;
+  color: $color-blue-950;
+  font-weight: 600;
+}
+
+.stepDone {
+  color: $color-teal-500;
+}
+
+.stepTodo {
+  color: $color-caption;
+}
+
+.stepNumber {
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 376px;
+  gap: $space-3;
+  align-items: start;
+  text-align: left;
+}
+
+.canvasCard {
+  padding: $space-3;
+  border-radius: $radius-screen;
+  background-color: rgba(213, 239, 235, 0.45);
+}
+
+.canvasCaption {
+  margin: $space-1 0 0;
+  font-size: $font-size-caption;
+  text-align: center;
+  color: $color-caption;
+}
+
+.sideCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-3;
+  border-radius: $radius-screen;
+  background-color: $color-surface;
+}
+
+.sideTitle {
+  margin: 0;
+  font-size: 18px;
+  color: $color-blue-950;
+}
+
+.sideText {
+  margin: 0;
+  font-size: 14px;
+  color: $color-caption;
+}
+
+.sideHint {
+  margin: 0;
+  font-size: $font-size-caption;
+  color: $color-caption;
+}
+
+.feedback {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: rgba(245, 103, 69, 0.1);
+  color: $color-lab-error;
+  font-size: 13px;
+}
+
+.progress {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: $color-teal-100;
+  color: $color-blue-950;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+// Макет рассчитан на 1440px; на узких экранах раскладка складывается.
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

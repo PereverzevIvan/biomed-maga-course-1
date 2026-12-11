@@ -1,0 +1,103 @@
+@use '../../styles/tokens' as *;
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: $space-3;
+  align-items: start;
+  text-align: left;
+}
+
+.diagramWrap {
+  position: relative;
+}
+
+.caption {
+  margin: $space-1 0 0;
+  font-size: $font-size-caption;
+  color: $color-caption;
+}
+
+// Невидимые хотспоты поверх чипов схемы: чипы и выносные линии
+// уже вшиты в SVG, кнопка даёт клик и кольцо выбора.
+.markerHot {
+  position: absolute;
+  width: 4.6%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: 0 0 0 2px rgba(21, 156, 176, 0.5);
+  }
+}
+
+.markerHotSelected {
+  box-shadow: 0 0 0 2px $color-coral-500;
+}
+
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.navigator {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-1;
+  padding: $space-2;
+  border-radius: $radius-card;
+  background-color: $color-surface;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: rgba(213, 239, 235, 0.5);
+  color: $color-blue-950;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color-teal-100;
+  }
+}
+
+.navItemSelected {
+  background-color: $color-teal-100;
+  box-shadow: inset 0 0 0 1px $color-teal-500;
+}
+
+.navNumber {
+  font-weight: 700;
+  color: $color-teal-500;
+}
+
+.detail {
+  padding: $space-3;
+  border-radius: $radius-card;
+  background-color: $color-surface;
+}
+
+.detailTitle {
+  margin: 0 0 $space-1;
+  font-size: 20px;
+  color: $color-blue-950;
+}
+
+.detailText {
+  margin: 0;
+  font-size: 14px;
+  color: $color-caption;
+}

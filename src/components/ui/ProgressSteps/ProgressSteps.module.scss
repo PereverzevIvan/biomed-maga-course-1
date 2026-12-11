@@ -1,0 +1,17 @@
+@use '../../../styles/tokens' as *;
+
+.root {
+  display: flex;
+  gap: $space-1;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: $color-dot-inactive;
+}
+
+.dotActive {
+  background-color: $color-coral-500;
+}

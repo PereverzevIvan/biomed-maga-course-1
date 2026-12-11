@@ -1,0 +1,27 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { StartScreen } from '../features/start/StartScreen';
+import { LearningScreen } from '../features/learning/LearningScreen';
+import { DetailRoute } from '../features/learning/DetailScreen';
+import { AtlasScreen } from '../features/atlas/AtlasScreen';
+import { QuizScreen } from '../features/quiz/QuizScreen';
+import { MembraneLabScreen } from '../features/membrane-lab/MembraneLabScreen';
+import { ResultsScreen } from '../features/results/ResultsScreen';
+import { ProgressScreen } from '../features/progress/ProgressScreen';
+
+// Маршруты соответствуют экранам макета «Screens / Core» (00–21).
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<StartScreen />} />
+        <Route path="/learning" element={<LearningScreen />} />
+        <Route path="/learning/:slug" element={<DetailRoute />} />
+        <Route path="/atlas" element={<AtlasScreen />} />
+        <Route path="/quiz" element={<QuizScreen />} />
+        <Route path="/lab" element={<MembraneLabScreen />} />
+        <Route path="/results" element={<ResultsScreen />} />
+        <Route path="/progress" element={<ProgressScreen />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
