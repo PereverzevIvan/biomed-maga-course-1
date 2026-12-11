@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { AtlasDiagram } from '../../components/illustrations/AtlasDiagram/AtlasDiagram';
+import { Button } from '../../components/ui/Button/Button';
 import { atlasStructures } from '../../data/atlas';
 import { MARKER_POSITIONS } from '../atlas/markerPositions';
 import styles from './QuizScreen.module.scss';
@@ -18,8 +19,8 @@ interface Pair {
   func: number | null;
 }
 
-/** Этапы задания для одной органеллы: выбор номера → название → функция. */
-type Step = 'pick' | 'name' | 'func';
+/** Этапы задания: выбор номера → название → функция → проверка. */
+type Step = 'pick' | 'name' | 'func' | 'check';
 
 const parsePos = (id: number) => {
   const { left, top } = MARKER_POSITIONS[id];
@@ -47,10 +48,29 @@ function withCorrect(correct: number, pool: number[]): number[] {
   return order;
 }
 
-/** Экран «04–06 / Задание А»: сопоставить номер, название и функцию.
- *  Алгоритм: выбор номера на схеме → название (4 варианта) → функция
- *  (4 варианта) → возврат к выбору номера.
- *  TODO: экраны проверки и исправления (07–08). */
+// Склонения числительных для заголовков проверки.
+const pairsGenitive = (n: number): string => {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return 'одной пары';
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+    return `${['двух', 'трёх', 'четырёх'][mod10 - 2]} пар`;
+  }
+  return `${n} пар`;
+};
+
+const pairsNominative = (n: number): string => {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return 'пару';
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'пары';
+  return 'пар';
+};
+
+/** Экран «04–08 / Задание А»: сопоставить номер, название и функцию,
+ *  затем проверить ответы и исправить ошибки.
+ *  Алгоритм: выбор номера → название (4 варианта) → функция (4 варианта)
+ *  → возврат к выбору номера; «Проверить» открывает экран проверки. */
 export function QuizScreen() {
   const navigate = useNavigate();
   const [answers, setAnswers] = useState<Record<number, Pair>>(() =>
@@ -58,6 +78,7 @@ export function QuizScreen() {
   );
   const [step, setStep] = useState<Step>('pick');
   const [current, setCurrent] = useState<number | null>(null);
+  const [selectedError, setSelectedError] = useState<number | null>(null);
 
   const completeCount = atlasStructures.filter(
     (s) => answers[s.id].name !== null && answers[s.id].func !== null,
@@ -67,14 +88,17 @@ export function QuizScreen() {
     (s) => answers[s.id].name === null || answers[s.id].func === null,
   );
 
+  // Ошибки: выбранное не совпадает с номером структуры на схеме.
+  const errors = atlasStructures.filter(
+    (s) => answers[s.id].name !== s.id || answers[s.id].func !== s.id,
+  );
+  const correctCount = TOTAL - errors.length;
+
   // Варианты названий и функций: верный ответ + три ближайшие по расположению.
   const options = useMemo(() => {
     if (current === null) return { names: [], funcs: [] };
     const pool = nearestIds(current);
-    return {
-      names: withCorrect(current, pool),
-      funcs: withCorrect(current, pool),
-    };
+    return { names: withCorrect(current, pool), funcs: withCorrect(current, pool) };
   }, [current]);
 
   const chooseName = (structureId: number) => {
@@ -96,137 +120,297 @@ export function QuizScreen() {
     setStep('name');
   };
 
+  const openCheck = () => {
+    setSelectedError(errors[0]?.id ?? null);
+    setStep('check');
+  };
+
   const title =
     step === 'name' && current !== null
       ? `Какая структура отмечена номером ${pad(current)}?`
       : step === 'func' && current !== null
         ? `Какова функция структуры под номером ${pad(current)}?`
-        : allComplete
-          ? 'Все 12 пар выбраны'
-          : 'Кто за что отвечает?';
+        : step === 'check'
+          ? errors.length > 0
+            ? `Исправление ${pairsGenitive(errors.length)}`
+            : 'Названия и функции сопоставлены'
+          : allComplete
+            ? 'Все 12 пар выбраны'
+            : 'Кто за что отвечает?';
 
   const subtitle =
     step === 'name'
       ? 'Выбери название для структуры под этим номером.'
       : step === 'func'
         ? 'Соотнеси структуру с её основной функцией. Названия уже выбраны.'
-        : allComplete
-          ? 'Все пары готовы: отправь ответы на проверку.'
-          : 'Сначала назови структуры по номерам. Затем соотнеси каждую с её функцией.';
+        : step === 'check'
+          ? errors.length > 0
+            ? `${correctCount} из 12 функций верны. Исправьте ${errors.length} ${pairsNominative(errors.length)}.`
+            : 'Все 12 названий и функций сопоставлены.'
+          : allComplete
+            ? 'Все пары готовы: отправь ответы на проверку.'
+            : 'Сначала назови структуры по номерам. Затем соотнеси каждую с её функцией.';
 
   const stepLabel =
     step === 'name'
       ? 'Выбор названия · состояние выбранного ответа'
       : step === 'func'
         ? 'Выбор функции · до проверки'
-        : 'Шаг 2 из 4 · Названия структур';
+        : step === 'check'
+          ? errors.length > 0
+            ? `Проверка · ${correctCount} / 12 верно · без штрафа за исправления`
+            : 'Шаг 2 из 4 завершён · 12 / 12 верно'
+          : 'Шаг 2 из 4 · Названия структур';
 
   const onBack = () => {
-    if (step === 'func') setStep('name');
+    if (step === 'check') {
+      setStep('pick');
+      setSelectedError(null);
+    } else if (step === 'func') setStep('name');
     else if (step === 'name') {
       setStep('pick');
       setCurrent(null);
     } else navigate('/atlas');
   };
 
+  // Кнопка отправки: проверка → исправление первой ошибки → следующий шаг.
+  const onNext =
+    step === 'check'
+      ? errors.length > 0
+        ? () => openNumber(errors[0].id)
+        : () => navigate('/lab')
+      : allComplete
+        ? openCheck
+        : undefined;
+
+  const nextLabel = step === 'check' ? (errors.length > 0 ? 'Исправить' : 'Следующий шаг') : 'Проверить';
+
+  const otherError = errors.find((s) => s.id !== selectedError);
+
   return (
     <ScreenLayout
-      eyebrow="02 / Задание А · Названия"
+      eyebrow={
+        step === 'check'
+          ? errors.length > 0
+            ? '02 / Задание А · Проверка'
+            : '02 / Задание А · Исправление'
+          : '02 / Задание А · Названия'
+      }
       title={title}
       subtitle={subtitle}
       activeStages={2}
       stepLabel={stepLabel}
       backLabel="Назад"
       onBack={onBack}
-      // Отправка на проверку доступна только когда выбраны все пары.
-      // TODO: заменить переход на экран проверки (макет 07), когда он будет свёрстан.
-      nextLabel="Проверить"
-      onNext={allComplete ? () => navigate('/lab') : undefined}
+      nextLabel={nextLabel}
+      onNext={onNext}
     >
-      <div className={styles.body}>
-        <div className={styles.diagramWrap}>
-          <AtlasDiagram />
-          {atlasStructures.map((structure) => (
-            <button
-              key={structure.id}
-              type="button"
-              className={
-                structure.id === current
-                  ? `${styles.markerHot} ${styles.markerHotSelected}`
-                  : styles.markerHot
-              }
-              style={MARKER_POSITIONS[structure.id]}
-              onClick={() => openNumber(structure.id)}
-              aria-label={`Номер ${pad(structure.id)}`}
-            />
-          ))}
-        </div>
-
-        <aside className={styles.card}>
-          {step === 'pick' ? (
-            <>
-              <h2 className={styles.cardTitle}>12 структур · названия</h2>
-              <div className={styles.slots}>
+      {step === 'check' ? (
+        errors.length > 0 ? (
+          <div className={styles.body}>
+            <section className={styles.card}>
+              <h2 className={styles.cardTitle}>Твои ответы</h2>
+              <div className={styles.answersGrid}>
                 {atlasStructures.map((structure) => {
-                  const answer = answers[structure.id];
-                  return (
+                  const ok =
+                    answers[structure.id].name === structure.id &&
+                    answers[structure.id].func === structure.id;
+                  const content = (
+                    <>
+                      <span className={ok ? styles.answerIconOk : styles.answerIconErr}>
+                        {ok ? '✓' : '!'}
+                      </span>
+                      {pad(structure.id)} {structure.name}
+                    </>
+                  );
+                  return ok ? (
+                    <div key={structure.id} className={styles.answerRowOk}>
+                      {content}
+                    </div>
+                  ) : (
                     <button
                       key={structure.id}
                       type="button"
-                      className={styles.slot}
-                      onClick={() => openNumber(structure.id)}
+                      className={
+                        selectedError === structure.id
+                          ? `${styles.answerRowErr} ${styles.answerRowActive}`
+                          : styles.answerRowErr
+                      }
+                      onClick={() => setSelectedError(structure.id)}
                     >
-                      <span className={styles.slotNumber}>{pad(structure.id)}</span>
-                      {answer.name !== null ? byId(answer.name)?.name : 'Выбрать ↓'}
+                      {content}
                     </button>
                   );
                 })}
               </div>
-              <p className={styles.progress}>
-                {allComplete
-                  ? '12 / 12 · Можно отправлять на проверку'
-                  : `${completeCount} из 12 пар выбрано`}
-              </p>
-              <p className={styles.hint}>
-                {allComplete
-                  ? 'Кнопка «Проверить» внизу отправит ответы на проверку.'
-                  : `Выбери номер ${pad(firstIncomplete?.id ?? 1)}, чтобы продолжить.`}
-              </p>
-            </>
-          ) : (
-            <>
-              <h2 className={styles.cardTitle}>
-                {pad(current as number)} {step === 'name' ? 'Выбери название' : 'Выбери функцию'}
-              </h2>
-              <div className={styles.options}>
-                {options[step === 'name' ? 'names' : 'funcs'].map((id) => {
-                  const structure = byId(id);
-                  const active = answers[current as number][step] === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      className={active ? `${styles.option} ${styles.optionActive}` : styles.option}
-                      onClick={() => (step === 'name' ? chooseName(id) : chooseFunc(id))}
-                    >
-                      <span className={styles.radio} aria-hidden="true" />
-                      {step === 'name' ? structure?.name : structure?.func}
-                    </button>
-                  );
-                })}
-              </div>
-              {answers[current as number][step] !== null && (
-                <p className={styles.progress}>Ответ выбран</p>
+            </section>
+
+            <aside className={styles.card}>
+              {selectedError !== null && (
+                <>
+                  <h2 className={styles.cardTitle}>
+                    {pad(selectedError)} {byId(selectedError)?.name}
+                  </h2>
+                  <p className={styles.hint}>Твой ответ</p>
+                  {answers[selectedError].name !== selectedError && (
+                    <p className={styles.answerText}>{byId(answers[selectedError].name as number)?.name}</p>
+                  )}
+                  {answers[selectedError].func !== selectedError && (
+                    <p className={styles.answerText}>{byId(answers[selectedError].func as number)?.func}</p>
+                  )}
+                  <div className={styles.correctBlock}>
+                    <p className={styles.correctText}>
+                      Правильный ответ: {pad(selectedError)} {byId(selectedError)?.name} —{' '}
+                      {byId(selectedError)?.func}
+                    </p>
+                  </div>
+                  {otherError && (
+                    <p className={styles.hint}>
+                      {pad(otherError.id)} {otherError.name} — тоже требует исправления.
+                    </p>
+                  )}
+                </>
               )}
-              <p className={styles.hint}>
-                {step === 'name'
-                  ? 'После названия спросим функцию этой структуры.'
-                  : 'После функции вернёмся к выбору номера.'}
+            </aside>
+          </div>
+        ) : (
+          <div className={styles.body}>
+            <section className={styles.card}>
+              <h2 className={styles.cardTitle}>Твои ответы</h2>
+              <div className={styles.answersColumn}>
+                {atlasStructures.map((structure) => (
+                  <div key={structure.id} className={styles.answerRowOk}>
+                    <span className={styles.answerIconOk}>✓</span>
+                    <div>
+                      <p className={styles.answerTitle}>
+                        {pad(structure.id)} {structure.name}
+                      </p>
+                      <p className={styles.answerText}>{structure.func}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <aside className={styles.successCard}>
+              <p className={styles.successScore}>12 / 12</p>
+              <h2 className={styles.successTitle}>Структуры изучены</h2>
+              <p className={styles.successHint}>
+                Объясните хотя бы три выбранные функции своими словами.
               </p>
-            </>
-          )}
-        </aside>
-      </div>
+              <Button variant="outline" onClick={() => navigate('/atlas')}>
+                Вернуться в атлас
+              </Button>
+              <p className={styles.successCaption}>Далее — лаборатория мембраны.</p>
+            </aside>
+          </div>
+        )
+      ) : step === 'pick' ? (
+        <div className={styles.body}>
+          <div className={styles.diagramWrap}>
+            <AtlasDiagram />
+            {atlasStructures.map((structure) => (
+              <button
+                key={structure.id}
+                type="button"
+                className={
+                  structure.id === current
+                    ? `${styles.markerHot} ${styles.markerHotSelected}`
+                    : styles.markerHot
+                }
+                style={MARKER_POSITIONS[structure.id]}
+                onClick={() => openNumber(structure.id)}
+                aria-label={`Номер ${pad(structure.id)}`}
+              />
+            ))}
+          </div>
+
+          <aside className={styles.card}>
+            <h2 className={styles.cardTitle}>12 структур · названия</h2>
+            <div className={styles.slots}>
+              {atlasStructures.map((structure) => {
+                const answer = answers[structure.id];
+                return (
+                  <button
+                    key={structure.id}
+                    type="button"
+                    className={
+                      answer.name !== null
+                        ? `${styles.slot} ${styles.slotFilled}`
+                        : styles.slot
+                    }
+                    onClick={() => openNumber(structure.id)}
+                  >
+                    <span className={styles.slotNumber}>{pad(structure.id)}</span>
+                    {answer.name !== null ? byId(answer.name)?.name : 'Выбрать ↓'}
+                  </button>
+                );
+              })}
+            </div>
+            <p className={styles.progress}>
+              {allComplete
+                ? '12 / 12 · Можно отправлять на проверку'
+                : `${completeCount} из 12 пар выбрано`}
+            </p>
+            <p className={styles.hint}>
+              {allComplete
+                ? 'Кнопка «Проверить» внизу отправит ответы на проверку.'
+                : `Выбери номер ${pad(firstIncomplete?.id ?? 1)}, чтобы продолжить.`}
+            </p>
+          </aside>
+        </div>
+      ) : (
+        <div className={styles.body}>
+          <div className={styles.diagramWrap}>
+            <AtlasDiagram />
+            {atlasStructures.map((structure) => (
+              <button
+                key={structure.id}
+                type="button"
+                className={
+                  structure.id === current
+                    ? `${styles.markerHot} ${styles.markerHotSelected}`
+                    : styles.markerHot
+                }
+                style={MARKER_POSITIONS[structure.id]}
+                onClick={() => openNumber(structure.id)}
+                aria-label={`Номер ${pad(structure.id)}`}
+              />
+            ))}
+          </div>
+
+          <aside className={styles.card}>
+            <h2 className={styles.cardTitle}>
+              {pad(current as number)} {step === 'name' ? 'Выбери название' : 'Выбери функцию'}
+            </h2>
+            <div className={styles.options}>
+              {options[step === 'name' ? 'names' : 'funcs'].map((id) => {
+                const structure = byId(id);
+                const active = answers[current as number][step] === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    className={active ? `${styles.option} ${styles.optionActive}` : styles.option}
+                    onClick={() => (step === 'name' ? chooseName(id) : chooseFunc(id))}
+                  >
+                    <span className={styles.radio} aria-hidden="true" />
+                    {step === 'name' ? structure?.name : structure?.func}
+                  </button>
+                );
+              })}
+            </div>
+            {answers[current as number][step] !== null && (
+              <p className={styles.progress}>Ответ выбран</p>
+            )}
+            <p className={styles.hint}>
+              {step === 'name'
+                ? 'После названия спросим функцию этой структуры.'
+                : 'После функции вернёмся к выбору номера.'}
+            </p>
+          </aside>
+        </div>
+      )}
     </ScreenLayout>
   );
 }
