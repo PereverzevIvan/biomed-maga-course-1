@@ -8,6 +8,7 @@ export const SCREEN_PATHS = [
   '/quiz',
   '/membrane',
   '/lab',
+  '/synthesis',
   '/results',
   '/progress',
 ] as const;

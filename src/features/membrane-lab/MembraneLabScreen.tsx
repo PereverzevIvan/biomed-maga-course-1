@@ -275,7 +275,7 @@ export function MembraneLabScreen() {
       onBack={goBack}
       onNext={
         isDone
-          ? () => navigate('/results')
+          ? () => navigate('/synthesis')
           : isQuiz
             ? explanation !== null
               ? checkExplanation

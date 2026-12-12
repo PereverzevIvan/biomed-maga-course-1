@@ -1,0 +1,129 @@
+@use '../../styles/tokens' as *;
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-3;
+  text-align: left;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-3;
+  border-radius: $radius-card;
+  background-color: $color-surface;
+}
+
+.cardEyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: $color-caption;
+}
+
+// Фрагмент схемы клетки: окно 204×124 со скруглением, изображение со смещением.
+.crop {
+  position: relative;
+  width: 204px;
+  height: 124px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    max-width: none;
+  }
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 18px;
+  color: $color-blue-950;
+}
+
+.cardText {
+  margin: 0;
+  font-size: 14px;
+  color: $color-caption;
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: $space-3;
+  margin-top: $space-3;
+  text-align: left;
+}
+
+.lipidCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-3;
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: $color-blue-800;
+}
+
+.questionCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-3;
+  border-radius: $radius-card;
+  background-color: $color-teal-100;
+}
+
+.questionTitle {
+  margin: 0;
+  font-size: 18px;
+  color: $color-blue-950;
+}
+
+.answers {
+  display: flex;
+  gap: $space-2;
+}
+
+.answer {
+  padding: 12px 24px;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-button;
+  background-color: $color-surface;
+  color: $color-blue-950;
+  font-size: 14px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-teal-500;
+  }
+}
+
+.answerActive {
+  border-color: $color-coral-500;
+  background-color: $color-coral-500;
+  color: $color-surface;
+  font-weight: 600;
+}
+
+.feedback {
+  margin: 0;
+  font-size: 13px;
+  color: $color-lab-error;
+}
+
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr;
+  }
+}

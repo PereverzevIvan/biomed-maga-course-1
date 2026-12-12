@@ -6,6 +6,7 @@ import { AtlasScreen } from '../features/atlas/AtlasScreen';
 import { QuizScreen } from '../features/quiz/QuizScreen';
 import { MembraneIntroScreen } from '../features/membrane-lab/MembraneIntroScreen';
 import { MembraneLabScreen } from '../features/membrane-lab/MembraneLabScreen';
+import { SynthesisScreen } from '../features/synthesis/SynthesisScreen';
 import { ResultsScreen } from '../features/results/ResultsScreen';
 import { ProgressScreen } from '../features/progress/ProgressScreen';
 
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/quiz" element={<QuizScreen />} />
         <Route path="/membrane" element={<MembraneIntroScreen />} />
         <Route path="/lab" element={<MembraneLabScreen />} />
+        <Route path="/synthesis" element={<SynthesisScreen />} />
         <Route path="/results" element={<ResultsScreen />} />
         <Route path="/progress" element={<ProgressScreen />} />
       </Routes>
