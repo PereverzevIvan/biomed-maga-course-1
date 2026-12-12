@@ -39,3 +39,47 @@ export const MEMBRANE_PARTS: MembranePart[] = [
   { id: 'protein-peripheral-cytoplasmic-3', label: 'Белок · периферический, цитоплазма 3', x: 817.15, y: 305.87, w: 68.4, h: 44.1, padding: 4 },
   { id: 'phospholipid', label: 'Фосфолипид (наружный слой)', x: 2.5, y: 126.5, w: 27.0, h: 90.5, padding: 4 },
 ];
+
+// X-координаты слотов фосфолипидов в ряду — извлечены из градиентов
+// phospholipids-external.svg и phospholipids-cytoplasmic.svg (по одному на липид).
+// Пробел 461.5–534.5 зарезервирован под трансмембранный канал.
+export const MEMBRANE_SLOT_X: number[] = [
+  2.5, 38.5, 74.5, 110.5, 146.5, 182.5, 218.5, 254.5, 290.5, 326.5, 362.5, 398.5, 434.5,
+  534.5, 567.5, 600.5, 633.5, 666.5, 699.5, 732.5, 765.5, 798.5, 831.5, 864.5, 897.5, 930.5,
+];
+
+// Белки мембраны для этапа 2 (макет «13 / Лаборатория · Белки»):
+// id части в MEMBRANE_PARTS, название в каталоге деталей и выноска на холсте.
+export interface MembraneProteinPart {
+  id: string;
+  label: string;
+  callout?: { text: string; side: 'top' | 'bottom' };
+}
+
+export const MEMBRANE_PROTEINS: MembraneProteinPart[] = [
+  { id: 'protein-transmembrane-channel', label: 'Трансмембранный канал', callout: { text: 'Трансмембранный белок', side: 'top' } },
+  { id: 'protein-transmembrane-extra', label: 'Трансмембранный дополнительный' },
+  { id: 'protein-integral', label: 'Интегральный белок' },
+  { id: 'protein-peripheral-extracellular-1', label: 'Периферический · наружный 1', callout: { text: 'Периферический белок', side: 'top' } },
+  { id: 'protein-peripheral-extracellular-2', label: 'Периферический · наружный 2' },
+  { id: 'protein-peripheral-cytoplasmic-1', label: 'Периферический · цитоплазма 1' },
+  { id: 'protein-peripheral-cytoplasmic-2', label: 'Периферический · цитоплазма 2', callout: { text: 'Периферический белок', side: 'bottom' } },
+  { id: 'protein-peripheral-cytoplasmic-3', label: 'Периферический · цитоплазма 3' },
+];
+
+export const partById = (id: string): MembranePart => {
+  const part = MEMBRANE_PARTS.find((entry) => entry.id === id);
+  if (!part) throw new Error(`Неизвестная часть мембраны: ${id}`);
+  return part;
+};
+
+// Геометрия рядов бислоя на холсте 960×400.
+export const BILAYER_GEOMETRY = {
+  /** Верх наружного ряда (головка вверх). */
+  outerTop: 126.5,
+  /** Верх цитоплазматического ряда (головка вниз). */
+  innerTop: 233,
+  partW: 27,
+  partH: 90.5,
+  padding: 4,
+} as const;

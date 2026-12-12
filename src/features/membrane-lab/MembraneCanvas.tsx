@@ -1,120 +1,82 @@
+// Модель мембраны для этапов 2–5: бислой из частей MembraneParts
+// и добавляемые компоненты (белки, холестерин, углеводные цепи).
+import { MembraneBackdrop } from '../../components/illustrations/MembraneParts/MembraneBackdrop';
+import { BilayerLipids } from '../../components/illustrations/MembraneParts/BilayerLipids';
+import { MEMBRANE_PROTEINS, partById } from '../../components/illustrations/MembraneParts/membraneParts';
+import { PROTEIN_URLS } from '../../components/illustrations/MembraneParts/proteinAssets';
 import styles from './MembraneCanvas.module.scss';
-
-export const LIPIDS_PER_ROW = 14;
 
 export interface MembraneCanvasProps {
   /** Текущий этап лабораторной (1–5). */
   stage: number;
-  /** Перевёрнутые фосфолипиды верхнего / нижнего ряда. */
-  topFlipped: boolean[];
-  bottomFlipped: boolean[];
+  /** Ориентация головки по слотам наружного / цитоплазматического ряда. */
+  outerHeadUp: boolean[];
+  innerHeadUp: boolean[];
   /** Размещённые белки / холестерин / углеводные цепи. */
   proteins: boolean[];
+  /** Выбранная в каталоге деталь этапа 2 — её слот подсвечивается. */
+  selectedProtein: number | null;
   cholesterol: boolean[];
   chains: boolean[];
-  /** Ключи фосфолипидов с ошибкой ориентации (row * 100 + index). */
-  errorKeys: Set<number>;
-  onFlip: (row: 0 | 1, index: number) => void;
   onPlace: (kind: 'protein' | 'cholesterol' | 'chain', index: number) => void;
 }
 
-const PROTEIN_X = [180, 480, 760];
 const CHOLESTEROL_X = [120, 320, 620, 840];
 const CHAIN_X = [260, 560, 820];
 
-const lipidX = (index: number) => 40 + index * 66;
-
-interface LipidProps {
-  x: number;
-  headUp: boolean;
-  error: boolean;
-  clickable: boolean;
-  onClick: () => void;
-}
-
-/** Один фосфолипид: гидрофильная головка и два гидрофобных хвоста. */
-function Lipid({ x, headUp, error, clickable, onClick }: LipidProps) {
-  const headY = headUp ? 150 : 250;
-  const dir = headUp ? 1 : -1;
-  const tail = (offset: number) =>
-    `M${x + offset} ${headY + dir * 10} l${-offset / 3} ${dir * 12} l${offset / 1.5} ${dir * 12} l${-offset / 3} ${dir * 12} l${offset / 1.5} ${dir * 10}`;
-
-  return (
-    <g
-      className={clickable ? styles.lipidClickable : styles.lipid}
-      onClick={clickable ? onClick : undefined}
-    >
-      {error && <circle className={styles.errorRing} cx={x} cy={200} r={17} />}
-      <path className={styles.tail} d={tail(-3)} />
-      <path className={styles.tail} d={tail(3)} />
-      <circle className={styles.head} cx={x} cy={headY} r={9} />
-    </g>
-  );
-}
-
-/** Интерактивная модель мембраны: зоны, бислой и добавляемые компоненты. */
 export function MembraneCanvas({
   stage,
-  topFlipped,
-  bottomFlipped,
+  outerHeadUp,
+  innerHeadUp,
   proteins,
+  selectedProtein,
   cholesterol,
   chains,
-  errorKeys,
-  onFlip,
   onPlace,
 }: MembraneCanvasProps) {
   return (
     <svg className={styles.canvas} viewBox="0 0 960 400" role="img" aria-label="Модель мембраны">
-      <rect className={styles.hydrophobicBand} x={0} y={140} width={960} height={120} />
+      <MembraneBackdrop />
+      <BilayerLipids outerHeadUp={outerHeadUp} innerHeadUp={innerHeadUp} />
 
-      <text className={styles.zoneLabel} x={16} y={28}>
-        Внеклеточная среда
-      </text>
-      <text className={styles.zoneLabel} x={16} y={392}>
-        Внутриклеточная среда
-      </text>
-      <text className={styles.zoneLabel} x={16} y={204}>
-        Гидрофобная область
-      </text>
+      {MEMBRANE_PROTEINS.map((protein, index) => {
+        const part = partById(protein.id);
+        const x = part.x - part.padding;
+        const y = part.y - part.padding;
+        const w = part.w + part.padding * 2;
+        const h = part.h + part.padding * 2;
 
-      {topFlipped.map((flipped, index) => (
-        <Lipid
-          key={`t${index}`}
-          x={lipidX(index)}
-          headUp={!flipped}
-          error={errorKeys.has(index)}
-          clickable={stage === 1}
-          onClick={() => onFlip(0, index)}
-        />
-      ))}
-      {bottomFlipped.map((flipped, index) => (
-        <Lipid
-          key={`b${index}`}
-          x={lipidX(index)}
-          headUp={flipped}
-          error={errorKeys.has(100 + index)}
-          clickable={stage === 1}
-          onClick={() => onFlip(1, index)}
-        />
-      ))}
-
-      {PROTEIN_X.map((x, index) =>
-        proteins[index] ? (
-          <rect key={`p${index}`} className={styles.protein} x={x - 13} y={118} width={26} height={164} rx={13} />
-        ) : stage === 2 ? (
+        if (proteins[index]) {
+          return (
+            <g key={protein.id}>
+              <image href={PROTEIN_URLS[protein.id]} x={x} y={y} width={w} height={h} />
+              {protein.callout && (
+                <text
+                  className={styles.callout}
+                  x={part.x + part.w / 2}
+                  y={protein.callout.side === 'top' ? part.y - 10 : part.y + part.h + 20}
+                  textAnchor="middle"
+                >
+                  {protein.callout.text}
+                </text>
+              )}
+            </g>
+          );
+        }
+        if (stage !== 2) return null;
+        return (
           <rect
-            key={`p${index}`}
-            className={styles.slot}
-            x={x - 13}
-            y={118}
-            width={26}
-            height={164}
-            rx={13}
+            key={protein.id}
+            className={selectedProtein === index ? `${styles.slot} ${styles.slotActive}` : styles.slot}
+            x={x}
+            y={y}
+            width={w}
+            height={h}
+            rx={10}
             onClick={() => onPlace('protein', index)}
           />
-        ) : null,
-      )}
+        );
+      })}
 
       {CHOLESTEROL_X.map((x, index) =>
         cholesterol[index] ? (

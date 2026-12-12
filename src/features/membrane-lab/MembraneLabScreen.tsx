@@ -4,30 +4,74 @@ import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout'
 import { Button } from '../../components/ui/Button/Button';
 import { labStages } from '../../data/stages';
 import { useScreenNav } from '../../app/navigation';
-import { LIPIDS_PER_ROW, MembraneCanvas } from './MembraneCanvas';
+import phospholipidUrl from '../../components/illustrations/MembraneParts/svg/phospholipid.svg';
+import { MEMBRANE_PROTEINS, MEMBRANE_SLOT_X } from '../../components/illustrations/MembraneParts/membraneParts';
+import type { LipidLayer } from '../../components/illustrations/MembraneParts/BilayerLipids';
+import { AssemblyCanvas } from './AssemblyCanvas';
+import { MembraneCanvas } from './MembraneCanvas';
 import styles from './MembraneLabScreen.module.scss';
 
-// Четыре перевёрнутых фосфолипида — как в макете «12 / Лаборатория · Ошибка».
-const TOP_FLIPPED_INIT: boolean[] = Array.from({ length: LIPIDS_PER_ROW }, (_, i) => i === 3 || i === 9);
-const BOTTOM_FLIPPED_INIT: boolean[] = Array.from({ length: LIPIDS_PER_ROW }, (_, i) => i === 5 || i === 12);
+const SLOT_COUNT = MEMBRANE_SLOT_X.length;
+const correctRow = (headUp: boolean) => Array<boolean>(SLOT_COUNT).fill(headUp);
 
 type CheckState = 'idle' | 'error' | 'success';
 
 const STAGE_TITLES: Record<number, string> = {
   1: 'Собери фосфолипидный бислой',
-  2: 'Добавь белки мембраны',
+  2: 'Трансмембранный и периферический белки',
   3: 'Добавь холестерин',
   4: 'Добавь углеводные цепи',
   5: 'Как работает мембрана',
 };
 
 const STAGE_SUBTITLES: Record<number, string> = {
-  1: 'Выбери фосфолипиды и заполни два ряда. Головки должны смотреть в водную среду.',
-  2: 'Нажми на слоты, чтобы встроить транспортные белки в бислой.',
+  1: 'Расположи фосфолипиды в два слоя: головки — к среде, хвосты — внутрь бислоя.',
+  2: 'Первый проходит через бислой; второй связан с поверхностью мембраны или выступает белка.',
   3: 'Нажми на слоты, чтобы разместить молекулы холестерина между фосфолипидами.',
   4: 'Нажми на слоты, чтобы добавить углеводные цепи на внешней стороне мембраны.',
   5: 'Посмотри, из каких частей состоит собранная мембрана и что она делает.',
 };
+
+// Склонение «фосфолипид» и согласование глагола для заголовка ошибки.
+function flippedPhrase(n: number): string {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  const few = mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14);
+  const noun = mod10 === 1 && mod100 !== 11 ? 'фосфолипид' : few ? 'фосфолипида' : 'фосфолипидов';
+  const verb = n === 1 ? 'перевёрнут' : few ? 'перевёрнуты' : 'перевёрнуто';
+  return `${n} ${noun} ${verb}`;
+}
+
+/** Схема детали в сайдбаре (макет 10): фосфолипид с выносками. */
+function PartDiagram({ orientation }: { orientation: 'up' | 'down' }) {
+  const headY = orientation === 'up' ? 22 : 86;
+  const tailY = orientation === 'up' ? 70 : 40;
+  return (
+    <svg
+      className={styles.partDiagram}
+      viewBox="0 0 230 110"
+      role="img"
+      aria-label="Фосфолипид: гидрофильная головка и два гидрофобных хвоста"
+    >
+      <image
+        href={phospholipidUrl}
+        x={10}
+        y={5}
+        width={35}
+        height={98.5}
+        transform={orientation === 'down' ? 'translate(0 108.5) scale(1 -1)' : undefined}
+      />
+      <line className={styles.leader} x1={47} y1={headY} x2={82} y2={headY} />
+      <text className={styles.partLabel} x={88} y={headY + 4}>
+        Гидрофильная головка
+      </text>
+      <line className={styles.leader} x1={40} y1={tailY} x2={82} y2={tailY} />
+      <text className={styles.partLabel} x={88} y={tailY + 4}>
+        Два гидрофобных хвоста
+      </text>
+    </svg>
+  );
+}
 
 /** Лаборатория «09–17»: интерактивная сборка мембраны из пяти этапов. */
 export function MembraneLabScreen() {
@@ -35,11 +79,15 @@ export function MembraneLabScreen() {
   const { goBack, goNext } = useScreenNav();
 
   const [stage, setStage] = useState(1);
-  const [topFlipped, setTopFlipped] = useState(TOP_FLIPPED_INIT);
-  const [bottomFlipped, setBottomFlipped] = useState(BOTTOM_FLIPPED_INIT);
+  // Этап 1: бислой собирается из деталей; хранится ориентация головки
+  // по слотам для каждого ряда (null — слой ещё не добавлен).
+  const [outerHeadUp, setOuterHeadUp] = useState<boolean[] | null>(null);
+  const [innerHeadUp, setInnerHeadUp] = useState<boolean[] | null>(null);
+  const [orientation, setOrientation] = useState<'up' | 'down'>('up');
   const [check, setCheck] = useState<CheckState>('idle');
-  const [errorKeys, setErrorKeys] = useState<Set<number>>(new Set());
-  const [proteins, setProteins] = useState<boolean[]>([false, false, false]);
+  const [wrongKeys, setWrongKeys] = useState<Set<number>>(new Set());
+  const [proteins, setProteins] = useState<boolean[]>(() => Array(MEMBRANE_PROTEINS.length).fill(false));
+  const [selectedProtein, setSelectedProtein] = useState<number | null>(null);
   const [cholesterol, setCholesterol] = useState<boolean[]>([false, false, false, false]);
   const [chains, setChains] = useState<boolean[]>([false, false, false]);
   const [finished, setFinished] = useState(false);
@@ -49,14 +97,56 @@ export function MembraneLabScreen() {
   const cholesterolDone = cholesterol.every(Boolean);
   const chainsDone = chains.every(Boolean);
 
-  const flipLipid = (row: 0 | 1, index: number) => {
+  /** Слот добавляет слой пачками в текущей ориентации детали. */
+  const addLayer = (layer: LipidLayer) => {
+    const headUp = orientation === 'up';
+    if (layer === 'outer') setOuterHeadUp(correctRow(headUp));
+    else setInnerHeadUp(correctRow(headUp));
     setCheck('idle');
-    setErrorKeys(new Set());
-    if (row === 0) {
-      setTopFlipped((prev) => prev.map((v, i) => (i === index ? !v : v)));
+    setWrongKeys(new Set());
+  };
+
+  /** «Добавить бислой» — оба ряда сразу в правильной ориентации. */
+  const addBilayer = () => {
+    setOuterHeadUp(correctRow(true));
+    setInnerHeadUp(correctRow(false));
+    setCheck('idle');
+    setWrongKeys(new Set());
+  };
+
+  /** Клик по фосфолипиду переворачивает его по одному. */
+  const flipLipid = (layer: LipidLayer, index: number) => {
+    if (check === 'success') return;
+    const toggle = (prev: boolean[]) => prev.map((v, i) => (i === index ? !v : v));
+    if (layer === 'outer') setOuterHeadUp((prev) => (prev ? toggle(prev) : prev));
+    else setInnerHeadUp((prev) => (prev ? toggle(prev) : prev));
+    setCheck('idle');
+    setWrongKeys(new Set());
+  };
+
+  const checkBilayer = () => {
+    if (!outerHeadUp || !innerHeadUp) return;
+    const wrong: number[] = [];
+    outerHeadUp.forEach((up, index) => {
+      if (!up) wrong.push(index);
+    });
+    innerHeadUp.forEach((up, index) => {
+      if (up) wrong.push(100 + index);
+    });
+
+    if (wrong.length === 0) {
+      setCheck('success');
+      setWrongKeys(new Set());
     } else {
-      setBottomFlipped((prev) => prev.map((v, i) => (i === index ? !v : v)));
+      setCheck('error');
+      setWrongKeys(new Set(wrong));
     }
+  };
+
+  const goToStage = (next: number) => {
+    setStage(next);
+    setCheck('idle');
+    setWrongKeys(new Set());
   };
 
   const place = (kind: 'protein' | 'cholesterol' | 'chain', index: number) => {
@@ -65,37 +155,18 @@ export function MembraneLabScreen() {
     if (kind === 'chain') setChains((prev) => prev.map((v, i) => (i === index ? true : v)));
   };
 
-  const checkBilayer = () => {
-    const wrong: number[] = [];
-    topFlipped.forEach((flipped, index) => flipped && wrong.push(index));
-    bottomFlipped.forEach((flipped, index) => flipped && wrong.push(100 + index));
+  const title = stage === 1 && check === 'error' ? 'Ориентация фосфолипидов' : STAGE_TITLES[stage];
 
-    if (wrong.length === 0) {
-      setCheck('success');
-      setErrorKeys(new Set());
-    } else {
-      setCheck('error');
-      setErrorKeys(new Set(wrong));
-    }
-  };
-
-  const goToStage = (next: number) => {
-    setStage(next);
-    setCheck('idle');
-    setErrorKeys(new Set());
-  };
-
-  const title = check === 'error' ? 'Не все молекулы ориентированы верно' : STAGE_TITLES[stage];
+  const subtitle =
+    stage === 1 && check === 'error'
+      ? `${flippedPhrase(wrongKeys.size)}. Исправь только подсвеченные участки.`
+      : STAGE_SUBTITLES[stage];
 
   return (
     <ScreenLayout
       eyebrow={`03 / Лаборатория · Этап ${stage} из 5`}
       title={title}
-      subtitle={
-        check === 'error'
-          ? 'Четыре фосфолипида перевёрнуты. Исправь только подсвеченные.'
-          : STAGE_SUBTITLES[stage]
-      }
+      subtitle={subtitle}
       activeStages={3}
       stepLabel="Шаг 3 из 4 · Мембрана"
       nextLabel="Продолжить"
@@ -117,37 +188,78 @@ export function MembraneLabScreen() {
 
       <div className={styles.grid}>
         <div className={styles.canvasCard}>
-          <MembraneCanvas
-            stage={stage}
-            topFlipped={topFlipped}
-            bottomFlipped={bottomFlipped}
-            proteins={proteins}
-            cholesterol={cholesterol}
-            chains={chains}
-            errorKeys={errorKeys}
-            onFlip={flipLipid}
-            onPlace={place}
-          />
+          {stage === 1 ? (
+            <AssemblyCanvas
+              outerHeadUp={outerHeadUp}
+              innerHeadUp={innerHeadUp}
+              wrongKeys={wrongKeys}
+              onAddLayer={addLayer}
+              onFlip={flipLipid}
+            />
+          ) : (
+            <MembraneCanvas
+              stage={stage}
+              outerHeadUp={outerHeadUp ?? correctRow(true)}
+              innerHeadUp={innerHeadUp ?? correctRow(false)}
+              proteins={proteins}
+              selectedProtein={selectedProtein}
+              cholesterol={cholesterol}
+              chains={chains}
+              onPlace={place}
+            />
+          )}
           <p className={styles.canvasCaption}>Учебная модель · положение и размеры компонентов условны.</p>
         </div>
 
         <aside className={styles.sideCard}>
-          {stage === 1 && !bilayerDone && (
+          {stage === 1 && check === 'idle' && (
             <>
-              <h2 className={styles.sideTitle}>
-                {check === 'error' ? '! Проверь ориентацию' : 'Детали для сборки'}
-              </h2>
+              <h2 className={styles.sideTitle}>Детали для сборки</h2>
               <p className={styles.sideText}>
-                {check === 'error'
-                  ? 'Головки оказались внутри гидрофобной области. Нажми на подсвеченные фосфолипиды, чтобы перевернуть их.'
-                  : 'У фосфолипида есть гидрофильная головка и два гидрофобных хвоста. Головки смотрят в воду, хвосты — внутрь.'}
+                У типичного фосфолипида есть гидрофильная головка, взаимодействующая с водой, и два
+                гидрофобных хвоста, плохо взаимодействующих с водой.
               </p>
-              {check === 'error' && (
-                <div className={styles.feedback}>
-                  ! Часть фосфолипидов перевёрнута. Исправь только подсвеченные.
-                </div>
+              <PartDiagram orientation={orientation} />
+              <div className={styles.toggleGroup} role="group" aria-label="Ориентация детали для сборки">
+                <button
+                  type="button"
+                  className={orientation === 'up' ? `${styles.toggleButton} ${styles.toggleActive}` : styles.toggleButton}
+                  aria-pressed={orientation === 'up'}
+                  onClick={() => setOrientation('up')}
+                >
+                  Головка вверх
+                </button>
+                <button
+                  type="button"
+                  className={orientation === 'down' ? `${styles.toggleButton} ${styles.toggleActive}` : styles.toggleButton}
+                  aria-pressed={orientation === 'down'}
+                  onClick={() => setOrientation('down')}
+                >
+                  Головка вниз
+                </button>
+              </div>
+              <p className={styles.sideHint}>
+                Клик по слоту добавляет слой пачками в текущей ориентации, повторный клик заменяет
+                слой. Клик по фосфолипиду переворачивает его по одному.
+              </p>
+              <Button variant="teal" onClick={addBilayer}>
+                Добавить бислой
+              </Button>
+              {outerHeadUp !== null && innerHeadUp !== null && (
+                <Button onClick={checkBilayer}>Проверить ориентацию</Button>
               )}
-              <Button onClick={checkBilayer}>{check === 'error' ? 'Проверить снова' : 'Проверить сборку'}</Button>
+            </>
+          )}
+
+          {stage === 1 && check === 'error' && (
+            <>
+              <h2 className={styles.sideTitle}>! Проверь ориентацию</h2>
+              <p className={styles.sideText}>
+                Какая часть молекулы лучше взаимодействует с водой? Поверни головку в сторону среды,
+                а хвосты — внутрь бислоя.
+              </p>
+              <div className={styles.feedback}>Остальная сборка сохранена.</div>
+              <Button onClick={checkBilayer}>Проверить снова</Button>
             </>
           )}
 
@@ -163,20 +275,44 @@ export function MembraneLabScreen() {
             </>
           )}
 
-          {stage === 2 && (
+          {stage === 2 && !proteinsDone && (
             <>
-              <h2 className={styles.sideTitle}>Белки мембраны</h2>
+              <h2 className={styles.sideTitle}>Детали для сборки</h2>
               <p className={styles.sideText}>
-                Транспортные белки проходят через бислой и переносят вещества через мембрану.
+                Трансмембранные белки проходят через оба слоя; периферические связаны с поверхностью
+                мембраны. Выбери деталь и кликни по её слоту.
               </p>
+              <div className={styles.catalog}>
+                {MEMBRANE_PROTEINS.map((protein, index) => (
+                  <button
+                    key={protein.id}
+                    type="button"
+                    className={
+                      selectedProtein === index ? `${styles.chip} ${styles.chipActive}` : styles.chip
+                    }
+                    aria-pressed={selectedProtein === index}
+                    onClick={() => setSelectedProtein(index)}
+                  >
+                    {protein.label}
+                  </button>
+                ))}
+              </div>
               <div className={styles.progress}>Размещено: {proteins.filter(Boolean).length} из {proteins.length}</div>
-              {proteinsDone ? (
-                <Button variant="teal" onClick={() => goToStage(3)}>
-                  Добавить холестерин
-                </Button>
-              ) : (
-                <p className={styles.sideHint}>Нажми на пунктирные слоты в модели мембраны.</p>
-              )}
+              <p className={styles.sideHint}>
+                Клик по названию подсвечивает слот, клик по слоту встраивает белок.
+              </p>
+            </>
+          )}
+
+          {stage === 2 && proteinsDone && (
+            <>
+              <h2 className={styles.sideTitle}>✓ Белки на месте</h2>
+              <p className={styles.sideText}>
+                Первый проходит через бислой; второй связан с поверхностью мембраны или выступает белка.
+              </p>
+              <Button variant="teal" onClick={() => goToStage(3)}>
+                К холестерину
+              </Button>
             </>
           )}
 

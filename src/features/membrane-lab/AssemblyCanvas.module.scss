@@ -1,0 +1,41 @@
+@use '../../styles/tokens' as *;
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.slotGroup {
+  cursor: pointer;
+}
+
+.slot {
+  fill: rgba(255, 255, 255, 0.35);
+  stroke: $color-teal-500;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+
+  .slotGroup:hover & {
+    fill: rgba(21, 156, 176, 0.15);
+  }
+}
+
+.slotLabel {
+  font-size: 13px;
+  fill: $color-blue-800;
+  pointer-events: none;
+}
+
+.errorRect {
+  fill: rgba(173, 53, 40, 0.05);
+  stroke: $color-lab-error;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.errorLabel {
+  font-size: 12px;
+  fill: $color-lab-error;
+  pointer-events: none;
+}

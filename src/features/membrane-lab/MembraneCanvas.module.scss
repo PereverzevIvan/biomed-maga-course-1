@@ -6,50 +6,10 @@
   height: auto;
 }
 
-.hydrophobicBand {
-  fill: rgba(21, 156, 176, 0.07);
-}
-
-.zoneLabel {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  fill: $color-caption;
-}
-
-.lipid {
+.callout {
+  font-size: 12px;
+  fill: $color-blue-800;
   pointer-events: none;
-}
-
-.lipidClickable {
-  cursor: pointer;
-
-  &:hover .head {
-    stroke: $color-blue-950;
-    stroke-width: 2;
-  }
-}
-
-.head {
-  fill: $color-teal-500;
-}
-
-.tail {
-  fill: none;
-  stroke: #e8a25e;
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.errorRing {
-  fill: none;
-  stroke: $color-lab-error;
-  stroke-width: 2;
-  stroke-dasharray: 4 3;
-}
-
-.protein {
-  fill: #8d7fd6;
 }
 
 .cholesterol {
@@ -78,4 +38,10 @@
   &:hover {
     fill: rgba(21, 156, 176, 0.15);
   }
+}
+
+.slotActive {
+  stroke: $color-coral-500;
+  stroke-width: 2.5;
+  fill: rgba(245, 103, 69, 0.08);
 }

@@ -101,6 +101,73 @@
   font-weight: 600;
 }
 
+// Каталог деталей этапа 2 (макет «13 / Лаборатория · Белки»).
+.catalog {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1;
+}
+
+.chip {
+  padding: 6px 12px;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-button;
+  background-color: $color-surface;
+  color: $color-caption;
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-teal-500;
+    color: $color-blue-950;
+  }
+}
+
+.chipActive {
+  border-color: $color-coral-500;
+  background-color: rgba(245, 103, 69, 0.08);
+  color: $color-blue-950;
+  font-weight: 600;
+}
+
+// Схема детали в сайдбаре этапа 1 (макет «10 / Лаборатория · Начало»).
+.partDiagram {
+  width: 230px;
+  height: auto;
+}
+
+.partLabel {
+  font-size: 11px;
+  fill: $color-caption;
+}
+
+.leader {
+  stroke: $color-border-light;
+  stroke-width: 1;
+}
+
+.toggleGroup {
+  display: flex;
+  gap: $space-1;
+}
+
+.toggleButton {
+  padding: 8px 14px;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-button;
+  background-color: $color-surface;
+  color: $color-caption;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.toggleActive {
+  border-color: $color-teal-500;
+  background-color: $color-teal-100;
+  color: $color-blue-950;
+  font-weight: 600;
+}
+
 // Макет рассчитан на 1440px; на узких экранах раскладка складывается.
 @media (max-width: 1100px) {
   .grid {

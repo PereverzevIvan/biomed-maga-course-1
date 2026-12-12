@@ -1,0 +1,16 @@
+@use '../../../styles/tokens' as *;
+
+.zoneLabel {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: $color-caption;
+}
+
+.lipidClickable {
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
