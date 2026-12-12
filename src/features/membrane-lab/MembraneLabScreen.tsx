@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { AnswerCard } from '../../components/ui/AnswerCard/AnswerCard';
 import { Button } from '../../components/ui/Button/Button';
+import { Modal } from '../../components/ui/Modal/Modal';
+import { MembraneIllustration } from '../../components/illustrations/MembraneIllustration/MembraneIllustration';
 import { labStages } from '../../data/stages';
 import { useScreenNav } from '../../app/navigation';
 import phospholipidUrl from '../../components/illustrations/MembraneParts/svg/phospholipid.svg';
@@ -127,6 +129,8 @@ export function MembraneLabScreen() {
   const [explanation, setExplanation] = useState<number | null>(null);
   const [explanationError, setExplanationError] = useState(false);
   const [finished, setFinished] = useState(false);
+  // Модальное окно с исходной иллюстрацией мембраны (UI-kit, узел 100:357).
+  const [showOriginal, setShowOriginal] = useState(false);
 
   const bilayerDone = check === 'success';
   const proteinsDone = proteinCheck === 'success';
@@ -281,6 +285,12 @@ export function MembraneLabScreen() {
               : undefined
       }
     >
+      <div className={styles.toolbar}>
+        <Button variant="outline" onClick={() => setShowOriginal(true)}>
+          Исходная схема мембраны
+        </Button>
+      </div>
+
       {stage < 5 && (
         <>
           <ol className={styles.stepper}>
@@ -596,6 +606,12 @@ export function MembraneLabScreen() {
             </ul>
           </aside>
         </div>
+      )}
+
+      {showOriginal && (
+        <Modal title="Исходная схема мембраны" onClose={() => setShowOriginal(false)}>
+          <MembraneIllustration />
+        </Modal>
       )}
     </ScreenLayout>
   );

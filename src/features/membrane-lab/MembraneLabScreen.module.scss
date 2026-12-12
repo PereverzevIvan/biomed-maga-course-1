@@ -101,6 +101,13 @@
   font-weight: 600;
 }
 
+// Кнопка просмотра исходной иллюстрации мембраны (над рабочей областью).
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: $space-2;
+}
+
 // Экран 16 «Объяснение»: тёмная карточка сравнения + карточки-ответы.
 .explainGrid {
   display: grid;
