@@ -6,6 +6,7 @@ import { labStages } from '../../data/stages';
 import { useScreenNav } from '../../app/navigation';
 import phospholipidUrl from '../../components/illustrations/MembraneParts/svg/phospholipid.svg';
 import {
+  MEMBRANE_CHAINS_IDS,
   MEMBRANE_CHOLESTEROL_IDS,
   MEMBRANE_PROTEINS,
   MEMBRANE_SLOT_X,
@@ -25,7 +26,7 @@ const STAGE_TITLES: Record<number, string> = {
   1: 'Собери фосфолипидный бислой',
   2: 'Трансмембранный и периферический белки',
   3: 'Разместить холестерин среди фосфолипидов',
-  4: 'Добавь углеводные цепи',
+  4: 'Углеводные цепи',
   5: 'Как работает мембрана',
 };
 
@@ -33,7 +34,7 @@ const STAGE_SUBTITLES: Record<number, string> = {
   1: 'Расположи фосфолипиды в два слоя: головки — к среде, хвосты — внутрь бислоя.',
   2: 'Первый проходит через бислой; второй связан с поверхностью мембраны или выступает белка.',
   3: 'Кольцевая часть находится среди хвостов, полярная группа близка к головкам.',
-  4: 'Нажми на слоты, чтобы добавить углеводные цепи на внешней стороне мембраны.',
+  4: 'Добавь цепи к подходящим белку и липиду.',
   5: 'Посмотри, из каких частей состоит собранная мембрана и что она делает.',
 };
 
@@ -97,7 +98,8 @@ export function MembraneLabScreen() {
     Array(MEMBRANE_CHOLESTEROL_IDS.length).fill(false),
   );
   const [selectedCholesterol, setSelectedCholesterol] = useState<number | null>(null);
-  const [chains, setChains] = useState<boolean[]>([false, false, false]);
+  const [chains, setChains] = useState<boolean[]>(() => Array(MEMBRANE_CHAINS_IDS.length).fill(false));
+  const [selectedChain, setSelectedChain] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
 
   const bilayerDone = check === 'success';
@@ -214,6 +216,7 @@ export function MembraneLabScreen() {
               cholesterol={cholesterol}
               selectedCholesterol={selectedCholesterol}
               chains={chains}
+              selectedChain={selectedChain}
               onPlace={place}
             />
           )}
@@ -366,20 +369,42 @@ export function MembraneLabScreen() {
             </>
           )}
 
-          {stage === 4 && (
+          {stage === 4 && !chainsDone && (
             <>
-              <h2 className={styles.sideTitle}>Углеводные цепи</h2>
+              <h2 className={styles.sideTitle}>Детали для сборки</h2>
               <p className={styles.sideText}>
-                Цепи из сахаров на внешней стороне мембраны работают как «адреса» для клеток организма.
+                Углеводные цепи выступают во внеклеточную среду: цепь на белке образует
+                гликопротеин, цепь на липиде — гликолипид. Выбери деталь и кликни по её слоту.
               </p>
+              <div className={styles.catalog}>
+                {MEMBRANE_CHAINS_IDS.map((id, index) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={selectedChain === index ? `${styles.chip} ${styles.chipActive}` : styles.chip}
+                    aria-pressed={selectedChain === index}
+                    onClick={() => setSelectedChain(index)}
+                  >
+                    {partById(id).label}
+                  </button>
+                ))}
+              </div>
               <div className={styles.progress}>Размещено: {chains.filter(Boolean).length} из {chains.length}</div>
-              {chainsDone ? (
-                <Button variant="teal" onClick={() => goToStage(5)}>
-                  К объяснению
-                </Button>
-              ) : (
-                <p className={styles.sideHint}>Нажми на пунктирные слоты в модели мембраны.</p>
-              )}
+              <p className={styles.sideHint}>
+                Клик по названию подсвечивает слот, клик по слоту добавляет цепь.
+              </p>
+            </>
+          )}
+
+          {stage === 4 && chainsDone && (
+            <>
+              <h2 className={styles.sideTitle}>✓ Цепи связаны</h2>
+              <p className={styles.sideText}>
+                Цепи выступают во внеклеточную среду; показаны примеры гликопротеина и гликолипида.
+              </p>
+              <Button variant="teal" onClick={() => goToStage(5)}>
+                Объяснить
+              </Button>
             </>
           )}
 

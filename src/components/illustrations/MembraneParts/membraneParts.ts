@@ -71,6 +71,16 @@ export const MEMBRANE_PROTEINS: MembraneProteinPart[] = [
 // встраиваются между фосфолипидами, id части — в MEMBRANE_PARTS.
 export const MEMBRANE_CHOLESTEROL_IDS = ['cholesterol-left', 'cholesterol-right'] as const;
 
+// Углеводные цепи для этапа 4 (макет «15 / Лаборатория · Углеводные цепи»):
+// цепь на белке (гликопротеин) и цепь на липиде (гликолипид).
+export const MEMBRANE_CHAINS_IDS = ['chain-protein', 'chain-lipid'] as const;
+
+// Выноска на холсте для размещённой цепи (макет 15).
+export const CHAIN_CALLOUTS: Record<string, string> = {
+  'chain-protein': 'Гликопротеин',
+  'chain-lipid': 'Гликолипид',
+};
+
 export const partById = (id: string): MembranePart => {
   const part = MEMBRANE_PARTS.find((entry) => entry.id === id);
   if (!part) throw new Error(`Неизвестная часть мембраны: ${id}`);
