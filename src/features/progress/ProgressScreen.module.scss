@@ -1,0 +1,102 @@
+@use '../../styles/tokens' as *;
+
+// Тёмный баннер «4 / 4» с полосой прогресса.
+.banner {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3;
+  border-radius: $radius-card;
+  background-color: $color-blue-950;
+  color: $color-surface;
+  text-align: left;
+}
+
+.bannerScore {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.bannerBody {
+  flex: 1;
+}
+
+.bannerTitle {
+  margin: 0 0 $space-1;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.barFill {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background-color: $color-teal-500;
+}
+
+// Строки этапов.
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin: $space-3 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-3;
+  border-radius: $radius-card;
+  background-color: $color-surface;
+}
+
+.check {
+  color: $color-lab-success;
+  font-weight: 700;
+}
+
+.rowText {
+  flex: 1;
+}
+
+.rowTitle {
+  margin: 0;
+  font-size: 15px;
+  color: $color-blue-950;
+}
+
+.rowCaption {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: $color-caption;
+}
+
+.badge {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: $color-blue-800;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.note {
+  margin: $space-2 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: $color-caption;
+  text-align: left;
+}

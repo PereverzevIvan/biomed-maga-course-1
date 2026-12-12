@@ -1,0 +1,100 @@
+@use '../../styles/tokens' as *;
+
+// Тёмный герой «Задания завершены» с карточкой уровня.
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: $space-3;
+  padding: $space-4;
+  border-radius: $radius-screen;
+  background-color: $color-blue-950;
+  color: $color-surface;
+  text-align: left;
+}
+
+.heroTitle {
+  margin: 0 0 $space-2;
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+.heroCaption {
+  margin: 0 0 $space-3;
+  max-width: 420px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.heroActions {
+  display: flex;
+  gap: $space-2;
+}
+
+.heroSecondary {
+  border-color: transparent;
+  background-color: $color-surface;
+  color: $color-blue-950;
+}
+
+.levelCard {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-1;
+  padding: $space-3;
+  border-radius: $radius-card;
+  background-color: $color-teal-100;
+  color: $color-blue-950;
+}
+
+.levelCheck {
+  font-size: 24px;
+  color: $color-teal-500;
+}
+
+.levelTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.levelCaption {
+  margin: 0;
+  font-size: 12px;
+  color: $color-caption;
+}
+
+// Карточка «Самопроверка».
+.selfCheck {
+  margin-top: $space-3;
+  padding: $space-3;
+  border-radius: $radius-card;
+  background-color: $color-surface;
+  text-align: left;
+}
+
+.selfTitle {
+  margin: 0 0 $space-1;
+  font-size: 18px;
+  color: $color-blue-950;
+}
+
+.selfText {
+  margin: 0;
+  font-size: 14px;
+  color: $color-blue-950;
+}
+
+.selfHint {
+  margin: $space-1 0 0;
+  font-size: 13px;
+  color: $color-caption;
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}

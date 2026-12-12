@@ -11,6 +11,7 @@ export const SCREEN_PATHS = [
   '/synthesis',
   '/results',
   '/progress',
+  '/final',
 ] as const;
 
 /** Последовательная навигация между экранами каркаса. */

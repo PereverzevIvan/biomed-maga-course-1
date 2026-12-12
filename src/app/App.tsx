@@ -9,6 +9,7 @@ import { MembraneLabScreen } from '../features/membrane-lab/MembraneLabScreen';
 import { SynthesisScreen } from '../features/synthesis/SynthesisScreen';
 import { ResultsScreen } from '../features/results/ResultsScreen';
 import { ProgressScreen } from '../features/progress/ProgressScreen';
+import { FinalScreen } from '../features/progress/FinalScreen';
 
 // Маршруты соответствуют экранам макета «Screens / Core» (00–21).
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/synthesis" element={<SynthesisScreen />} />
         <Route path="/results" element={<ResultsScreen />} />
         <Route path="/progress" element={<ProgressScreen />} />
+        <Route path="/final" element={<FinalScreen />} />
       </Routes>
     </BrowserRouter>
   );
