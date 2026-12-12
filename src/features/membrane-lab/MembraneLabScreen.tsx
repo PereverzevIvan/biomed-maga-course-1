@@ -4,7 +4,7 @@ import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout'
 import { AnswerCard } from '../../components/ui/AnswerCard/AnswerCard';
 import { Button } from '../../components/ui/Button/Button';
 import { Modal } from '../../components/ui/Modal/Modal';
-import { MembraneIllustration } from '../../components/illustrations/MembraneIllustration/MembraneIllustration';
+import { MembraneScheme } from '../../components/illustrations/MembraneScheme/MembraneScheme';
 import { labStages } from '../../data/stages';
 import { useScreenNav } from '../../app/navigation';
 import phospholipidUrl from '../../components/illustrations/MembraneParts/svg/phospholipid.svg';
@@ -610,7 +610,7 @@ export function MembraneLabScreen() {
 
       {showOriginal && (
         <Modal title="Исходная схема мембраны" onClose={() => setShowOriginal(false)}>
-          <MembraneIllustration />
+          <MembraneScheme />
         </Modal>
       )}
     </ScreenLayout>
