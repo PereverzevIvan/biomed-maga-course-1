@@ -1,5 +1,5 @@
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
-import { MembraneIllustration } from '../../components/illustrations/MembraneIllustration/MembraneIllustration';
+import { MembraneScheme } from '../../components/illustrations/MembraneScheme/MembraneScheme';
 import { useScreenNav } from '../../app/navigation';
 import styles from './MembraneIntroScreen.module.scss';
 
@@ -23,7 +23,7 @@ export function MembraneIntroScreen() {
     >
       <div className={styles.grid}>
         <figure className={styles.figure}>
-          <MembraneIllustration />
+          <MembraneScheme />
           <figcaption className={styles.caption}>
             Подписи, формы и условные размеры служат учебными ориентирами.
           </figcaption>
