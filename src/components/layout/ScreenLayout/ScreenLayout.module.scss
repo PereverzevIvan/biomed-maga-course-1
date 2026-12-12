@@ -3,19 +3,15 @@
 .screen {
   display: flex;
   flex-direction: column;
-  max-width: 1440px;
   min-height: 100vh;
-  margin: 0 auto;
 }
 
 .card {
   display: flex;
   flex: 1;
   flex-direction: column;
-  margin: 0 20px 20px;
   padding: 0 40px 24px;
   background-color: $color-lab-canvas;
-  border-radius: $radius-screen;
 }
 
 .content {
