@@ -5,7 +5,12 @@ import { Button } from '../../components/ui/Button/Button';
 import { labStages } from '../../data/stages';
 import { useScreenNav } from '../../app/navigation';
 import phospholipidUrl from '../../components/illustrations/MembraneParts/svg/phospholipid.svg';
-import { MEMBRANE_PROTEINS, MEMBRANE_SLOT_X } from '../../components/illustrations/MembraneParts/membraneParts';
+import {
+  MEMBRANE_CHOLESTEROL_IDS,
+  MEMBRANE_PROTEINS,
+  MEMBRANE_SLOT_X,
+  partById,
+} from '../../components/illustrations/MembraneParts/membraneParts';
 import type { LipidLayer } from '../../components/illustrations/MembraneParts/BilayerLipids';
 import { AssemblyCanvas } from './AssemblyCanvas';
 import { MembraneCanvas } from './MembraneCanvas';
@@ -19,7 +24,7 @@ type CheckState = 'idle' | 'error' | 'success';
 const STAGE_TITLES: Record<number, string> = {
   1: 'Собери фосфолипидный бислой',
   2: 'Трансмембранный и периферический белки',
-  3: 'Добавь холестерин',
+  3: 'Разместить холестерин среди фосфолипидов',
   4: 'Добавь углеводные цепи',
   5: 'Как работает мембрана',
 };
@@ -27,7 +32,7 @@ const STAGE_TITLES: Record<number, string> = {
 const STAGE_SUBTITLES: Record<number, string> = {
   1: 'Расположи фосфолипиды в два слоя: головки — к среде, хвосты — внутрь бислоя.',
   2: 'Первый проходит через бислой; второй связан с поверхностью мембраны или выступает белка.',
-  3: 'Нажми на слоты, чтобы разместить молекулы холестерина между фосфолипидами.',
+  3: 'Кольцевая часть находится среди хвостов, полярная группа близка к головкам.',
   4: 'Нажми на слоты, чтобы добавить углеводные цепи на внешней стороне мембраны.',
   5: 'Посмотри, из каких частей состоит собранная мембрана и что она делает.',
 };
@@ -88,7 +93,10 @@ export function MembraneLabScreen() {
   const [wrongKeys, setWrongKeys] = useState<Set<number>>(new Set());
   const [proteins, setProteins] = useState<boolean[]>(() => Array(MEMBRANE_PROTEINS.length).fill(false));
   const [selectedProtein, setSelectedProtein] = useState<number | null>(null);
-  const [cholesterol, setCholesterol] = useState<boolean[]>([false, false, false, false]);
+  const [cholesterol, setCholesterol] = useState<boolean[]>(() =>
+    Array(MEMBRANE_CHOLESTEROL_IDS.length).fill(false),
+  );
+  const [selectedCholesterol, setSelectedCholesterol] = useState<number | null>(null);
   const [chains, setChains] = useState<boolean[]>([false, false, false]);
   const [finished, setFinished] = useState(false);
 
@@ -204,6 +212,7 @@ export function MembraneLabScreen() {
               proteins={proteins}
               selectedProtein={selectedProtein}
               cholesterol={cholesterol}
+              selectedCholesterol={selectedCholesterol}
               chains={chains}
               onPlace={place}
             />
@@ -316,20 +325,44 @@ export function MembraneLabScreen() {
             </>
           )}
 
-          {stage === 3 && (
+          {stage === 3 && !cholesterolDone && (
             <>
-              <h2 className={styles.sideTitle}>Холестерин</h2>
+              <h2 className={styles.sideTitle}>Детали для сборки</h2>
               <p className={styles.sideText}>
-                Молекулы холестерина встраиваются между фосфолипидами и делают мембрану устойчивой.
+                Холестерин встраивается между фосфолипидами: кольцевой частью — к хвостам, полярной
+                группой — к головкам. Выбери деталь и кликни по её слоту.
               </p>
+              <div className={styles.catalog}>
+                {MEMBRANE_CHOLESTEROL_IDS.map((id, index) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={
+                      selectedCholesterol === index ? `${styles.chip} ${styles.chipActive}` : styles.chip
+                    }
+                    aria-pressed={selectedCholesterol === index}
+                    onClick={() => setSelectedCholesterol(index)}
+                  >
+                    {partById(id).label}
+                  </button>
+                ))}
+              </div>
               <div className={styles.progress}>Размещено: {cholesterol.filter(Boolean).length} из {cholesterol.length}</div>
-              {cholesterolDone ? (
-                <Button variant="teal" onClick={() => goToStage(4)}>
-                  Добавить углеводные цепи
-                </Button>
-              ) : (
-                <p className={styles.sideHint}>Нажми на пунктирные слоты в модели мембраны.</p>
-              )}
+              <p className={styles.sideHint}>
+                Клик по названию подсвечивает слот, клик по слоту встраивает холестерин.
+              </p>
+            </>
+          )}
+
+          {stage === 3 && cholesterolDone && (
+            <>
+              <h2 className={styles.sideTitle}>✓ Холестерин встроен</h2>
+              <p className={styles.sideText}>
+                Кольцевая часть находится среди хвостов, полярная группа близка к головкам.
+              </p>
+              <Button variant="teal" onClick={() => goToStage(4)}>
+                К углеводам
+              </Button>
             </>
           )}
 

@@ -2,8 +2,13 @@
 // и добавляемые компоненты (белки, холестерин, углеводные цепи).
 import { MembraneBackdrop } from '../../components/illustrations/MembraneParts/MembraneBackdrop';
 import { BilayerLipids } from '../../components/illustrations/MembraneParts/BilayerLipids';
-import { MEMBRANE_PROTEINS, partById } from '../../components/illustrations/MembraneParts/membraneParts';
+import {
+  MEMBRANE_CHOLESTEROL_IDS,
+  MEMBRANE_PROTEINS,
+  partById,
+} from '../../components/illustrations/MembraneParts/membraneParts';
 import { PROTEIN_URLS } from '../../components/illustrations/MembraneParts/proteinAssets';
+import { CHOLESTEROL_URLS } from '../../components/illustrations/MembraneParts/cholesterolAssets';
 import styles from './MembraneCanvas.module.scss';
 
 export interface MembraneCanvasProps {
@@ -17,11 +22,12 @@ export interface MembraneCanvasProps {
   /** Выбранная в каталоге деталь этапа 2 — её слот подсвечивается. */
   selectedProtein: number | null;
   cholesterol: boolean[];
+  /** Выбранная деталь холестерина этапа 3. */
+  selectedCholesterol: number | null;
   chains: boolean[];
   onPlace: (kind: 'protein' | 'cholesterol' | 'chain', index: number) => void;
 }
 
-const CHOLESTEROL_X = [120, 320, 620, 840];
 const CHAIN_X = [260, 560, 820];
 
 export function MembraneCanvas({
@@ -31,6 +37,7 @@ export function MembraneCanvas({
   proteins,
   selectedProtein,
   cholesterol,
+  selectedCholesterol,
   chains,
   onPlace,
 }: MembraneCanvasProps) {
@@ -78,22 +85,30 @@ export function MembraneCanvas({
         );
       })}
 
-      {CHOLESTEROL_X.map((x, index) =>
-        cholesterol[index] ? (
-          <rect key={`c${index}`} className={styles.cholesterol} x={x - 5} y={170} width={10} height={60} rx={5} />
-        ) : stage === 3 ? (
+      {MEMBRANE_CHOLESTEROL_IDS.map((id, index) => {
+        const part = partById(id);
+        const x = part.x - part.padding;
+        const y = part.y - part.padding;
+        const w = part.w + part.padding * 2;
+        const h = part.h + part.padding * 2;
+
+        if (cholesterol[index]) {
+          return <image key={id} href={CHOLESTEROL_URLS[id]} x={x} y={y} width={w} height={h} />;
+        }
+        if (stage !== 3) return null;
+        return (
           <rect
-            key={`c${index}`}
-            className={styles.slot}
-            x={x - 5}
-            y={170}
-            width={10}
-            height={60}
-            rx={5}
+            key={id}
+            className={selectedCholesterol === index ? `${styles.slot} ${styles.slotActive}` : styles.slot}
+            x={x}
+            y={y}
+            width={w}
+            height={h}
+            rx={8}
             onClick={() => onPlace('cholesterol', index)}
           />
-        ) : null,
-      )}
+        );
+      })}
 
       {CHAIN_X.map((x, index) =>
         chains[index] ? (

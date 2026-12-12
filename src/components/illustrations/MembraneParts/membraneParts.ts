@@ -67,6 +67,10 @@ export const MEMBRANE_PROTEINS: MembraneProteinPart[] = [
   { id: 'protein-peripheral-cytoplasmic-3', label: 'Периферический · цитоплазма 3' },
 ];
 
+// Молекулы холестерина для этапа 3 (макет «14 / Лаборатория · Холестерин»):
+// встраиваются между фосфолипидами, id части — в MEMBRANE_PARTS.
+export const MEMBRANE_CHOLESTEROL_IDS = ['cholesterol-left', 'cholesterol-right'] as const;
+
 export const partById = (id: string): MembranePart => {
   const part = MEMBRANE_PARTS.find((entry) => entry.id === id);
   if (!part) throw new Error(`Неизвестная часть мембраны: ${id}`);
