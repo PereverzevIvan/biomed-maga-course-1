@@ -6,7 +6,8 @@
   align-items: center;
   gap: $space-2;
   min-height: $header-height;
-  padding: $space-2 $space-4;
+  // фон на всю ширину, содержимое ограничено 1440px
+  padding: $space-2 max($space-4, calc((100% - 1440px) / 2));
   background-color: $color-header-bg;
   color: #fff;
 }

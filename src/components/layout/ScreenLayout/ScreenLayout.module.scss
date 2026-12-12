@@ -10,7 +10,8 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 0 40px 24px;
+  // фон на всю ширину, содержимое ограничено 1440px
+  padding: 0 max(40px, calc((100% - 1440px) / 2)) 24px;
   background-color: $color-lab-canvas;
 }
 
