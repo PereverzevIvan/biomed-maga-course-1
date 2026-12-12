@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
+import { AnswerCard } from '../../components/ui/AnswerCard/AnswerCard';
 import { Button } from '../../components/ui/Button/Button';
 import { labStages } from '../../data/stages';
 import { useScreenNav } from '../../app/navigation';
@@ -27,7 +28,7 @@ const STAGE_TITLES: Record<number, string> = {
   2: 'Трансмембранный и периферический белки',
   3: 'Разместить холестерин среди фосфолипидов',
   4: 'Углеводные цепи',
-  5: 'Как работает мембрана',
+  5: 'Избирательная проницаемость мембраны',
 };
 
 const STAGE_SUBTITLES: Record<number, string> = {
@@ -35,8 +36,25 @@ const STAGE_SUBTITLES: Record<number, string> = {
   2: 'Первый проходит через бислой; второй связан с поверхностью мембраны или выступает белка.',
   3: 'Кольцевая часть находится среди хвостов, полярная группа близка к головкам.',
   4: 'Добавь цепи к подходящим белку и липиду.',
-  5: 'Посмотри, из каких частей состоит собранная мембрана и что она делает.',
+  5: 'Выберите объяснение.',
 };
+
+// Варианты объяснения избирательной проницаемости (макет «16 / Объяснение»).
+const EXPLANATIONS = [
+  'Мембрана — непроницаемая стенка.',
+  'Гидрофобная середина бислоя затрудняет прохождение заряженных ионов. Для переноса многих других веществ нужны мембранные белки: каналы, переносчики и насосы.',
+  'Все белки мембраны — каналы.',
+];
+const CORRECT_EXPLANATION = 1;
+
+// Чек-лист финального экрана (макет «17 / Готово»).
+const FINAL_CHECKLIST = [
+  'Фосфолипидный бислой',
+  'Два типа белков',
+  'Холестерин',
+  'Наружные углеводные цепи',
+  'Объяснение проницаемости',
+];
 
 // Склонение «фосфолипид» и согласование глагола для заголовка ошибки.
 function flippedPhrase(n: number): string {
@@ -100,6 +118,8 @@ export function MembraneLabScreen() {
   const [selectedCholesterol, setSelectedCholesterol] = useState<number | null>(null);
   const [chains, setChains] = useState<boolean[]>(() => Array(MEMBRANE_CHAINS_IDS.length).fill(false));
   const [selectedChain, setSelectedChain] = useState<number | null>(null);
+  const [explanation, setExplanation] = useState<number | null>(null);
+  const [explanationError, setExplanationError] = useState(false);
   const [finished, setFinished] = useState(false);
 
   const bilayerDone = check === 'success';
@@ -165,274 +185,351 @@ export function MembraneLabScreen() {
     if (kind === 'chain') setChains((prev) => prev.map((v, i) => (i === index ? true : v)));
   };
 
-  const title = stage === 1 && check === 'error' ? 'Ориентация фосфолипидов' : STAGE_TITLES[stage];
+  const isQuiz = stage === 5 && !finished;
+  const isDone = stage === 5 && finished;
 
-  const subtitle =
-    stage === 1 && check === 'error'
+  const checkExplanation = () => {
+    if (explanation === null) return;
+    if (explanation === CORRECT_EXPLANATION) {
+      setExplanationError(false);
+      setFinished(true);
+    } else {
+      setExplanationError(true);
+    }
+  };
+
+  const title = isDone
+    ? 'Модель плазматической мембраны собрана'
+    : stage === 1 && check === 'error'
+      ? 'Ориентация фосфолипидов'
+      : STAGE_TITLES[stage];
+
+  const subtitle = isDone
+    ? '5 из 5 этапов завершены.'
+    : stage === 1 && check === 'error'
       ? `${flippedPhrase(wrongKeys.size)}. Исправь только подсвеченные участки.`
       : STAGE_SUBTITLES[stage];
 
   return (
     <ScreenLayout
-      eyebrow={`03 / Лаборатория · Этап ${stage} из 5`}
+      eyebrow={isDone ? '03 / Лаборатория · Завершено' : `03 / Лаборатория · Этап ${stage} из 5`}
       title={title}
       subtitle={subtitle}
       activeStages={3}
-      stepLabel="Шаг 3 из 4 · Мембрана"
-      nextLabel="Продолжить"
+      stepLabel={
+        isDone
+          ? 'Дополнительный этап: синтез и обработка компонентов'
+          : isQuiz
+            ? 'Шаг 3 из 4 · Объяснение избирательной проницаемости'
+            : 'Шаг 3 из 4 · Мембрана'
+      }
+      nextLabel={isDone ? 'К синтезу' : isQuiz ? 'Проверить' : 'Продолжить'}
       onBack={goBack}
-      onNext={goNext}
+      onNext={isDone ? () => navigate('/results') : isQuiz ? checkExplanation : goNext}
     >
-      <ol className={styles.stepper}>
-        {labStages.map((labStage) => {
-          const state =
-            labStage.id < stage ? styles.stepDone : labStage.id === stage ? styles.stepActive : styles.stepTodo;
-          return (
-            <li key={labStage.id} className={`${styles.step} ${state}`}>
-              <span className={styles.stepNumber}>{labStage.id < stage ? '✓' : labStage.id}</span>
-              {labStage.title}
-            </li>
-          );
-        })}
-      </ol>
+      {stage < 5 && (
+        <>
+          <ol className={styles.stepper}>
+            {labStages.map((labStage) => {
+              const state =
+                labStage.id < stage ? styles.stepDone : labStage.id === stage ? styles.stepActive : styles.stepTodo;
+              return (
+                <li key={labStage.id} className={`${styles.step} ${state}`}>
+                  <span className={styles.stepNumber}>{labStage.id < stage ? '✓' : labStage.id}</span>
+                  {labStage.title}
+                </li>
+              );
+            })}
+          </ol>
 
-      <div className={styles.grid}>
-        <div className={styles.canvasCard}>
-          {stage === 1 ? (
-            <AssemblyCanvas
-              outerHeadUp={outerHeadUp}
-              innerHeadUp={innerHeadUp}
-              wrongKeys={wrongKeys}
-              onAddLayer={addLayer}
-              onFlip={flipLipid}
-            />
-          ) : (
-            <MembraneCanvas
-              stage={stage}
-              outerHeadUp={outerHeadUp ?? correctRow(true)}
-              innerHeadUp={innerHeadUp ?? correctRow(false)}
-              proteins={proteins}
-              selectedProtein={selectedProtein}
-              cholesterol={cholesterol}
-              selectedCholesterol={selectedCholesterol}
-              chains={chains}
-              selectedChain={selectedChain}
-              onPlace={place}
-            />
-          )}
-          <p className={styles.canvasCaption}>Учебная модель · положение и размеры компонентов условны.</p>
-        </div>
-
-        <aside className={styles.sideCard}>
-          {stage === 1 && check === 'idle' && (
-            <>
-              <h2 className={styles.sideTitle}>Детали для сборки</h2>
-              <p className={styles.sideText}>
-                У типичного фосфолипида есть гидрофильная головка, взаимодействующая с водой, и два
-                гидрофобных хвоста, плохо взаимодействующих с водой.
-              </p>
-              <PartDiagram orientation={orientation} />
-              <div className={styles.toggleGroup} role="group" aria-label="Ориентация детали для сборки">
-                <button
-                  type="button"
-                  className={orientation === 'up' ? `${styles.toggleButton} ${styles.toggleActive}` : styles.toggleButton}
-                  aria-pressed={orientation === 'up'}
-                  onClick={() => setOrientation('up')}
-                >
-                  Головка вверх
-                </button>
-                <button
-                  type="button"
-                  className={orientation === 'down' ? `${styles.toggleButton} ${styles.toggleActive}` : styles.toggleButton}
-                  aria-pressed={orientation === 'down'}
-                  onClick={() => setOrientation('down')}
-                >
-                  Головка вниз
-                </button>
-              </div>
-              <p className={styles.sideHint}>
-                Клик по слоту добавляет слой пачками в текущей ориентации, повторный клик заменяет
-                слой. Клик по фосфолипиду переворачивает его по одному.
-              </p>
-              <Button variant="teal" onClick={addBilayer}>
-                Добавить бислой
-              </Button>
-              {outerHeadUp !== null && innerHeadUp !== null && (
-                <Button onClick={checkBilayer}>Проверить ориентацию</Button>
+          <div className={styles.grid}>
+            <div className={styles.canvasCard}>
+              {stage === 1 ? (
+                <AssemblyCanvas
+                  outerHeadUp={outerHeadUp}
+                  innerHeadUp={innerHeadUp}
+                  wrongKeys={wrongKeys}
+                  onAddLayer={addLayer}
+                  onFlip={flipLipid}
+                />
+              ) : (
+                <MembraneCanvas
+                  stage={stage}
+                  outerHeadUp={outerHeadUp ?? correctRow(true)}
+                  innerHeadUp={innerHeadUp ?? correctRow(false)}
+                  proteins={proteins}
+                  selectedProtein={selectedProtein}
+                  cholesterol={cholesterol}
+                  selectedCholesterol={selectedCholesterol}
+                  chains={chains}
+                  selectedChain={selectedChain}
+                  onPlace={place}
+                />
               )}
-            </>
-          )}
+              <p className={styles.canvasCaption}>Учебная модель · положение и размеры компонентов условны.</p>
+            </div>
 
-          {stage === 1 && check === 'error' && (
-            <>
-              <h2 className={styles.sideTitle}>! Проверь ориентацию</h2>
-              <p className={styles.sideText}>
-                Какая часть молекулы лучше взаимодействует с водой? Поверни головку в сторону среды,
-                а хвосты — внутрь бислоя.
-              </p>
-              <div className={styles.feedback}>Остальная сборка сохранена.</div>
-              <Button onClick={checkBilayer}>Проверить снова</Button>
-            </>
-          )}
+            <aside className={styles.sideCard}>
+              {stage === 1 && check === 'idle' && (
+                <>
+                  <h2 className={styles.sideTitle}>Детали для сборки</h2>
+                  <p className={styles.sideText}>
+                    У типичного фосфолипида есть гидрофильная головка, взаимодействующая с водой, и два
+                    гидрофобных хвоста, плохо взаимодействующих с водой.
+                  </p>
+                  <PartDiagram orientation={orientation} />
+                  <div className={styles.toggleGroup} role="group" aria-label="Ориентация детали для сборки">
+                    <button
+                      type="button"
+                      className={orientation === 'up' ? `${styles.toggleButton} ${styles.toggleActive}` : styles.toggleButton}
+                      aria-pressed={orientation === 'up'}
+                      onClick={() => setOrientation('up')}
+                    >
+                      Головка вверх
+                    </button>
+                    <button
+                      type="button"
+                      className={orientation === 'down' ? `${styles.toggleButton} ${styles.toggleActive}` : styles.toggleButton}
+                      aria-pressed={orientation === 'down'}
+                      onClick={() => setOrientation('down')}
+                    >
+                      Головка вниз
+                    </button>
+                  </div>
+                  <p className={styles.sideHint}>
+                    Клик по слоту добавляет слой пачками в текущей ориентации, повторный клик заменяет
+                    слой. Клик по фосфолипиду переворачивает его по одному.
+                  </p>
+                  <Button variant="teal" onClick={addBilayer}>
+                    Добавить бислой
+                  </Button>
+                  {outerHeadUp !== null && innerHeadUp !== null && (
+                    <Button onClick={checkBilayer}>Проверить ориентацию</Button>
+                  )}
+                </>
+              )}
 
-          {stage === 1 && bilayerDone && (
-            <>
-              <h2 className={styles.sideTitle}>✓ Бислой собран</h2>
-              <p className={styles.sideText}>
-                Головки обоих слоёв обращены к водной среде, хвосты направлены внутрь.
-              </p>
-              <Button variant="teal" onClick={() => goToStage(2)}>
-                Добавить белки
-              </Button>
-            </>
-          )}
+              {stage === 1 && check === 'error' && (
+                <>
+                  <h2 className={styles.sideTitle}>! Проверь ориентацию</h2>
+                  <p className={styles.sideText}>
+                    Какая часть молекулы лучше взаимодействует с водой? Поверни головку в сторону среды,
+                    а хвосты — внутрь бислоя.
+                  </p>
+                  <div className={styles.feedback}>Остальная сборка сохранена.</div>
+                  <Button onClick={checkBilayer}>Проверить снова</Button>
+                </>
+              )}
 
-          {stage === 2 && !proteinsDone && (
-            <>
-              <h2 className={styles.sideTitle}>Детали для сборки</h2>
-              <p className={styles.sideText}>
-                Трансмембранные белки проходят через оба слоя; периферические связаны с поверхностью
-                мембраны. Выбери деталь и кликни по её слоту.
-              </p>
-              <div className={styles.catalog}>
-                {MEMBRANE_PROTEINS.map((protein, index) => (
-                  <button
-                    key={protein.id}
-                    type="button"
-                    className={
-                      selectedProtein === index ? `${styles.chip} ${styles.chipActive}` : styles.chip
-                    }
-                    aria-pressed={selectedProtein === index}
-                    onClick={() => setSelectedProtein(index)}
-                  >
-                    {protein.label}
-                  </button>
-                ))}
-              </div>
-              <div className={styles.progress}>Размещено: {proteins.filter(Boolean).length} из {proteins.length}</div>
-              <p className={styles.sideHint}>
-                Клик по названию подсвечивает слот, клик по слоту встраивает белок.
-              </p>
-            </>
-          )}
+              {stage === 1 && bilayerDone && (
+                <>
+                  <h2 className={styles.sideTitle}>✓ Бислой собран</h2>
+                  <p className={styles.sideText}>
+                    Головки обоих слоёв обращены к водной среде, хвосты направлены внутрь.
+                  </p>
+                  <Button variant="teal" onClick={() => goToStage(2)}>
+                    Добавить белки
+                  </Button>
+                </>
+              )}
 
-          {stage === 2 && proteinsDone && (
-            <>
-              <h2 className={styles.sideTitle}>✓ Белки на месте</h2>
-              <p className={styles.sideText}>
-                Первый проходит через бислой; второй связан с поверхностью мембраны или выступает белка.
-              </p>
-              <Button variant="teal" onClick={() => goToStage(3)}>
-                К холестерину
-              </Button>
-            </>
-          )}
+              {stage === 2 && !proteinsDone && (
+                <>
+                  <h2 className={styles.sideTitle}>Детали для сборки</h2>
+                  <p className={styles.sideText}>
+                    Трансмембранные белки проходят через оба слоя; периферические связаны с поверхностью
+                    мембраны. Выбери деталь и кликни по её слоту.
+                  </p>
+                  <div className={styles.catalog}>
+                    {MEMBRANE_PROTEINS.map((protein, index) => (
+                      <button
+                        key={protein.id}
+                        type="button"
+                        className={
+                          selectedProtein === index ? `${styles.chip} ${styles.chipActive}` : styles.chip
+                        }
+                        aria-pressed={selectedProtein === index}
+                        onClick={() => setSelectedProtein(index)}
+                      >
+                        {protein.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className={styles.progress}>Размещено: {proteins.filter(Boolean).length} из {proteins.length}</div>
+                  <p className={styles.sideHint}>
+                    Клик по названию подсвечивает слот, клик по слоту встраивает белок.
+                  </p>
+                </>
+              )}
 
-          {stage === 3 && !cholesterolDone && (
-            <>
-              <h2 className={styles.sideTitle}>Детали для сборки</h2>
-              <p className={styles.sideText}>
-                Холестерин встраивается между фосфолипидами: кольцевой частью — к хвостам, полярной
-                группой — к головкам. Выбери деталь и кликни по её слоту.
-              </p>
-              <div className={styles.catalog}>
-                {MEMBRANE_CHOLESTEROL_IDS.map((id, index) => (
-                  <button
-                    key={id}
-                    type="button"
-                    className={
-                      selectedCholesterol === index ? `${styles.chip} ${styles.chipActive}` : styles.chip
-                    }
-                    aria-pressed={selectedCholesterol === index}
-                    onClick={() => setSelectedCholesterol(index)}
-                  >
-                    {partById(id).label}
-                  </button>
-                ))}
-              </div>
-              <div className={styles.progress}>Размещено: {cholesterol.filter(Boolean).length} из {cholesterol.length}</div>
-              <p className={styles.sideHint}>
-                Клик по названию подсвечивает слот, клик по слоту встраивает холестерин.
-              </p>
-            </>
-          )}
+              {stage === 2 && proteinsDone && (
+                <>
+                  <h2 className={styles.sideTitle}>✓ Белки на месте</h2>
+                  <p className={styles.sideText}>
+                    Первый проходит через бислой; второй связан с поверхностью мембраны или выступает белка.
+                  </p>
+                  <Button variant="teal" onClick={() => goToStage(3)}>
+                    К холестерину
+                  </Button>
+                </>
+              )}
 
-          {stage === 3 && cholesterolDone && (
-            <>
-              <h2 className={styles.sideTitle}>✓ Холестерин встроен</h2>
-              <p className={styles.sideText}>
-                Кольцевая часть находится среди хвостов, полярная группа близка к головкам.
-              </p>
-              <Button variant="teal" onClick={() => goToStage(4)}>
-                К углеводам
-              </Button>
-            </>
-          )}
+              {stage === 3 && !cholesterolDone && (
+                <>
+                  <h2 className={styles.sideTitle}>Детали для сборки</h2>
+                  <p className={styles.sideText}>
+                    Холестерин встраивается между фосфолипидами: кольцевой частью — к хвостам, полярной
+                    группой — к головкам. Выбери деталь и кликни по её слоту.
+                  </p>
+                  <div className={styles.catalog}>
+                    {MEMBRANE_CHOLESTEROL_IDS.map((id, index) => (
+                      <button
+                        key={id}
+                        type="button"
+                        className={
+                          selectedCholesterol === index ? `${styles.chip} ${styles.chipActive}` : styles.chip
+                        }
+                        aria-pressed={selectedCholesterol === index}
+                        onClick={() => setSelectedCholesterol(index)}
+                      >
+                        {partById(id).label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className={styles.progress}>Размещено: {cholesterol.filter(Boolean).length} из {cholesterol.length}</div>
+                  <p className={styles.sideHint}>
+                    Клик по названию подсвечивает слот, клик по слоту встраивает холестерин.
+                  </p>
+                </>
+              )}
 
-          {stage === 4 && !chainsDone && (
-            <>
-              <h2 className={styles.sideTitle}>Детали для сборки</h2>
-              <p className={styles.sideText}>
-                Углеводные цепи выступают во внеклеточную среду: цепь на белке образует
-                гликопротеин, цепь на липиде — гликолипид. Выбери деталь и кликни по её слоту.
-              </p>
-              <div className={styles.catalog}>
-                {MEMBRANE_CHAINS_IDS.map((id, index) => (
-                  <button
-                    key={id}
-                    type="button"
-                    className={selectedChain === index ? `${styles.chip} ${styles.chipActive}` : styles.chip}
-                    aria-pressed={selectedChain === index}
-                    onClick={() => setSelectedChain(index)}
-                  >
-                    {partById(id).label}
-                  </button>
-                ))}
-              </div>
-              <div className={styles.progress}>Размещено: {chains.filter(Boolean).length} из {chains.length}</div>
-              <p className={styles.sideHint}>
-                Клик по названию подсвечивает слот, клик по слоту добавляет цепь.
-              </p>
-            </>
-          )}
+              {stage === 3 && cholesterolDone && (
+                <>
+                  <h2 className={styles.sideTitle}>✓ Холестерин встроен</h2>
+                  <p className={styles.sideText}>
+                    Кольцевая часть находится среди хвостов, полярная группа близка к головкам.
+                  </p>
+                  <Button variant="teal" onClick={() => goToStage(4)}>
+                    К углеводам
+                  </Button>
+                </>
+              )}
 
-          {stage === 4 && chainsDone && (
-            <>
-              <h2 className={styles.sideTitle}>✓ Цепи связаны</h2>
-              <p className={styles.sideText}>
-                Цепи выступают во внеклеточную среду; показаны примеры гликопротеина и гликолипида.
-              </p>
-              <Button variant="teal" onClick={() => goToStage(5)}>
-                Объяснить
-              </Button>
-            </>
-          )}
+              {stage === 4 && !chainsDone && (
+                <>
+                  <h2 className={styles.sideTitle}>Детали для сборки</h2>
+                  <p className={styles.sideText}>
+                    Углеводные цепи выступают во внеклеточную среду: цепь на белке образует
+                    гликопротеин, цепь на липиде — гликолипид. Выбери деталь и кликни по её слоту.
+                  </p>
+                  <div className={styles.catalog}>
+                    {MEMBRANE_CHAINS_IDS.map((id, index) => (
+                      <button
+                        key={id}
+                        type="button"
+                        className={selectedChain === index ? `${styles.chip} ${styles.chipActive}` : styles.chip}
+                        aria-pressed={selectedChain === index}
+                        onClick={() => setSelectedChain(index)}
+                      >
+                        {partById(id).label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className={styles.progress}>Размещено: {chains.filter(Boolean).length} из {chains.length}</div>
+                  <p className={styles.sideHint}>
+                    Клик по названию подсвечивает слот, клик по слоту добавляет цепь.
+                  </p>
+                </>
+              )}
 
-          {stage === 5 && !finished && (
-            <>
-              <h2 className={styles.sideTitle}>Жидко-мозаичная модель</h2>
-              <p className={styles.sideText}>
-                Собранная мембрана — это двойной слой фосфолипидов с встроенными белками, холестерином
-                и углеводными цепями. Она отделяет клетку от среды, контролирует транспорт веществ
-                и распознаёт «свои» клетки.
-              </p>
-              <Button onClick={() => setFinished(true)}>Завершить сборку</Button>
-            </>
-          )}
+              {stage === 4 && chainsDone && (
+                <>
+                  <h2 className={styles.sideTitle}>✓ Цепи связаны</h2>
+                  <p className={styles.sideText}>
+                    Цепи выступают во внеклеточную среду; показаны примеры гликопротеина и гликолипида.
+                  </p>
+                  <Button variant="teal" onClick={() => goToStage(5)}>
+                    Объяснить
+                  </Button>
+                </>
+              )}
+            </aside>
+          </div>
+        </>
+      )}
 
-          {stage === 5 && finished && (
-            <>
-              <h2 className={styles.sideTitle}>✓ Мембрана собрана</h2>
-              <p className={styles.sideText}>
-                Бислой, белки, холестерин и углеводные цепи на месте. Отличная работа!
-              </p>
-              <Button variant="teal" onClick={() => navigate('/results')}>
-                К результатам
-              </Button>
-            </>
-          )}
-        </aside>
-      </div>
+      {isQuiz && (
+        <div className={styles.explainGrid}>
+          <div className={styles.darkCard}>
+            <p className={styles.darkFormula}>O₂ / Na⁺</p>
+            <h2 className={styles.darkTitle}>Сравни кислород и ион натрия</h2>
+            <p className={styles.darkText}>
+              Некоторые небольшие неполярные молекулы, например кислород, могут проходить через
+              липидную часть.
+            </p>
+            <p className={styles.darkFoot}>Роль гидрофобной середины бислоя и мембранных белков.</p>
+          </div>
+
+          <div className={styles.explainCard}>
+            {EXPLANATIONS.map((text, index) => (
+              <AnswerCard
+                key={text}
+                label={text}
+                state={
+                  explanationError && explanation === index
+                    ? 'error'
+                    : explanation === index
+                      ? 'selected'
+                      : 'default'
+                }
+                onSelect={() => {
+                  setExplanation(index);
+                  setExplanationError(false);
+                }}
+              />
+            ))}
+            <p className={styles.sideHint}>
+              {explanationError
+                ? 'Неверно: заряженному иону мешает гидрофобная середина. Попробуй снова.'
+                : explanation !== null
+                  ? 'Выбран один ответ. Проверь, чтобы завершить лабораторию.'
+                  : 'Выбери объяснение.'}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {isDone && (
+        <div className={styles.grid}>
+          <div className={styles.canvasCard}>
+            <MembraneCanvas
+              stage={5}
+              outerHeadUp={correctRow(true)}
+              innerHeadUp={correctRow(false)}
+              proteins={Array(MEMBRANE_PROTEINS.length).fill(true)}
+              selectedProtein={null}
+              cholesterol={Array(MEMBRANE_CHOLESTEROL_IDS.length).fill(true)}
+              selectedCholesterol={null}
+              chains={Array(MEMBRANE_CHAINS_IDS.length).fill(true)}
+              selectedChain={null}
+              onPlace={() => {}}
+            />
+            <p className={styles.canvasCaption}>
+              Заданные места элементов в учебной схеме сборки — педагогическое упрощение.
+            </p>
+          </div>
+
+          <aside className={`${styles.sideCard} ${styles.sideCardSuccess}`}>
+            <h2 className={styles.scoreTitle}>✓ 5 / 5</h2>
+            <h3 className={styles.sideTitle}>Правильное положение компонентов</h3>
+            <ul className={styles.checklist}>
+              {FINAL_CHECKLIST.map((item) => (
+                <li key={item}>✓ {item}</li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      )}
     </ScreenLayout>
   );
 }

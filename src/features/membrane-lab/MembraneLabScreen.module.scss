@@ -101,6 +101,81 @@
   font-weight: 600;
 }
 
+// Экран 16 «Объяснение»: тёмная карточка сравнения + карточки-ответы.
+.explainGrid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: $space-3;
+  align-items: start;
+  text-align: left;
+}
+
+.darkCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-3;
+  border-radius: $radius-screen;
+  background-color: $color-blue-950;
+  color: $color-surface;
+}
+
+.darkFormula {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.darkTitle {
+  margin: 0;
+  font-size: 18px;
+}
+
+.darkText {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.darkFoot {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.explainCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-3;
+  border-radius: $radius-screen;
+  background-color: $color-surface;
+}
+
+// Экран 17 «Готово»: светлая карточка с чек-листом.
+.sideCardSuccess {
+  background-color: $color-teal-100;
+}
+
+.scoreTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: $color-lab-success;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: $color-blue-950;
+}
+
 // Каталог деталей этапа 2 (макет «13 / Лаборатория · Белки»).
 .catalog {
   display: flex;
@@ -171,6 +246,10 @@
 // Макет рассчитан на 1440px; на узких экранах раскладка складывается.
 @media (max-width: 1100px) {
   .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .explainGrid {
     grid-template-columns: 1fr;
   }
 }
