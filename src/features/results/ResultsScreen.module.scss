@@ -1,0 +1,117 @@
+@use '../../styles/tokens' as *;
+
+// Баннер «уровень завершён» с иллюстрацией клетки.
+.banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3;
+  border-radius: $radius-card;
+  background-color: $color-teal-100;
+  text-align: left;
+}
+
+.bannerEyebrow {
+  margin: 0 0 $space-1;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: $color-blue-800;
+}
+
+.bannerTitle {
+  margin: 0 0 $space-1;
+  font-size: 26px;
+  color: $color-blue-950;
+}
+
+.bannerCaption {
+  margin: 0;
+  font-size: 14px;
+  color: $color-caption;
+}
+
+.bannerImage {
+  width: 180px;
+}
+
+// Статистика: три круга с итогами.
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-3;
+  margin-top: $space-3;
+  text-align: left;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.statScore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background-color: $color-teal-100;
+  color: $color-blue-950;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.statTitle {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: $color-blue-950;
+}
+
+.statCaption {
+  margin: 0;
+  font-size: 13px;
+  color: $color-caption;
+}
+
+// Карточка «закрепи различие» с возвратом к заданию.
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  margin-top: $space-3;
+  padding: $space-3;
+  border-radius: $radius-card;
+  background-color: $color-surface;
+  text-align: left;
+}
+
+.cardTitle {
+  margin: 0 0 $space-1;
+  font-size: 18px;
+  color: $color-blue-950;
+}
+
+.cardText {
+  margin: 0;
+  font-size: 14px;
+  color: $color-caption;
+}
+
+@media (max-width: 1100px) {
+  .banner {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
