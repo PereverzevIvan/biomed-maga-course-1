@@ -1,59 +1,100 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
-import { useScreenNav } from '../../app/navigation';
+import { Button } from '../../components/ui/Button/Button';
+import { routeSteps, STAGE_TARGETS, RESULTS_STAGE_ID, TASK_STAGE_COUNT } from '../../data/stages';
+import { useProgress, type StageStatus } from './progressStore';
 import styles from './ProgressScreen.module.scss';
 
-// Этапы маршрута для экрана «20 / Мой прогресс» (макет).
-const STAGES = [
-  { title: 'Обучение', caption: 'Видео / конспект', badge: 'Материал изучен', to: '/learning' },
-  { title: 'Атлас и функции', caption: '12 структур животной клетки', badge: '12 / 12 после исправления', to: '/atlas' },
-  { title: 'Лаборатория', caption: 'Фосфолипидный бислой и компоненты', badge: '5 / 5 этапов', to: '/lab' },
-  { title: 'Объяснение', caption: 'Избирательная проницаемость', badge: 'Объяснение выбрано', to: '/lab' },
-];
+const STATUS_MARK: Record<StageStatus, string> = {
+  done: '✓',
+  current: '→',
+  todo: '○',
+};
 
-/** Экран «20 / Мой прогресс»: сводка по этапам маршрута. */
+const STATUS_LABEL: Record<StageStatus, string> = {
+  done: 'Завершено',
+  current: 'Сейчас здесь',
+  todo: 'Не начато',
+};
+
+/** Экран «20 / Мой прогресс» — отдельный от игрового пути: открывается
+ *  ссылкой в шапке с любого экрана и не является шагом цепочки. Показывает
+ *  реально завершённые этапы (отметки ставят сами экраны этапов) и кнопкой
+ *  «Вернуться к текущему шагу» возвращает на последний посещённый экран. */
 export function ProgressScreen() {
-  const { goBack, goNext } = useScreenNav();
+  const navigate = useNavigate();
+  const { stageStatus, doneCount, currentPath, finalReached } = useProgress();
+
+  const total = TASK_STAGE_COUNT;
+  const subtitle = finalReached
+    ? 'Уровень 01 полностью пройден.'
+    : doneCount === 0
+      ? 'Пока ни одно задание не начато.'
+      : `Заданий завершено: ${doneCount} из ${total}.`;
 
   return (
     <ScreenLayout
       eyebrow="МОЙ ПРОГРЕСС"
       title="Пройденные этапы"
-      subtitle="Все основные этапы завершены."
-      activeStages={4}
-      stepLabel="Прогресс по этапам"
-      nextLabel="Завершить"
-      onBack={goBack}
-      onNext={goNext}
+      subtitle={subtitle}
+      activeStages={doneCount}
     >
       <div className={styles.banner}>
-        <span className={styles.bannerScore}>4 / 4</span>
+        <span className={styles.bannerScore}>
+          {doneCount} / {total}
+        </span>
         <div className={styles.bannerBody}>
-          <p className={styles.bannerTitle}>Основных этапа завершено</p>
+          <p className={styles.bannerTitle}>
+            {finalReached ? 'Уровень 01 завершён' : 'Задания маршрута'}
+          </p>
           <div className={styles.bar}>
-            <div className={styles.barFill} />
+            <div
+              className={styles.barFill}
+              style={{ width: `${(doneCount / total) * 100}%` }}
+            />
           </div>
         </div>
+        {currentPath && (
+          <Button className={styles.returnButton} onClick={() => navigate(currentPath)}>
+            Вернуться к текущему шагу
+          </Button>
+        )}
       </div>
 
       <ol className={styles.rows}>
-        {STAGES.map((stage) => (
-          <li key={stage.title} className={styles.row}>
-            <span className={styles.check} aria-hidden="true">
-              ✓
-            </span>
-            <div className={styles.rowText}>
-              <h2 className={styles.rowTitle}>{stage.title}</h2>
-              <p className={styles.rowCaption}>{stage.caption}</p>
-            </div>
-            <Link className={styles.badge} to={stage.to}>
-              {stage.badge} ↗
-            </Link>
-          </li>
-        ))}
+        {routeSteps.map((step) => {
+          // «Проверка результатов» — просмотр итогов, а не задание:
+          // статус завершённости у него не показывается.
+          const isResults = step.id === RESULTS_STAGE_ID;
+          const status = stageStatus(step.id);
+          return (
+            <li key={step.id} className={styles.row}>
+              {!isResults && (
+                <span
+                  className={`${styles.check} ${styles[`check_${status}`]}`}
+                  aria-hidden="true"
+                >
+                  {STATUS_MARK[status]}
+                </span>
+              )}
+              <div className={styles.rowText}>
+                <h2 className={styles.rowTitle}>
+                  {String(step.id).padStart(2, '0')} · {step.title}
+                </h2>
+                <p className={styles.rowCaption}>{step.caption}</p>
+              </div>
+              {!isResults && (
+                <span className={`${styles.status} ${styles[`status_${status}`]}`}>
+                  {STATUS_LABEL[status]}
+                </span>
+              )}
+              <Link className={styles.badge} to={STAGE_TARGETS[step.id]}>
+                Открыть ↗
+              </Link>
+            </li>
+          );
+        })}
       </ol>
-
-      <p className={styles.note}>Дополнительно: синтез и обработка компонентов — пройдено.</p>
     </ScreenLayout>
   );
 }

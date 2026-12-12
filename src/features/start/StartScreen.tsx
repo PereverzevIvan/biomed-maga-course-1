@@ -2,13 +2,10 @@ import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { CellDiagram } from '../../components/illustrations/CellDiagram/CellDiagram';
 import { Button } from '../../components/ui/Button/Button';
-import { routeSteps } from '../../data/stages';
+import { routeSteps, STAGE_TARGETS } from '../../data/stages';
 import styles from './StartScreen.module.scss';
 
-/** Куда ведёт каждый шаг маршрута (порядок совпадает с routeSteps). */
-const ROUTE_TARGETS = ['/learning', '/atlas', '/lab', '/quiz'];
-
-/** Экран «00 / Старт»: приветствие, схема клетки и маршрут из 4 заданий. */
+/** Экран «00 / Старт»: приветствие, схема клетки и маршрут из 5 заданий. */
 export function StartScreen() {
   const navigate = useNavigate();
 
@@ -36,12 +33,12 @@ export function StartScreen() {
       <section className={styles.route}>
         <h2 className={styles.routeTitle}>Задания</h2>
         <ol className={styles.routeList}>
-          {routeSteps.map((step, index) => (
+          {routeSteps.map((step) => (
             <li key={step.id}>
               <button
                 type="button"
                 className={styles.routeCard}
-                onClick={() => navigate(ROUTE_TARGETS[index])}
+                onClick={() => navigate(STAGE_TARGETS[step.id])}
               >
                 <span className={styles.routeMarker}>{String(step.id).padStart(2, '0')}</span>
                 <span className={styles.routeBody}>

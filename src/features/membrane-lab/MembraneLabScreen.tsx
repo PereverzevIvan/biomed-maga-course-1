@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { AnswerCard } from '../../components/ui/AnswerCard/AnswerCard';
@@ -7,6 +7,7 @@ import { Modal } from '../../components/ui/Modal/Modal';
 import { MembraneScheme } from '../../components/illustrations/MembraneScheme/MembraneScheme';
 import { labStages } from '../../data/stages';
 import { useScreenNav } from '../../app/navigation';
+import { useProgress } from '../progress/progressStore';
 import phospholipidUrl from '../../components/illustrations/MembraneParts/svg/phospholipid.svg';
 import {
   MEMBRANE_CHAINS_IDS,
@@ -103,6 +104,7 @@ function PartDiagram({ orientation }: { orientation: 'up' | 'down' }) {
 export function MembraneLabScreen() {
   const navigate = useNavigate();
   const { goBack } = useScreenNav();
+  const { completeStage, recordLab } = useProgress();
 
   const [stage, setStage] = useState(1);
   // Этап 1: бислой собирается из деталей; хранится ориентация головки
@@ -236,6 +238,12 @@ export function MembraneLabScreen() {
             ? chainsDone
             : finished;
 
+  // Реальный прогресс лаборатории уходит в хранилище прогресса:
+  // экран «Результаты» показывает эти цифры, а не зашитые в макет.
+  useEffect(() => {
+    recordLab(stage - (stageDone ? 0 : 1), isDone);
+  }, [stage, stageDone, isDone, recordLab]);
+
   const checkExplanation = () => {
     if (explanation === null) return;
     if (explanation === CORRECT_EXPLANATION) {
@@ -260,22 +268,25 @@ export function MembraneLabScreen() {
 
   return (
     <ScreenLayout
-      eyebrow={isDone ? '03 / Лаборатория · Завершено' : `03 / Лаборатория · Этап ${stage} из 5`}
+      eyebrow={isDone ? '04 / Лаборатория · Завершено' : `03 / Лаборатория · Этап ${stage} из 5`}
       title={title}
       subtitle={subtitle}
-      activeStages={3}
+      activeStages={4}
       stepLabel={
         isDone
           ? 'Дополнительный этап: синтез и обработка компонентов'
           : isQuiz
-            ? 'Шаг 3 из 4 · Объяснение избирательной проницаемости'
-            : 'Шаг 3 из 4 · Мембрана'
+            ? 'Шаг 4 из 5 · Объяснение избирательной проницаемости'
+            : 'Шаг 4 из 5 · Мембрана'
       }
       nextLabel={isDone ? 'К синтезу' : isQuiz ? 'Проверить' : 'Продолжить'}
       onBack={goBack}
       onNext={
         isDone
-          ? () => navigate('/synthesis')
+          ? () => {
+              completeStage(4);
+              navigate('/synthesis');
+            }
           : isQuiz
             ? explanation !== null
               ? checkExplanation

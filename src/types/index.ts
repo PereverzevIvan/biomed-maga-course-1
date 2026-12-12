@@ -6,7 +6,7 @@ export interface AtlasStructure {
   func: string;
 }
 
-/** Шаг маршрута исследования (4 шага на экране «00 / Старт»). */
+/** Шаг маршрута исследования (5 шагов на экране «00 / Старт»). */
 export interface RouteStep {
   id: number;
   title: string;

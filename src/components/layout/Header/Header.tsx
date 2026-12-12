@@ -3,7 +3,7 @@ import { ProgressSteps } from '../../ui/ProgressSteps/ProgressSteps';
 import styles from './Header.module.scss';
 
 export interface HeaderProps {
-  /** Количество активных этапов (1–4) для точек-индикаторов. */
+  /** Количество активных этапов (1–5) для точек-индикаторов. */
   activeStages?: number;
 }
 
@@ -29,7 +29,7 @@ export function Header({ activeStages = 0 }: HeaderProps) {
             <span className={styles.badge}>↗</span>
           </Link>
         </div>
-        <ProgressSteps total={4} active={activeStages} />
+        <ProgressSteps total={5} active={activeStages} />
       </nav>
     </header>
   );

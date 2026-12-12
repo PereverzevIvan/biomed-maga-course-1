@@ -62,8 +62,43 @@
 }
 
 .check {
-  color: $color-lab-success;
+  flex-shrink: 0;
   font-weight: 700;
+}
+
+.check_done {
+  color: $color-lab-success;
+}
+
+.check_current {
+  color: $color-coral-500;
+}
+
+.check_todo {
+  color: $color-caption;
+}
+
+.status {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.status_done {
+  color: $color-lab-success;
+}
+
+.status_current {
+  color: $color-coral-500;
+  font-weight: 600;
+}
+
+.status_todo {
+  color: $color-caption;
+}
+
+// Кнопка возврата к текущему шагу внутри тёмного баннера.
+.returnButton {
+  flex-shrink: 0;
 }
 
 .rowText {

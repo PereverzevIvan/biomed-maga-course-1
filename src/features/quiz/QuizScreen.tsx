@@ -5,6 +5,7 @@ import { AtlasDiagram } from '../../components/illustrations/AtlasDiagram/AtlasD
 import { Button } from '../../components/ui/Button/Button';
 import { atlasStructures } from '../../data/atlas';
 import { MARKER_POSITIONS } from '../atlas/markerPositions';
+import { useProgress } from '../progress/progressStore';
 import styles from './QuizScreen.module.scss';
 
 const TOTAL = atlasStructures.length;
@@ -73,6 +74,7 @@ const pairsNominative = (n: number): string => {
  *  → возврат к выбору номера; «Проверить» открывает экран проверки. */
 export function QuizScreen() {
   const navigate = useNavigate();
+  const { completeStage, recordQuizCheck } = useProgress();
   const [answers, setAnswers] = useState<Record<number, Pair>>(() =>
     Object.fromEntries(atlasStructures.map((s) => [s.id, { name: null, func: null }])),
   );
@@ -121,6 +123,7 @@ export function QuizScreen() {
   };
 
   const openCheck = () => {
+    recordQuizCheck(correctCount);
     setSelectedError(errors[0]?.id ?? null);
     setStep('check');
   };
@@ -159,8 +162,8 @@ export function QuizScreen() {
         : step === 'check'
           ? errors.length > 0
             ? `Проверка · ${correctCount} / 12 верно · без штрафа за исправления`
-            : 'Шаг 2 из 4 завершён · 12 / 12 верно'
-          : 'Шаг 2 из 4 · Названия структур';
+            : 'Шаг 3 из 5 завершён · 12 / 12 верно'
+          : 'Шаг 3 из 5 · Сборка клетки';
 
   const onBack = () => {
     if (step === 'check') {
@@ -178,7 +181,10 @@ export function QuizScreen() {
     step === 'check'
       ? errors.length > 0
         ? () => openNumber(errors[0].id)
-        : () => navigate('/membrane')
+        : () => {
+            completeStage(3);
+            navigate('/membrane');
+          }
       : allComplete
         ? openCheck
         : undefined;
@@ -192,13 +198,13 @@ export function QuizScreen() {
       eyebrow={
         step === 'check'
           ? errors.length > 0
-            ? '02 / Задание А · Проверка'
-            : '02 / Задание А · Исправление'
-          : '02 / Задание А · Названия'
+            ? '03 / Задание А · Проверка'
+            : '03 / Задание А · Исправление'
+          : '03 / Задание А · Названия'
       }
       title={title}
       subtitle={subtitle}
-      activeStages={2}
+      activeStages={3}
       stepLabel={stepLabel}
       backLabel="Назад"
       onBack={onBack}

@@ -11,11 +11,11 @@ export function MembraneIntroScreen() {
 
   return (
     <ScreenLayout
-      eyebrow="03 / Мембрана · перед сборкой"
+      eyebrow="04 / Мембрана · перед сборкой"
       title="Как устроена плазматическая мембрана"
       subtitle="Собери мембрану"
-      activeStages={3}
-      stepLabel="Шаг 3 из 4 · Собери мембрану"
+      activeStages={4}
+      stepLabel="Шаг 4 из 5 · Сборка мембраны"
       backLabel="Назад"
       onBack={goBack}
       nextLabel="В лабораторию"

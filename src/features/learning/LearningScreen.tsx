@@ -5,6 +5,7 @@ import { CellDiagram } from '../../components/illustrations/CellDiagram/CellDiag
 import { Button } from '../../components/ui/Button/Button';
 import { moreLinks, noteSections, referenceLinks, videoSections } from '../../data/notes';
 import { useScreenNav } from '../../app/navigation';
+import { useProgress } from '../progress/progressStore';
 import { FormatToggle, type LearningView } from './FormatToggle';
 import { NotesTabs } from './NotesTabs';
 import styles from './LearningScreen.module.scss';
@@ -14,6 +15,7 @@ import styles from './LearningScreen.module.scss';
  *  TODO: экраны-подробности 02a–02c по ссылкам «Подробнее». */
 export function LearningScreen() {
   const { goBack, goNext } = useScreenNav();
+  const { completeStage } = useProgress();
   const location = useLocation();
   const navigate = useNavigate();
   // При возврате с подробностей открываем конспект, а не видео.
@@ -35,10 +37,13 @@ export function LearningScreen() {
           : 'Образовательный контент первого уровня'
       }
       activeStages={1}
-      stepLabel={view === 'video' ? 'Шаг 1 из 4 · Знакомство с клеткой' : 'Шаг 1 из 4 · Обучение'}
+      stepLabel={view === 'video' ? 'Шаг 1 из 5 · Знакомство с клеткой' : 'Шаг 1 из 5 · Обучение'}
       nextLabel="Открыть атлас"
       onBack={goBack}
-      onNext={goNext}
+      onNext={() => {
+        completeStage(1);
+        goNext?.();
+      }}
     >
       {view === 'video' ? (
         <div className={styles.videoGrid}>
@@ -112,7 +117,10 @@ export function LearningScreen() {
           <button
             type="button"
             className={styles.atlasLink}
-            onClick={() => navigate('/atlas')}
+            onClick={() => {
+              completeStage(1);
+              navigate('/atlas');
+            }}
           >
             Атлас клетки · 12 структур и их функции →
           </button>

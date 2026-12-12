@@ -12,7 +12,7 @@ export function FinalScreen() {
   return (
     <ScreenLayout
       eyebrow="ИССЛЕДОВАНИЕ ЗАВЕРШЕНО / УРОВЕНЬ 01"
-      activeStages={4}
+      activeStages={5}
       stepLabel="Обобщённая животная клетка · Конец уровня"
       nextLabel="На старт"
       onBack={goBack}

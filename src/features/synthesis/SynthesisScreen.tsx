@@ -47,14 +47,14 @@ export function SynthesisScreen() {
 
   return (
     <ScreenLayout
-      eyebrow="04 / ДОПОЛНИТЕЛЬНЫЙ ЭТАП"
+      eyebrow="05 / ДОПОЛНИТЕЛЬНЫЙ ЭТАП"
       title="Рибосомы, ЭПС и аппарат Гольджи"
       subtitle="Сопоставьте структуры с функциями."
-      activeStages={4}
+      activeStages={5}
       stepLabel="Функции структур"
       nextLabel="К результатам"
       onBack={goBack}
-      onNext={answeredCorrectly ? goNext : undefined}
+      onNext={answeredCorrectly ? () => goNext?.() : undefined}
     >
       <div className={styles.cards}>
         {CARDS.map((card) => (

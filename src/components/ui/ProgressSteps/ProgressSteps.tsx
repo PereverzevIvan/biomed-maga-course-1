@@ -1,13 +1,13 @@
 import styles from './ProgressSteps.module.scss';
 
 export interface ProgressStepsProps {
-  /** Общее число шагов (4 в макете). */
+  /** Общее число шагов (5 этапов маршрута). */
   total: number;
   /** Количество активных шагов (точки этапов в шапке). */
   active: number;
 }
 
-/** Точки этапов из шапки экранов (макет → «Этап 1…4»).
+/** Точки этапов из шапки экранов (макет → «Этап 1…5»).
  *  Активные — коралловые, неактивные — полупрозрачные белые. */
 export function ProgressSteps({ total, active }: ProgressStepsProps) {
   return (

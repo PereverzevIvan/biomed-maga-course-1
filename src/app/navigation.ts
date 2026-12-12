@@ -1,6 +1,8 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 
-/** Порядок экранов для последовательной навигации «назад / продолжить». */
+/** Порядок экранов для последовательной навигации «назад / продолжить».
+ *  «Мой прогресс» (/progress) в цепочку не входит: это отдельный экран,
+ *  который открывается ссылкой в шапке с любого места. */
 export const SCREEN_PATHS = [
   '/',
   '/learning',
@@ -10,7 +12,6 @@ export const SCREEN_PATHS = [
   '/lab',
   '/synthesis',
   '/results',
-  '/progress',
   '/final',
 ] as const;
 

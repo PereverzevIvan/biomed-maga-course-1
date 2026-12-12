@@ -5,6 +5,7 @@ import { AtlasDiagram } from '../../components/illustrations/AtlasDiagram/AtlasD
 import { atlasStructures } from '../../data/atlas';
 import { MARKER_POSITIONS } from './markerPositions';
 import { useScreenNav } from '../../app/navigation';
+import { useProgress } from '../progress/progressStore';
 import styles from './AtlasScreen.module.scss';
 
 const pad = (id: number) => String(id).padStart(2, '0');
@@ -14,6 +15,7 @@ const pad = (id: number) => String(id).padStart(2, '0');
 export function AtlasScreen() {
   const navigate = useNavigate();
   const { goNext } = useScreenNav();
+  const { completeStage } = useProgress();
   const [selectedId, setSelectedId] = useState<number>(3);
 
   const selected = atlasStructures.find((structure) => structure.id === selectedId);
@@ -24,11 +26,14 @@ export function AtlasScreen() {
       title="Исследуй клетку изнутри"
       subtitle="Выбери структуру справа, чтобы узнать её основную функцию."
       activeStages={2}
-      stepLabel="Шаг 2 из 4 · Атлас клетки"
+      stepLabel="Шаг 2 из 5 · Просмотр атласа"
       nextLabel="К заданию"
       backLabel="К конспекту"
       onBack={() => navigate('/learning', { state: { view: 'notes' } })}
-      onNext={goNext}
+      onNext={() => {
+        completeStage(2);
+        goNext?.();
+      }}
     >
       <div className={styles.body}>
         <div className={styles.diagramColumn}>
