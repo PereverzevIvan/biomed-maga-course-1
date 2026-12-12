@@ -100,7 +100,7 @@ function PartDiagram({ orientation }: { orientation: 'up' | 'down' }) {
 /** Лаборатория «09–17»: интерактивная сборка мембраны из пяти этапов. */
 export function MembraneLabScreen() {
   const navigate = useNavigate();
-  const { goBack, goNext } = useScreenNav();
+  const { goBack } = useScreenNav();
 
   const [stage, setStage] = useState(1);
   // Этап 1: бислой собирается из деталей; хранится ориентация головки
@@ -181,14 +181,6 @@ export function MembraneLabScreen() {
     }
   };
 
-  const goToStage = (next: number) => {
-    setStage(next);
-    setCheck('idle');
-    setWrongKeys(new Set());
-    setProteinCheck('idle');
-    setWrongProteinSlots(new Set());
-  };
-
   /** Выбранный белок встаёт в слот; повторный клик по белку снимает его. */
   const placeProtein = (slot: number) => {
     if (selectedProtein === null || placedProteins[slot] !== null) return;
@@ -227,6 +219,19 @@ export function MembraneLabScreen() {
   const isQuiz = stage === 5 && !finished;
   const isDone = stage === 5 && finished;
 
+  // Этап считается завершённым, когда выполнены все его действия;
+  // только тогда футерная кнопка «Продолжить» активируется.
+  const stageDone =
+    stage === 1
+      ? bilayerDone
+      : stage === 2
+        ? proteinsDone
+        : stage === 3
+          ? cholesterolDone
+          : stage === 4
+            ? chainsDone
+            : finished;
+
   const checkExplanation = () => {
     if (explanation === null) return;
     if (explanation === CORRECT_EXPLANATION) {
@@ -264,7 +269,17 @@ export function MembraneLabScreen() {
       }
       nextLabel={isDone ? 'К синтезу' : isQuiz ? 'Проверить' : 'Продолжить'}
       onBack={goBack}
-      onNext={isDone ? () => navigate('/results') : isQuiz ? checkExplanation : goNext}
+      onNext={
+        isDone
+          ? () => navigate('/results')
+          : isQuiz
+            ? explanation !== null
+              ? checkExplanation
+              : undefined
+            : stageDone
+              ? () => setStage(stage + 1)
+              : undefined
+      }
     >
       {stage < 5 && (
         <>
@@ -369,9 +384,7 @@ export function MembraneLabScreen() {
                   <p className={styles.sideText}>
                     Головки обоих слоёв обращены к водной среде, хвосты направлены внутрь.
                   </p>
-                  <Button variant="teal" onClick={() => goToStage(2)}>
-                    Добавить белки
-                  </Button>
+                  <p className={styles.sideHint}>Нажми «Продолжить» внизу, чтобы добавить белки.</p>
                 </>
               )}
 
@@ -425,9 +438,7 @@ export function MembraneLabScreen() {
                   <p className={styles.sideText}>
                     Первый проходит через бислой; второй связан с поверхностью мембраны или выступает белка.
                   </p>
-                  <Button variant="teal" onClick={() => goToStage(3)}>
-                    К холестерину
-                  </Button>
+                  <p className={styles.sideHint}>Нажми «Продолжить» внизу, чтобы добавить холестерин.</p>
                 </>
               )}
 
@@ -466,9 +477,7 @@ export function MembraneLabScreen() {
                   <p className={styles.sideText}>
                     Кольцевая часть находится среди хвостов, полярная группа близка к головкам.
                   </p>
-                  <Button variant="teal" onClick={() => goToStage(4)}>
-                    К углеводам
-                  </Button>
+                  <p className={styles.sideHint}>Нажми «Продолжить» внизу, чтобы добавить углеводные цепи.</p>
                 </>
               )}
 
@@ -505,9 +514,7 @@ export function MembraneLabScreen() {
                   <p className={styles.sideText}>
                     Цепи выступают во внеклеточную среду; показаны примеры гликопротеина и гликолипида.
                   </p>
-                  <Button variant="teal" onClick={() => goToStage(5)}>
-                    Объяснить
-                  </Button>
+                  <p className={styles.sideHint}>Нажми «Продолжить» внизу, чтобы перейти к объяснению.</p>
                 </>
               )}
             </aside>
