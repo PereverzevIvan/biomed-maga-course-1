@@ -110,8 +110,14 @@ export function MembraneLabScreen() {
   const [orientation, setOrientation] = useState<'up' | 'down'>('up');
   const [check, setCheck] = useState<CheckState>('idle');
   const [wrongKeys, setWrongKeys] = useState<Set<number>>(new Set());
-  const [proteins, setProteins] = useState<boolean[]>(() => Array(MEMBRANE_PROTEINS.length).fill(false));
+  // Этап 2: пользователь сам выбирает, какой белок в какой слот;
+  // проверка сравнивает тип белка с типом слота.
+  const [placedProteins, setPlacedProteins] = useState<(number | null)[]>(() =>
+    Array(MEMBRANE_PROTEINS.length).fill(null),
+  );
   const [selectedProtein, setSelectedProtein] = useState<number | null>(null);
+  const [proteinCheck, setProteinCheck] = useState<CheckState>('idle');
+  const [wrongProteinSlots, setWrongProteinSlots] = useState<Set<number>>(new Set());
   const [cholesterol, setCholesterol] = useState<boolean[]>(() =>
     Array(MEMBRANE_CHOLESTEROL_IDS.length).fill(false),
   );
@@ -123,7 +129,9 @@ export function MembraneLabScreen() {
   const [finished, setFinished] = useState(false);
 
   const bilayerDone = check === 'success';
-  const proteinsDone = proteins.every(Boolean);
+  const proteinsDone = proteinCheck === 'success';
+  const placedProteinCount = placedProteins.filter((part) => part !== null).length;
+  const allProteinsPlaced = placedProteinCount === MEMBRANE_PROTEINS.length;
   const cholesterolDone = cholesterol.every(Boolean);
   const chainsDone = chains.every(Boolean);
 
@@ -177,10 +185,41 @@ export function MembraneLabScreen() {
     setStage(next);
     setCheck('idle');
     setWrongKeys(new Set());
+    setProteinCheck('idle');
+    setWrongProteinSlots(new Set());
   };
 
-  const place = (kind: 'protein' | 'cholesterol' | 'chain', index: number) => {
-    if (kind === 'protein') setProteins((prev) => prev.map((v, i) => (i === index ? true : v)));
+  /** Выбранный белок встаёт в слот; повторный клик по белку снимает его. */
+  const placeProtein = (slot: number) => {
+    if (selectedProtein === null || placedProteins[slot] !== null) return;
+    setPlacedProteins((prev) => prev.map((v, i) => (i === slot ? selectedProtein : v)));
+    setProteinCheck('idle');
+    setWrongProteinSlots(new Set());
+  };
+
+  const removeProtein = (slot: number) => {
+    setPlacedProteins((prev) => prev.map((v, i) => (i === slot ? null : v)));
+    setProteinCheck('idle');
+    setWrongProteinSlots(new Set());
+  };
+
+  /** Ошибка — белок не того типа, что предполагает слот. */
+  const checkProteins = () => {
+    const wrong = new Set<number>();
+    placedProteins.forEach((part, slot) => {
+      if (part !== null && MEMBRANE_PROTEINS[part].type !== MEMBRANE_PROTEINS[slot].type) wrong.add(slot);
+    });
+
+    if (wrong.size === 0) {
+      setProteinCheck('success');
+      setWrongProteinSlots(new Set());
+    } else {
+      setProteinCheck('error');
+      setWrongProteinSlots(wrong);
+    }
+  };
+
+  const place = (kind: 'cholesterol' | 'chain', index: number) => {
     if (kind === 'cholesterol') setCholesterol((prev) => prev.map((v, i) => (i === index ? true : v)));
     if (kind === 'chain') setChains((prev) => prev.map((v, i) => (i === index ? true : v)));
   };
@@ -257,12 +296,15 @@ export function MembraneLabScreen() {
                   stage={stage}
                   outerHeadUp={outerHeadUp ?? correctRow(true)}
                   innerHeadUp={innerHeadUp ?? correctRow(false)}
-                  proteins={proteins}
+                  placedProteins={placedProteins}
+                  wrongProteinSlots={wrongProteinSlots}
                   selectedProtein={selectedProtein}
                   cholesterol={cholesterol}
                   selectedCholesterol={selectedCholesterol}
                   chains={chains}
                   selectedChain={selectedChain}
+                  onPlaceProtein={placeProtein}
+                  onRemoveProtein={removeProtein}
                   onPlace={place}
                 />
               )}
@@ -338,7 +380,8 @@ export function MembraneLabScreen() {
                   <h2 className={styles.sideTitle}>Детали для сборки</h2>
                   <p className={styles.sideText}>
                     Трансмембранные белки проходят через оба слоя; периферические связаны с поверхностью
-                    мембраны. Выбери деталь и кликни по её слоту.
+                    мембраны. Выбери деталь и кликни по подходящему слоту — при проверке ошибочные
+                    позиции подсветятся.
                   </p>
                   <div className={styles.catalog}>
                     {MEMBRANE_PROTEINS.map((protein, index) => (
@@ -355,10 +398,24 @@ export function MembraneLabScreen() {
                       </button>
                     ))}
                   </div>
-                  <div className={styles.progress}>Размещено: {proteins.filter(Boolean).length} из {proteins.length}</div>
-                  <p className={styles.sideHint}>
-                    Клик по названию подсвечивает слот, клик по слоту встраивает белок.
-                  </p>
+                  <div className={styles.progress}>Размещено: {placedProteinCount} из {MEMBRANE_PROTEINS.length}</div>
+                  {proteinCheck === 'error' ? (
+                    <>
+                      <div className={styles.feedback}>
+                        Белок не соответствует слоту. Кликни по подсвеченному белку, чтобы снять его,
+                        и поставь подходящий.
+                      </div>
+                      <Button onClick={checkProteins}>Проверить снова</Button>
+                    </>
+                  ) : (
+                    <>
+                      <p className={styles.sideHint}>
+                        Клик по названию подсвечивает слот, клик по слоту ставит выбранный белок,
+                        клик по установленному белку снимает его.
+                      </p>
+                      {allProteinsPlaced && <Button onClick={checkProteins}>Проверить сборку</Button>}
+                    </>
+                  )}
                 </>
               )}
 
@@ -506,12 +563,15 @@ export function MembraneLabScreen() {
               stage={5}
               outerHeadUp={correctRow(true)}
               innerHeadUp={correctRow(false)}
-              proteins={Array(MEMBRANE_PROTEINS.length).fill(true)}
+              placedProteins={MEMBRANE_PROTEINS.map((_, index) => index)}
+              wrongProteinSlots={new Set()}
               selectedProtein={null}
               cholesterol={Array(MEMBRANE_CHOLESTEROL_IDS.length).fill(true)}
               selectedCholesterol={null}
               chains={Array(MEMBRANE_CHAINS_IDS.length).fill(true)}
               selectedChain={null}
+              onPlaceProtein={() => {}}
+              onRemoveProtein={() => {}}
               onPlace={() => {}}
             />
             <p className={styles.canvasCaption}>

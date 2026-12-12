@@ -48,23 +48,29 @@ export const MEMBRANE_SLOT_X: number[] = [
   534.5, 567.5, 600.5, 633.5, 666.5, 699.5, 732.5, 765.5, 798.5, 831.5, 864.5, 897.5, 930.5,
 ];
 
+// Тип белка: определяет, какой слот ему подходит.
+export type MembraneProteinType = 'transmembrane' | 'integral' | 'outer' | 'inner';
+
 // Белки мембраны для этапа 2 (макет «13 / Лаборатория · Белки»):
-// id части в MEMBRANE_PARTS, название в каталоге деталей и выноска на холсте.
+// id части в MEMBRANE_PARTS, название в каталоге деталей, тип и выноска на холсте.
+// Слоты на холсте наследуют тип своей позиции, поэтому пользователь может
+// поставить белок не туда — проверка подсветит несоответствие.
 export interface MembraneProteinPart {
   id: string;
   label: string;
+  type: MembraneProteinType;
   callout?: { text: string; side: 'top' | 'bottom' };
 }
 
 export const MEMBRANE_PROTEINS: MembraneProteinPart[] = [
-  { id: 'protein-transmembrane-channel', label: 'Трансмембранный канал', callout: { text: 'Трансмембранный белок', side: 'top' } },
-  { id: 'protein-transmembrane-extra', label: 'Трансмембранный дополнительный' },
-  { id: 'protein-integral', label: 'Интегральный белок' },
-  { id: 'protein-peripheral-extracellular-1', label: 'Периферический · наружный 1', callout: { text: 'Периферический белок', side: 'top' } },
-  { id: 'protein-peripheral-extracellular-2', label: 'Периферический · наружный 2' },
-  { id: 'protein-peripheral-cytoplasmic-1', label: 'Периферический · цитоплазма 1' },
-  { id: 'protein-peripheral-cytoplasmic-2', label: 'Периферический · цитоплазма 2', callout: { text: 'Периферический белок', side: 'bottom' } },
-  { id: 'protein-peripheral-cytoplasmic-3', label: 'Периферический · цитоплазма 3' },
+  { id: 'protein-transmembrane-channel', label: 'Трансмембранный канал', type: 'transmembrane', callout: { text: 'Трансмембранный белок', side: 'top' } },
+  { id: 'protein-transmembrane-extra', label: 'Трансмембранный дополнительный', type: 'transmembrane' },
+  { id: 'protein-integral', label: 'Интегральный белок', type: 'integral' },
+  { id: 'protein-peripheral-extracellular-1', label: 'Периферический · наружный 1', type: 'outer', callout: { text: 'Периферический белок', side: 'top' } },
+  { id: 'protein-peripheral-extracellular-2', label: 'Периферический · наружный 2', type: 'outer' },
+  { id: 'protein-peripheral-cytoplasmic-1', label: 'Периферический · цитоплазма 1', type: 'inner' },
+  { id: 'protein-peripheral-cytoplasmic-2', label: 'Периферический · цитоплазма 2', type: 'inner', callout: { text: 'Периферический белок', side: 'bottom' } },
+  { id: 'protein-peripheral-cytoplasmic-3', label: 'Периферический · цитоплазма 3', type: 'inner' },
 ];
 
 // Молекулы холестерина для этапа 3 (макет «14 / Лаборатория · Холестерин»):

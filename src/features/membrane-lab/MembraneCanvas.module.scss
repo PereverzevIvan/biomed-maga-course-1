@@ -41,3 +41,19 @@
   stroke-width: 2.5;
   fill: rgba(245, 103, 69, 0.08);
 }
+
+.slotError {
+  fill: rgba(173, 53, 40, 0.06);
+  stroke: $color-lab-error;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  pointer-events: none;
+}
+
+.placedClickable {
+  cursor: pointer;
+
+  &:hover image {
+    opacity: 0.85;
+  }
+}

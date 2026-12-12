@@ -20,29 +20,35 @@ export interface MembraneCanvasProps {
   /** Ориентация головки по слотам наружного / цитоплазматического ряда. */
   outerHeadUp: boolean[];
   innerHeadUp: boolean[];
-  /** Размещённые белки / холестерин / углеводные цепи. */
-  proteins: boolean[];
+  /** Слоты этапа 2: индекс белка из каталога или null (слот пуст). */
+  placedProteins: (number | null)[];
+  /** Слоты с белком не того типа — подсвечиваются при проверке. */
+  wrongProteinSlots: Set<number>;
   /** Выбранная в каталоге деталь этапа 2 — её слот подсвечивается. */
   selectedProtein: number | null;
+  /** Размещённый холестерин / углеводные цепи. */
   cholesterol: boolean[];
-  /** Выбранная деталь холестерина этапа 3. */
   selectedCholesterol: number | null;
   chains: boolean[];
-  /** Выбранная деталь цепей этапа 4. */
   selectedChain: number | null;
-  onPlace: (kind: 'protein' | 'cholesterol' | 'chain', index: number) => void;
+  onPlaceProtein: (slot: number) => void;
+  onRemoveProtein: (slot: number) => void;
+  onPlace: (kind: 'cholesterol' | 'chain', index: number) => void;
 }
 
 export function MembraneCanvas({
   stage,
   outerHeadUp,
   innerHeadUp,
-  proteins,
+  placedProteins,
+  wrongProteinSlots,
   selectedProtein,
   cholesterol,
   selectedCholesterol,
   chains,
   selectedChain,
+  onPlaceProtein,
+  onRemoveProtein,
   onPlace,
 }: MembraneCanvasProps) {
   return (
@@ -50,25 +56,29 @@ export function MembraneCanvas({
       <MembraneBackdrop />
       <BilayerLipids outerHeadUp={outerHeadUp} innerHeadUp={innerHeadUp} />
 
-      {MEMBRANE_PROTEINS.map((protein, index) => {
-        const part = partById(protein.id);
+      {MEMBRANE_PROTEINS.map((slotPart, slot) => {
+        const part = partById(slotPart.id);
         const x = part.x - part.padding;
         const y = part.y - part.padding;
         const w = part.w + part.padding * 2;
         const h = part.h + part.padding * 2;
 
-        if (proteins[index]) {
+        const placedIndex = placedProteins[slot];
+        if (placedIndex !== null) {
+          const placed = MEMBRANE_PROTEINS[placedIndex];
+          const wrong = wrongProteinSlots.has(slot);
           return (
-            <g key={protein.id}>
-              <image href={PROTEIN_URLS[protein.id]} x={x} y={y} width={w} height={h} />
-              {protein.callout && (
+            <g key={slotPart.id} className={styles.placedClickable} onClick={() => onRemoveProtein(slot)}>
+              <image href={PROTEIN_URLS[placed.id]} x={x} y={y} width={w} height={h} />
+              {wrong && <rect className={styles.slotError} x={x - 4} y={y - 4} width={w + 8} height={h + 8} rx={10} />}
+              {slotPart.callout && (
                 <text
                   className={styles.callout}
                   x={part.x + part.w / 2}
-                  y={protein.callout.side === 'top' ? part.y - 10 : part.y + part.h + 20}
+                  y={slotPart.callout.side === 'top' ? part.y - 10 : part.y + part.h + 20}
                   textAnchor="middle"
                 >
-                  {protein.callout.text}
+                  {slotPart.callout.text}
                 </text>
               )}
             </g>
@@ -77,14 +87,14 @@ export function MembraneCanvas({
         if (stage !== 2) return null;
         return (
           <rect
-            key={protein.id}
-            className={selectedProtein === index ? `${styles.slot} ${styles.slotActive}` : styles.slot}
+            key={slotPart.id}
+            className={selectedProtein === slot ? `${styles.slot} ${styles.slotActive}` : styles.slot}
             x={x}
             y={y}
             width={w}
             height={h}
             rx={10}
-            onClick={() => onPlace('protein', index)}
+            onClick={() => onPlaceProtein(slot)}
           />
         );
       })}
@@ -125,12 +135,7 @@ export function MembraneCanvas({
           return (
             <g key={id}>
               <image href={CHAIN_URLS[id]} x={x} y={y} width={w} height={h} />
-              <text
-                className={styles.callout}
-                x={part.x + part.w / 2}
-                y={part.y - 10}
-                textAnchor="middle"
-              >
+              <text className={styles.callout} x={part.x + part.w / 2} y={part.y - 10} textAnchor="middle">
                 {CHAIN_CALLOUTS[id]}
               </text>
             </g>
