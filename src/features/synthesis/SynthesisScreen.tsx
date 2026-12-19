@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { useScreenNav } from '../../app/navigation';
-import cellUrl from '../../components/illustrations/CellDiagram/cell.svg';
+import cellUrl from '../../components/illustrations/CellDiagram/cell.png';
 import styles from './SynthesisScreen.module.scss';
 
 interface SynthesisCard {
@@ -20,7 +20,7 @@ const CARDS: SynthesisCard[] = [
     crop: { width: 1800, left: -1209.78, top: -770.28 },
   },
   {
-    eyebrow: '02 / ШЕРОХОВАТАЯ ЭПС',
+    eyebrow: '02 / ШЕРОХОВАТАЯ ЭПР',
     title: 'Начальная обработка',
     text: 'Обеспечивает сворачивание и начальную обработку многих секретируемых и мембранных белков.',
     crop: { width: 1152, left: -268.45, top: -334.75 },
@@ -48,7 +48,7 @@ export function SynthesisScreen() {
   return (
     <ScreenLayout
       eyebrow="05 / ДОПОЛНИТЕЛЬНЫЙ ЭТАП"
-      title="Рибосомы, ЭПС и аппарат Гольджи"
+      title="Рибосомы, ЭПР и аппарат Гольджи"
       subtitle="Сопоставьте структуры с функциями."
       activeStages={5}
       stepLabel="Функции структур"
@@ -75,12 +75,12 @@ export function SynthesisScreen() {
 
       <div className={styles.bottom}>
         <div className={styles.lipidCard}>
-          <h2 className={styles.cardTitle}>Гладкая ЭПС</h2>
+          <h2 className={styles.cardTitle}>Гладкий ЭПР</h2>
           <p className={styles.cardText}>
             Образует многие липиды с помощью ферментов сети гладких трубочек. Синтез липидов не
-            ограничивается только гладкой ЭПС.
+            ограничивается только гладким ЭПР.
           </p>
-          <p className={styles.note}>Шероховатую и гладкую ЭПС не называть одним и тем же.</p>
+          <p className={styles.note}>Шероховатый и гладкий ЭПР не называть одним и тем же.</p>
         </div>
 
         <div className={styles.questionCard}>

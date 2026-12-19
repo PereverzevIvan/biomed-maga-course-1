@@ -1,0 +1,11 @@
+# Обходной путь для непривилегированных LXC на Proxmox: runc 1.2+ пишет
+# sysctl net.ipv4.ip_unprivileged_port_start в новый network namespace,
+# а маппированный root не имеет над ним прав — контейнеры не стартуют
+# (opencontainers/runc#4968, #5058). С хостовой сетью новый netns не
+# создаётся, и ошибка исчезает; nginx слушает 80-й порт самого контейнера
+# LXC. Запуск:
+#   docker compose -f docker-compose.yml -f docker-compose.lxc.yml up -d
+services:
+  web:
+    network_mode: host
+    ports: []

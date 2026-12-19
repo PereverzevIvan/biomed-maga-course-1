@@ -90,7 +90,9 @@ export function AtlasScreen() {
                 <p className={styles.detailText}>{selected.func}</p>
               </>
             ) : (
-              <p className={styles.detailText}>Нажимай на названия, чтобы изучить все 12 структур.</p>
+              <p className={styles.detailText}>
+                Выбери одну из 12 структур. Позиция 13 показывает перенос белка.
+              </p>
             )}
           </div>
         </div>

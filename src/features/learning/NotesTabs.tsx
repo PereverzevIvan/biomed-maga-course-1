@@ -11,7 +11,7 @@ export interface NotesTab {
 /** Страницы конспекта: основной конспект и подробности 02a–02e. */
 const NOTES_TABS: NotesTab[] = [
   { label: 'Конспект', path: '/learning', view: 'notes' },
-  { label: 'ЭПС', path: '/learning/er' },
+  { label: 'ЭПР', path: '/learning/er' },
   { label: 'Митохондрии', path: '/learning/mitochondria' },
   { label: 'Цитоскелет', path: '/learning/cytoskeleton' },
   { label: 'Атомарный состав', path: '/learning/atomic' },

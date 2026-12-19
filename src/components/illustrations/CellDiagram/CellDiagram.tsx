@@ -1,4 +1,4 @@
-import cellUrl from './cell.svg';
+import cellUrl from './cell.png';
 import styles from './CellDiagram.module.scss';
 
 export interface CellDiagramProps {

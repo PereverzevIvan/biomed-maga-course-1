@@ -39,6 +39,38 @@ npm run build    # typecheck + сборка
 npm run lint     # oxlint
 ```
 
+## Продакшн-раздача через Docker
+
+nginx раздаёт содержимое папки `dist` (SPA: неизвестные маршруты отдают
+`index.html`, ассеты с хэшем кэшируются на год):
+
+```sh
+npm run build
+docker compose up -d     # сайт на http://localhost:8080
+docker compose down
+```
+
+Порт задан в `docker-compose.yml` как `8080:80` (левая часть — на хосте).
+`dist` и `nginx.conf` монтируются в контейнер только на чтение; после
+пересборки `dist` перезапуск не нужен — nginx читает файлы с диска.
+
+### Если сервер — непривилегированный LXC на Proxmox
+
+В непривилегированном LXC runc 1.2+ не может создать контейнеры: он пишет
+sysctl `net.ipv4.ip_unprivileged_port_start` в новый network namespace, а
+маппированный root прав на него не имеет (opencontainers/runc#4968, #5058).
+Обходной путь — хостовая сеть: контейнер не создаёт собственный netns, и
+nginx слушает 80-й порт самого LXC:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.lxc.yml up -d
+```
+
+Штатное исправление — на хосте Proxmox перевести LXC в privileged
+(`pct restore <vmid> … --unprivileged 0` и в конфиг: `features: nesting=1,keyctl=1,fuse=1`,
+`lxc.apparmor.profile: unconfined`, `lxc.cap.drop:`); после этого работает
+базовая схема с bridge-сетью и портом 8080.
+
 ## Структура
 
 ```
@@ -56,8 +88,10 @@ src/
 │   │   ├── Header/              # шапка: логотип, заголовок, навигация, точки этапов
 │   │   ├── ScreenLayout/        # шапка + рабочая область + нижняя навигация
 │   │   └── FooterNav/           # «← Назад», подпись шага, кнопка продолжения
-│   └── illustrations/           # научные векторные схемы из макета
-│       ├── CellDiagram/         # животная клетка (+ cell.svg из Figma)
+│   └── illustrations/           # научные схемы из макета
+│       ├── CellDiagram/         # животная клетка (cell.png, обновлённая схема)
+│       ├── AtlasDiagram/        # схема клетки с чипами 01–13 (atlas.png)
+│       ├── ErSchema/            # подробная схема ЭПР (er-schema.png)
 │       └── MembraneDiagram/     # фосфолипидный бислой (+ membrane.svg из Figma)
 ├── features/                    # экраны макета (страница «Screens / Core»)
 │   ├── start/                   # 00 / Старт
@@ -137,11 +171,15 @@ src/
 
 ## Измерения маркеров атласа
 
-Положения кликабельных чипов 01–12 на схеме клетки заданы в
-`src/features/atlas/markerPositions.ts` как проценты от viewBox иллюстрации
-`src/components/illustrations/AtlasDiagram/atlas.svg` (816×470). Значения
-вычислены из векторных путей чипов самого SVG (центры bounding box), а не
-оценочно по сетке — кольцо выбора точно совпадает с чипом.
+Положения кликабельных чипов 01–13 на схеме клетки заданы в
+`src/features/atlas/markerPositions.ts` как проценты от иллюстрации
+`src/components/illustrations/AtlasDiagram/atlas.png` (816×470). Значения
+взяты из абсолютных координат чипов в макете Figma (узел 100:907).
+Позиция 13 («Транспортные пузырьки») справочная: в атласе есть, в задании
+не проверяется (задание — структуры 01–12).
+
+Схемы клетки, атласа и ЭПР — растровые экспорты Figma (PNG): векторные SVG
+этих узлов слишком тяжёлые (атлас ~1.3 МБ) и не передавались через MCP.
 
 ## Следующие шаги
 

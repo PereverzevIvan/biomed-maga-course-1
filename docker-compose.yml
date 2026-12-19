@@ -1,0 +1,12 @@
+# Раздача собранного фронтенда (папка dist) через nginx.
+# Перед запуском нужно собрать проект: npm run build
+services:
+  web:
+    image: nginx:stable-alpine
+    container_name: cell-lab-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped

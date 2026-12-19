@@ -1,4 +1,4 @@
-import atlasUrl from './atlas.svg';
+import atlasUrl from './atlas.png';
 import styles from './AtlasDiagram.module.scss';
 
 export interface AtlasDiagramProps {
