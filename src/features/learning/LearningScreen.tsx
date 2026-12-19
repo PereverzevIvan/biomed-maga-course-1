@@ -38,9 +38,15 @@ export function LearningScreen() {
       }
       activeStages={1}
       stepLabel={view === 'video' ? 'Шаг 1 из 5 · Знакомство с клеткой' : 'Шаг 1 из 5 · Обучение'}
-      nextLabel="Открыть атлас"
+      // Цепочка конспекта: конспект → ЭПР → митохондрии → цитоскелет →
+      // атомарный состав → молекулярный состав → атлас клетки.
+      nextLabel={view === 'notes' ? 'ЭПР' : 'Открыть атлас'}
       onBack={goBack}
       onNext={() => {
+        if (view === 'notes') {
+          navigate('/learning/er');
+          return;
+        }
         completeStage(1);
         goNext?.();
       }}

@@ -5,6 +5,7 @@ import { ErSchema } from '../../components/illustrations/ErSchema/ErSchema';
 import { MitochondriaSchema } from '../../components/illustrations/MitochondriaSchema/MitochondriaSchema';
 import { CytoskeletonSchema } from '../../components/illustrations/CytoskeletonSchema/CytoskeletonSchema';
 import { detailPages, type DetailPage, type FractionScale } from '../../data/details';
+import { useProgress } from '../progress/progressStore';
 import { FormatToggle } from './FormatToggle';
 import { NotesTabs } from './NotesTabs';
 import styles from './DetailScreen.module.scss';
@@ -41,6 +42,7 @@ const DIAGRAMS = {
  *  С макетом «схемой»: переключатель формата, карточка схемы и карточки справа. */
 export function DetailScreen({ page }: { page: DetailPage }) {
   const navigate = useNavigate();
+  const { completeStage } = useProgress();
   const Diagram = page.diagram ? DIAGRAMS[page.diagram] : null;
 
   return (
@@ -53,7 +55,14 @@ export function DetailScreen({ page }: { page: DetailPage }) {
       backLabel={page.backLabel}
       nextLabel={page.nextLabel}
       onBack={() => navigate(page.backTo, page.backView ? { state: { view: page.backView } } : undefined)}
-      onNext={page.nextTo ? () => navigate(page.nextTo as string) : undefined}
+      onNext={
+        page.nextTo
+          ? () => {
+              if (page.nextCompleteStage) completeStage(page.nextCompleteStage);
+              navigate(page.nextTo as string);
+            }
+          : undefined
+      }
     >
       <>
         <NotesTabs />

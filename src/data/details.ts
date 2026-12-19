@@ -78,6 +78,8 @@ export interface DetailPage {
   backLabel?: string;
   nextLabel?: string;
   nextTo?: string;
+  /** Этап маршрута, отмечаемый завершённым при переходе по nextTo. */
+  nextCompleteStage?: number;
 }
 
 export const detailPages: Record<string, DetailPage> = {
@@ -148,8 +150,8 @@ export const detailPages: Record<string, DetailPage> = {
     backLabel: 'К конспекту',
     backTo: '/learning',
     backView: 'notes',
-    nextLabel: 'Открыть атлас',
-    nextTo: '/atlas',
+    nextLabel: 'Атомарный состав',
+    nextTo: '/learning/atomic',
   },
   atomic: {
     eyebrow: 'Справка / Химический состав · 1 из 2',
@@ -301,7 +303,9 @@ export const detailPages: Record<string, DetailPage> = {
     ],
     backLabel: 'Атомарный состав',
     backTo: '/learning/atomic',
-    nextLabel: 'К справке',
-    nextTo: '/learning/atomic',
+    nextLabel: 'Атлас клетки',
+    nextTo: '/atlas',
+    // Конец цепочки конспекта: открываем атлас и отмечаем этап изученным.
+    nextCompleteStage: 1,
   },
 };
