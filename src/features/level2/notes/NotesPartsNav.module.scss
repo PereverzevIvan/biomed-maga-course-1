@@ -1,0 +1,40 @@
+@use '../../../styles/tokens' as *;
+
+// Лента частей мини-конспектов: активная часть = текущий экран
+// (идея вкладок конспекта уровня 1, NotesTabs).
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1;
+  margin-top: $space-3;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  padding: 6px 10px;
+  border: 1px solid $color-border-light;
+  border-radius: 10px;
+  background-color: $color-surface;
+  color: $color-caption;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-teal-500;
+    color: $color-blue-950;
+  }
+}
+
+.pillActive {
+  border-color: transparent;
+  background-color: $color-blue-950;
+  color: #fff;
+
+  &:hover {
+    color: #fff;
+  }
+}

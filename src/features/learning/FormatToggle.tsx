@@ -5,10 +5,13 @@ export type LearningView = 'video' | 'notes';
 export interface FormatToggleProps {
   view: LearningView;
   onChange: (view: LearningView) => void;
+  /** Подписи вкладок (уровень 02 использует «Видео» / «Конспекты»). */
+  videoLabel?: string;
+  notesLabel?: string;
 }
 
 /** Переключатель формата обучения: «Видео» / «Конспект». */
-export function FormatToggle({ view, onChange }: FormatToggleProps) {
+export function FormatToggle({ view, onChange, videoLabel = '🎬 Видео', notesLabel = 'Конспект' }: FormatToggleProps) {
   return (
     <div className={styles.toggle} role="tablist" aria-label="Формат обучения">
       <button
@@ -18,7 +21,7 @@ export function FormatToggle({ view, onChange }: FormatToggleProps) {
         className={view === 'video' ? `${styles.tab} ${styles.tabActive}` : styles.tab}
         onClick={() => onChange('video')}
       >
-        🎬 Видео
+        {videoLabel}
       </button>
       <button
         type="button"
@@ -27,7 +30,7 @@ export function FormatToggle({ view, onChange }: FormatToggleProps) {
         className={view === 'notes' ? `${styles.tab} ${styles.tabActive}` : styles.tab}
         onClick={() => onChange('notes')}
       >
-        Конспект
+        {notesLabel}
       </button>
     </div>
   );

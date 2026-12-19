@@ -1,6 +1,7 @@
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ScreenLayout } from '../../../components/layout/ScreenLayout/ScreenLayout';
 import { LEVEL2_LINKS } from '../level2Header';
+import { NotesPartsNav } from './NotesPartsNav';
 import {
   findNote,
   noteScreens,
@@ -149,9 +150,11 @@ export function NoteScreen() {
       subtitle={note.subtitle}
       backLabel="Назад"
       nextLabel={note.nextLabel ?? 'Продолжить'}
-      onBack={prev ? () => navigate(`/level2/notes/${prev.id}`) : () => navigate('/level2')}
+      onBack={prev ? () => navigate(`/level2/notes/${prev.id}`) : () => navigate('/level2/video')}
       onNext={next ? () => navigate(`/level2/notes/${next.id}`) : () => navigate('/level2')}
     >
+      <NotesPartsNav currentId={note.id} />
+
       <div className={styles.blocks}>
         {note.blocks.map((block, i) => (
           <BlockView key={i} block={block} />

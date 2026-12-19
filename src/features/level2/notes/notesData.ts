@@ -1,27 +1,23 @@
 // Данные мини-конспектов уровня 02 «Почта клетки» (экраны 01.01–01.16 макета).
-// Картинки — кропы иллюстраций из SVG-макетов уровня два.
-import nucleus from '../../../components/illustrations/notes/nucleus.png';
-import nuclearPore from '../../../components/illustrations/notes/nuclear-pore.png';
+// Иллюстрации — векторные экспорты макета (папка «SVG» уровня два);
+// для рибосомы (01.04) векторного экспорта нет — растровый кроп макета.
+import nuclearTranscription from '../../../components/illustrations/notes/nuclear-transcription.svg';
+import nuclearPoreExport from '../../../components/illustrations/notes/nuclear-pore-export.svg';
 import ribosome from '../../../components/illustrations/notes/ribosome.png';
-import erEntry from '../../../components/illustrations/notes/er-entry.png';
-import polypeptide from '../../../components/illustrations/notes/polypeptide.png';
-import folding from '../../../components/illustrations/notes/folding.png';
-import qualityControl from '../../../components/illustrations/notes/quality-control.png';
-import vesicle from '../../../components/illustrations/notes/vesicle.png';
-import inEr from '../../../components/illustrations/notes/in-er.png';
-import budding from '../../../components/illustrations/notes/budding.png';
-import move from '../../../components/illustrations/notes/move.png';
-import fusion from '../../../components/illustrations/notes/fusion.png';
-import golgi from '../../../components/illustrations/notes/golgi.png';
-import secreted from '../../../components/illustrations/notes/secreted.png';
-import membraneProtein from '../../../components/illustrations/notes/membrane-protein.png';
-import lysosomal from '../../../components/illustrations/notes/lysosomal.png';
-import motor from '../../../components/illustrations/notes/motor.png';
-import motorSmall from '../../../components/illustrations/notes/motor-small.png';
-import beforeFusion from '../../../components/illustrations/notes/before-fusion.png';
-import poreOpen from '../../../components/illustrations/notes/pore-open.png';
-import fullFusion from '../../../components/illustrations/notes/full-fusion.png';
-import membraneFusion from '../../../components/illustrations/notes/membrane-fusion.png';
+import ribosomeEr from '../../../components/illustrations/notes/ribosome-er.svg';
+import polypeptide from '../../../components/illustrations/notes/polypeptide.svg';
+import folding from '../../../components/illustrations/notes/folding.svg';
+import qualityControl from '../../../components/illustrations/notes/quality-control.svg';
+import transportVesicle from '../../../components/illustrations/notes/transport-vesicle.svg';
+import inEr from '../../../components/illustrations/notes/in-er.svg';
+import budding from '../../../components/illustrations/notes/budding.svg';
+import movedVesicle from '../../../components/illustrations/notes/moved-vesicle.svg';
+import golgiFusion from '../../../components/illustrations/notes/golgi-fusion.svg';
+import golgiCisternae from '../../../components/illustrations/notes/golgi-cisternae.svg';
+import secretoryVesicle from '../../../components/illustrations/notes/secretory-vesicle.svg';
+import motorTransport from '../../../components/illustrations/notes/motor-transport.svg';
+import exocytosis from '../../../components/illustrations/notes/exocytosis.svg';
+import membraneAfterFusion from '../../../components/illustrations/notes/membrane-after-fusion.svg';
 
 /** Поверхность карточки: светлая, тёмная или бирюзовая. */
 export type Tone = 'light' | 'dark' | 'teal';
@@ -134,7 +130,7 @@ export const noteScreens: NoteScreenData[] = [
       {
         kind: 'side',
         figure: {
-          image: nucleus,
+          image: nuclearTranscription,
           imageAlt: 'Ядро: ДНК, РНК-полимераза и растущая мРНК',
           caption: 'ДНК → пре-мРНК → зрелая мРНК',
           note: 'ДНК остаётся в ядре; синтезируется РНК.',
@@ -170,7 +166,7 @@ export const noteScreens: NoteScreenData[] = [
       {
         kind: 'side',
         figure: {
-          image: nuclearPore,
+          image: nuclearPoreExport,
           imageAlt: 'Двойная ядерная оболочка, ядерная пора и выход мРНК в цитозоль',
           caption: 'Ядро → ядерная пора → цитозоль',
           note: 'Через пору выходит зрелая мРНК, а не белковая цепь.',
@@ -244,7 +240,7 @@ export const noteScreens: NoteScreenData[] = [
       {
         kind: 'side',
         figure: {
-          image: erEntry,
+          image: ribosomeEr,
           imageAlt: 'Рибосома на мембране ЭПС: растущая цепь поступает в просвет через белковый канал',
           text: 'Сигнал растущей цепи распознаёт частица SRP. Комплекс направляется к ЭПС; цепь поступает в просвет через белковый канал.',
         },
@@ -318,7 +314,7 @@ export const noteScreens: NoteScreenData[] = [
       {
         kind: 'side',
         figure: {
-          image: vesicle,
+          image: transportVesicle,
           imageAlt: 'Транспортная везикула с растворимым белком в просвете',
           caption: 'Растворимый белок',
           text: 'Находится в просвете, а не свободно в цитозоле.',
@@ -364,14 +360,14 @@ export const noteScreens: NoteScreenData[] = [
           },
           {
             num: '03',
-            image: move,
+            image: movedVesicle,
             imageAlt: 'Отделившийся пузырёк с белком внутри',
             title: 'Перемещение',
             text: 'Пузырёк отделяется и переносит белок внутри.',
           },
           {
             num: '04',
-            image: fusion,
+            image: golgiFusion,
             imageAlt: 'Пузырёк сливается с мембраной принимающего отдела',
             title: 'Слияние',
             text: 'Содержимое поступает в принимающий отдел.',
@@ -393,7 +389,7 @@ export const noteScreens: NoteScreenData[] = [
       {
         kind: 'side',
         figure: {
-          image: golgi,
+          image: golgiCisternae,
           imageAlt: 'Стопка цистерн аппарата Гольджи с везикулой',
           caption: 'Стопка уплощённых мембранных цистерн',
           note: 'Число цистерн варьирует. На схеме показан условный пример.',
@@ -432,7 +428,7 @@ export const noteScreens: NoteScreenData[] = [
         cols: 3,
         cards: [
           {
-            image: secreted,
+            image: transportVesicle,
             imageAlt: 'Секретируемый белок внутри везикулы',
             title: 'Секретируемый белок',
             text: 'Выделяется во внеклеточную среду.',
@@ -440,14 +436,14 @@ export const noteScreens: NoteScreenData[] = [
             tone: 'teal',
           },
           {
-            image: membraneProtein,
+            image: secretoryVesicle,
             imageAlt: 'Мембранный белок встраивается в мембрану везикулы',
             title: 'Мембранный белок',
             text: 'Встраивается в мембрану клетки.',
             tag: 'Мембранный путь',
           },
           {
-            image: lysosomal,
+            image: folding,
             imageAlt: 'Лизосомальный фермент с углеводной цепью',
             title: 'Лизосомальный фермент',
             text: 'Направляется через эндосомы в лизосому.',
@@ -465,7 +461,7 @@ export const noteScreens: NoteScreenData[] = [
       {
         kind: 'side',
         figure: {
-          image: motor,
+          image: motorTransport,
           imageAlt: 'Моторный белок связывает везикулу с микротрубочкой',
           caption: 'Моторный белок связывает везикулу с элементом цитоскелета.',
           text: 'Кинезины и динеины движутся по микротрубочкам. Миозины используют актиновые филаменты.',
@@ -516,7 +512,7 @@ export const noteScreens: NoteScreenData[] = [
       {
         kind: 'wide',
         figure: {
-          image: motorSmall,
+          image: motorTransport,
           imageAlt: 'Моторный белок на микротрубочке',
         },
         rows: {
@@ -542,14 +538,14 @@ export const noteScreens: NoteScreenData[] = [
         cards: [
           {
             num: '01',
-            image: beforeFusion,
+            image: secretoryVesicle,
             imageAlt: 'Белок внутри секреторной везикулы',
             title: 'До слияния',
             text: 'Белок внутри секреторной везикулы.',
           },
           {
             num: '02',
-            image: poreOpen,
+            image: exocytosis,
             imageAlt: 'Просвет везикулы соединяется с внеклеточной средой',
             title: 'Открытие поры',
             text: 'Просвет соединяется с внеклеточной средой.',
@@ -557,7 +553,7 @@ export const noteScreens: NoteScreenData[] = [
           },
           {
             num: '03',
-            image: fullFusion,
+            image: membraneAfterFusion,
             imageAlt: 'Мембрана везикулы включается в плазматическую мембрану',
             title: 'Полное слияние',
             text: 'Мембрана везикулы включается в плазматическую мембрану.',
@@ -616,7 +612,7 @@ export const noteScreens: NoteScreenData[] = [
       {
         kind: 'side',
         figure: {
-          image: membraneFusion,
+          image: exocytosis,
           imageAlt: 'Слияние везикулы с плазматической мембраной: внеклеточная среда и цитоплазма',
           text: 'Углеводная цепь, обращённая в просвет везикулы, после полного слияния оказывается на наружной стороне клетки.',
         },

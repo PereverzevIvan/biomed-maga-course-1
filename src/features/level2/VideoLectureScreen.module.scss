@@ -1,0 +1,104 @@
+@use '../../styles/tokens' as *;
+
+// Экран «01a · Видеолекция»: обзор слева, переключатель формата справа.
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: $space-3;
+  align-items: stretch;
+  margin-top: $space-3;
+}
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  padding: $space-4;
+  border-radius: $radius-card;
+  background-color: $color-teal-100;
+  text-align: left;
+}
+
+.overviewTitle {
+  margin: 0 0 $space-3;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: $color-blue-950;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-2;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-2;
+  border-radius: 12px;
+  background-color: $color-surface;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.overviewNote {
+  margin: $space-3 0 0;
+  font-size: 13px;
+  color: $color-caption;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-3;
+  border: 1px solid rgba(12, 67, 84, 0.1);
+  border-radius: $radius-card;
+  background-color: $color-surface;
+  text-align: left;
+}
+
+.sideTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: $color-blue-950;
+}
+
+.sectionList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sectionItem {
+  display: flex;
+  gap: $space-2;
+  font-size: 14px;
+  color: $color-blue-950;
+}
+
+.sectionNumber {
+  font-weight: 600;
+  color: $color-teal-500;
+}
+
+.sideButton {
+  width: 100%;
+  margin-top: auto;
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

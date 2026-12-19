@@ -3,6 +3,7 @@ import { ProgressProvider } from '../features/progress/ProgressContext';
 import { LevelSelectScreen } from '../features/levels/LevelSelectScreen';
 import { StartScreen } from '../features/start/StartScreen';
 import { Level2IntroScreen } from '../features/level2/Level2IntroScreen';
+import { VideoLectureScreen } from '../features/level2/VideoLectureScreen';
 import { NoteScreen } from '../features/level2/notes/NoteScreen';
 import { LearningScreen } from '../features/learning/LearningScreen';
 import { DetailRoute } from '../features/learning/DetailScreen';
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/" element={<LevelSelectScreen />} />
           <Route path="/level1" element={<StartScreen />} />
           <Route path="/level2" element={<Level2IntroScreen />} />
+          <Route path="/level2/video" element={<VideoLectureScreen />} />
           <Route path="/level2/notes/:id" element={<NoteScreen />} />
           <Route path="/learning" element={<LearningScreen />} />
           <Route path="/learning/:slug" element={<DetailRoute />} />

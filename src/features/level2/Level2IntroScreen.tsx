@@ -32,8 +32,8 @@ export function Level2IntroScreen() {
             Узнай, как органеллы взаимодействуют при синтезе, обработке и выделении белка за пределы
             клетки.
           </p>
-          <Button onClick={() => navigate('/level2/notes/01')}>Начать игру →</Button>
-          <p className={styles.note}>Уровень в разработке: сейчас доступен цикл мини-конспектов.</p>
+          <Button onClick={() => navigate('/level2/video')}>Начать игру →</Button>
+          <p className={styles.note}>Уровень в разработке: доступен этап обучения (видеолекция и конспекты).</p>
         </div>
 
         <div className={styles.heroIllustration}>
