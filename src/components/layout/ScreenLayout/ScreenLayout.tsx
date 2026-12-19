@@ -1,11 +1,15 @@
 import type { ReactNode } from 'react';
-import { Header } from '../Header/Header';
+import { Header, type HeaderLink } from '../Header/Header';
 import { FooterNav } from '../FooterNav/FooterNav';
 import styles from './ScreenLayout.module.scss';
 
 export interface ScreenLayoutProps {
   /** Надзаголовок, например «02 / АТЛАС КЛЕТКИ». */
   eyebrow?: string;
+  /** Заголовок шапки (по умолчанию — уровень 01). */
+  headerTitle?: string;
+  /** Ссылки шапки (по умолчанию — уровень 01). */
+  headerLinks?: HeaderLink[];
   /** Заголовок экрана. */
   title?: string;
   /** Подзаголовок под заголовком. */
@@ -28,6 +32,8 @@ export interface ScreenLayoutProps {
  *  и нижней навигацией (макет: 1440×960 на тёмном фоне). */
 export function ScreenLayout({
   eyebrow,
+  headerTitle,
+  headerLinks,
   title,
   subtitle,
   activeStages,
@@ -41,7 +47,7 @@ export function ScreenLayout({
 }: ScreenLayoutProps) {
   return (
     <div className={styles.screen}>
-      <Header activeStages={activeStages} />
+      <Header activeStages={activeStages} title={headerTitle} links={headerLinks} />
 
       <div className={styles.card}>
         <main className={styles.content}>

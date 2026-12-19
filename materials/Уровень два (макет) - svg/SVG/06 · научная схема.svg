@@ -1,0 +1,11 @@
+<svg width="400" height="380" viewBox="0 0 400 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M41 166.574H359V198.574H253C233 198.574 225 210.574 242 232.574C274 275.574 241 320.574 199 320.574C157 320.574 123 275.574 155 232.574C172 210.574 165 198.574 145 198.574H41V166.574Z" fill="#FBF7ED"/>
+<path d="M41 184.574H144C175 184.574 191 207.574 167 239.574C142 273.574 165 306.574 199 306.574C233 306.574 256 273.574 230 239.574C206 207.574 223 184.574 254 184.574H359V198.574H253C233 198.574 225 210.574 242 232.574C274 275.574 241 320.574 199 320.574C157 320.574 123 275.574 155 232.574C172 210.574 165 198.574 145 198.574H41V184.574Z" fill="#B9DCE8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#10576B"/>
+<path d="M44 191.574H143C169 191.574 178 208.574 161 235.574C132 274.574 161 313.574 199 313.574C237 313.574 265 274.574 236 235.574C218 208.574 228 191.574 255 191.574H356" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#159CB0"/>
+<path d="M183 268.574C191 255.574 205 267.574 197 276.574C189 285.574 186 289.574 197 293.574" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F56745"/>
+<path d="M194 175.574C206 165.574 215 179.574 205 187.574C195 195.574 193 199.574 201 205.574" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F56745"/>
+<path d="M151 122.574C163 106.574 178 121.574 168 132.574C158 143.574 155 145.574 167 149.574" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F56745"/>
+<path d="M222 109.574C232 95.5743 246 106.574 238 116.574C230 126.574 227 129.574 238 135.574" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F56745"/>
+<path d="M180 65.5743C188 52.5743 204 62.5743 197 73.5743C190 84.5743 184 86.5743 195 90.5743" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F56745"/>
+<path d="M202 148.574V122.574M209 131.574L202 122.574L195 131.574" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#10576B"/>
+</svg>

@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
  *  который открывается ссылкой в шапке с любого места. */
 export const SCREEN_PATHS = [
   '/',
+  '/level1',
   '/learning',
   '/atlas',
   '/quiz',

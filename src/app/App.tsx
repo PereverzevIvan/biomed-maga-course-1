@@ -1,6 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ProgressProvider } from '../features/progress/ProgressContext';
+import { LevelSelectScreen } from '../features/levels/LevelSelectScreen';
 import { StartScreen } from '../features/start/StartScreen';
+import { Level2IntroScreen } from '../features/level2/Level2IntroScreen';
 import { LearningScreen } from '../features/learning/LearningScreen';
 import { DetailRoute } from '../features/learning/DetailScreen';
 import { AtlasScreen } from '../features/atlas/AtlasScreen';
@@ -18,7 +20,9 @@ export default function App() {
     <BrowserRouter>
       <ProgressProvider>
         <Routes>
-          <Route path="/" element={<StartScreen />} />
+          <Route path="/" element={<LevelSelectScreen />} />
+          <Route path="/level1" element={<StartScreen />} />
+          <Route path="/level2" element={<Level2IntroScreen />} />
           <Route path="/learning" element={<LearningScreen />} />
           <Route path="/learning/:slug" element={<DetailRoute />} />
           <Route path="/atlas" element={<AtlasScreen />} />

@@ -1,0 +1,127 @@
+@use '../../styles/tokens' as *;
+
+// Герой уровня 02: текст слева, иллюстрация секреторного пути справа.
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: $space-4;
+  text-align: left;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-2;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-teal-500;
+}
+
+.title {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.1;
+  color: $color-blue-950;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 24px;
+  color: $color-blue-950;
+}
+
+.lead {
+  margin: 0;
+  max-width: 420px;
+  font-size: 15px;
+  color: $color-caption;
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: $color-caption;
+}
+
+.heroIllustration {
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// Обзор заданий уровня.
+.tasks {
+  margin-top: $space-4;
+  text-align: left;
+}
+
+.tasksTitle {
+  margin: 0 0 $space-2;
+  font-size: 20px;
+  color: $color-blue-950;
+}
+
+.tasksList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.taskCard {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-2;
+}
+
+.taskMarker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: $color-teal-100;
+  color: $color-blue-950;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.taskBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.taskName {
+  font-size: 15px;
+  font-weight: 600;
+  color: $color-blue-950;
+}
+
+.taskCaption {
+  font-size: 13px;
+  color: $color-caption;
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .tasksList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
