@@ -21,6 +21,15 @@
   text-align: center;
 }
 
+.contentLeft {
+  text-align: left;
+
+  .subtitle {
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
+
 .eyebrow {
   margin: 0 0 $space-1;
   font-size: 12px;

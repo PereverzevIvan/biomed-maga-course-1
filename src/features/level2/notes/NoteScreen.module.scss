@@ -1,0 +1,289 @@
+@use '../../../styles/tokens' as *;
+
+// Экраны мини-конспектов уровня 02: блоки макета 01.01–01.16.
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin-top: $space-3;
+}
+
+// ── Тёмный баннер ────────────────────────────────────────────────────
+.banner {
+  padding: 20px 24px;
+  border-radius: $radius-card;
+  background-color: $color-blue-950;
+  color: #fff;
+}
+
+.bannerTitle {
+  margin: 0 0 $space-1;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.bannerText {
+  margin: 0;
+  font-size: 14px;
+  line-height: $line-height-body;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+// ── Иллюстрация + колонка карточек ───────────────────────────────────
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: $space-3;
+  align-items: stretch;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  padding: $space-3;
+  border-radius: $radius-card;
+  background-color: $color-teal-100;
+}
+
+.figureLight {
+  background-color: $color-surface;
+}
+
+.figureImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figureHeading {
+  margin: 0 0 $space-2;
+  font-size: 18px;
+  font-weight: 700;
+  color: $color-blue-950;
+}
+
+.figureCaption {
+  margin: $space-2 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: $color-blue-950;
+}
+
+.figureText {
+  margin: $space-1 0 0;
+  font-size: 14px;
+  line-height: $line-height-body;
+  color: $color-caption;
+}
+
+.figureNote {
+  margin: $space-2 0 0;
+  font-size: 12px;
+  color: $color-caption;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: $space-3;
+}
+
+.chip {
+  padding: 10px 22px;
+  border-radius: $radius-button;
+  background-color: $color-blue-950;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sideCol {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+// ── Карточки ─────────────────────────────────────────────────────────
+.card {
+  padding: $space-2 $space-3;
+  border: 1px solid rgba(12, 67, 84, 0.1);
+  border-radius: $radius-card;
+  background-color: $color-surface;
+}
+
+.cardDark {
+  border-color: transparent;
+  background-color: $color-blue-950;
+}
+
+.cardTeal {
+  border-color: transparent;
+  background-color: $color-teal-100;
+}
+
+.cardNum {
+  font-size: 20px;
+  font-weight: 700;
+  color: $color-teal-500;
+
+  .cardDark & {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.cardValue {
+  font-size: 28px;
+  font-weight: 700;
+  color: $color-teal-500;
+}
+
+.cardImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: $space-2;
+}
+
+.cardTitle {
+  margin: $space-1 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: $color-blue-950;
+
+  .cardDark & {
+    color: #fff;
+  }
+}
+
+.cardText {
+  margin: $space-1 0 0;
+  font-size: 13px;
+  line-height: $line-height-body;
+  color: $color-caption;
+
+  .cardDark & {
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.cardExample {
+  margin: $space-2 0 0;
+  font-size: 13px;
+  line-height: $line-height-body;
+  color: $color-caption;
+
+  .cardDark & {
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.cardTag {
+  margin-top: $space-3;
+  font-size: 12px;
+  color: $color-caption;
+}
+
+// ── Строки-«пилюли» ──────────────────────────────────────────────────
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  margin-top: $space-2;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background-color: #f6f1e5;
+}
+
+.rowDark {
+  background-color: $color-teal-100;
+}
+
+.rowHighlight {
+  background-color: $color-teal-100;
+}
+
+.rowNum {
+  font-size: 14px;
+  font-weight: 700;
+  color: $color-blue-950;
+}
+
+.rowText {
+  font-size: 14px;
+  color: $color-blue-950;
+}
+
+.rowsNote {
+  margin: $space-2 0 0;
+  font-size: 12px;
+  color: $color-caption;
+
+  .cardDark & {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+// ── Сетки карточек ───────────────────────────────────────────────────
+.cards {
+  display: grid;
+  gap: $space-2;
+}
+
+.cards1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cards2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cards3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cards4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+// ── Широкая карточка (иллюстрация + условия) ─────────────────────────
+.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: $space-3;
+  align-items: center;
+  padding: $space-3;
+  border-radius: $radius-card;
+  background-color: $color-teal-100;
+}
+
+.wideTitle {
+  margin: 0 0 $space-1;
+  font-size: 16px;
+  font-weight: 700;
+  color: $color-blue-950;
+}
+
+.wideNote {
+  margin: $space-2 0 0;
+  font-size: 12px;
+  color: $color-caption;
+}
+
+@media (max-width: 1100px) {
+  .side,
+  .wide {
+    grid-template-columns: 1fr;
+  }
+
+  .cards3,
+  .cards4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

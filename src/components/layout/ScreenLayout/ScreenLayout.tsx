@@ -18,6 +18,10 @@ export interface ScreenLayoutProps {
   activeStages?: number;
   /** Подпись шага в нижней навигации; без неё навигация не рендерится. */
   stepLabel?: string;
+  /** Рендерить нижнюю навигацию («← Назад» / «Продолжить →») без подписи шага. */
+  footerNav?: boolean;
+  /** Выравнивание заголовка экрана (по центру, слева — экраны уровня 02). */
+  align?: 'center' | 'left';
   /** Текст кнопки «Назад» (по умолчанию «Назад»). */
   backLabel?: string;
   nextLabel?: string;
@@ -38,6 +42,8 @@ export function ScreenLayout({
   subtitle,
   activeStages,
   stepLabel,
+  footerNav,
+  align = 'center',
   backLabel,
   nextLabel,
   onBack,
@@ -50,14 +56,14 @@ export function ScreenLayout({
       <Header activeStages={activeStages} title={headerTitle} links={headerLinks} />
 
       <div className={styles.card}>
-        <main className={styles.content}>
+        <main className={[styles.content, align === 'left' ? styles.contentLeft : ''].filter(Boolean).join(' ')}>
           {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
           {title && <h1 className={styles.title}>{title}</h1>}
           {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
           {children}
         </main>
 
-        {stepLabel ? (
+        {stepLabel || footerNav ? (
           <FooterNav
             stepLabel={stepLabel}
             backLabel={backLabel}

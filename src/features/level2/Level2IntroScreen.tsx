@@ -1,15 +1,9 @@
+import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { Button } from '../../components/ui/Button/Button';
 import { SecretionPath } from '../../components/illustrations/SecretionPath/SecretionPath';
-import type { HeaderLink } from '../../components/layout/Header/Header';
+import { LEVEL2_LINKS } from './level2Header';
 import styles from './Level2IntroScreen.module.scss';
-
-// Шапка уровня 02: свой заголовок и навигация (макет «00 · Введение»).
-const LEVEL2_LINKS: HeaderLink[] = [
-  { label: 'Атлас клетки', to: '/atlas' },
-  { label: 'Путь белка', to: '/level2' },
-  { label: 'Мой прогресс', to: '/progress', badge: true },
-];
 
 // Задания уровня 02 (макет); пока экраны не реализованы — карточки статичны.
 const TASKS = [
@@ -21,6 +15,8 @@ const TASKS = [
 
 /** Экран «00 · Введение» уровня 02 «Почта клетки»: приветствие и обзор заданий. */
 export function Level2IntroScreen() {
+  const navigate = useNavigate();
+
   return (
     <ScreenLayout
       headerTitle="Почта клетки"
@@ -36,8 +32,8 @@ export function Level2IntroScreen() {
             Узнай, как органеллы взаимодействуют при синтезе, обработке и выделении белка за пределы
             клетки.
           </p>
-          <Button disabled>Начать игру →</Button>
-          <p className={styles.note}>Уровень в разработке: сейчас доступен экран введения.</p>
+          <Button onClick={() => navigate('/level2/notes/01')}>Начать игру →</Button>
+          <p className={styles.note}>Уровень в разработке: сейчас доступен цикл мини-конспектов.</p>
         </div>
 
         <div className={styles.heroIllustration}>
