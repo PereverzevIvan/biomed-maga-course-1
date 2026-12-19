@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Артефакт сборки (zip для раздачи)
+dist.zip
