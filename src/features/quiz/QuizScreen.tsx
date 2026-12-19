@@ -3,13 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { AtlasDiagram } from '../../components/illustrations/AtlasDiagram/AtlasDiagram';
 import { Button } from '../../components/ui/Button/Button';
-import { atlasStructures, quizStructures } from '../../data/atlas';
+import { atlasStructures } from '../../data/atlas';
 import { MARKER_POSITIONS } from '../atlas/markerPositions';
 import { useProgress } from '../progress/progressStore';
 import styles from './QuizScreen.module.scss';
 
-// В задании проверяются структуры 01–12; 13 показан на схеме для справки.
-const TOTAL = quizStructures.length;
+// В задании проверяются все 13 структур, включая транспортные пузырьки.
+const TOTAL = atlasStructures.length;
 
 const pad = (id: number) => String(id).padStart(2, '0');
 
@@ -77,22 +77,22 @@ export function QuizScreen() {
   const navigate = useNavigate();
   const { completeStage, recordQuizCheck } = useProgress();
   const [answers, setAnswers] = useState<Record<number, Pair>>(() =>
-    Object.fromEntries(quizStructures.map((s) => [s.id, { name: null, func: null }])),
+    Object.fromEntries(atlasStructures.map((s) => [s.id, { name: null, func: null }])),
   );
   const [step, setStep] = useState<Step>('pick');
   const [current, setCurrent] = useState<number | null>(null);
   const [selectedError, setSelectedError] = useState<number | null>(null);
 
-  const completeCount = quizStructures.filter(
+  const completeCount = atlasStructures.filter(
     (s) => answers[s.id].name !== null && answers[s.id].func !== null,
   ).length;
   const allComplete = completeCount === TOTAL;
-  const firstIncomplete = quizStructures.find(
+  const firstIncomplete = atlasStructures.find(
     (s) => answers[s.id].name === null || answers[s.id].func === null,
   );
 
   // Ошибки: выбранное не совпадает с номером структуры на схеме.
-  const errors = quizStructures.filter(
+  const errors = atlasStructures.filter(
     (s) => answers[s.id].name !== s.id || answers[s.id].func !== s.id,
   );
   const correctCount = TOTAL - errors.length;
@@ -139,7 +139,7 @@ export function QuizScreen() {
             ? `Исправление ${pairsGenitive(errors.length)}`
             : 'Названия и функции сопоставлены'
           : allComplete
-            ? 'Все 12 пар выбраны'
+            ? `Все ${TOTAL} пар выбраны`
             : 'Кто за что отвечает?';
 
   const subtitle =
@@ -149,11 +149,11 @@ export function QuizScreen() {
         ? 'Соотнеси структуру с её основной функцией. Названия уже выбраны.'
         : step === 'check'
           ? errors.length > 0
-            ? `${correctCount} из 12 функций верны. Исправьте ${errors.length} ${pairsNominative(errors.length)}.`
-            : 'Все 12 названий и функций сопоставлены.'
+            ? `${correctCount} из ${TOTAL} функций верны. Исправьте ${errors.length} ${pairsNominative(errors.length)}.`
+            : `Все ${TOTAL} названий и функций сопоставлены.`
           : allComplete
             ? 'Все пары готовы: отправь ответы на проверку.'
-            : 'Назови структуры 01–12, затем соотнеси их с функциями. Номер 13 показан для справки.';
+            : 'Назови структуры 01–13, затем соотнеси их с функциями.';
 
   const stepLabel =
     step === 'name'
@@ -162,8 +162,8 @@ export function QuizScreen() {
         ? 'Выбор функции · до проверки'
         : step === 'check'
           ? errors.length > 0
-            ? `Проверка · ${correctCount} / 12 верно · без штрафа за исправления`
-            : 'Шаг 3 из 5 завершён · 12 / 12 верно'
+            ? `Проверка · ${correctCount} / ${TOTAL} верно · без штрафа за исправления`
+            : `Шаг 3 из 5 завершён · ${TOTAL} / ${TOTAL} верно`
           : 'Шаг 3 из 5 · Сборка клетки';
 
   const onBack = () => {
@@ -218,7 +218,7 @@ export function QuizScreen() {
             <section className={styles.card}>
               <h2 className={styles.cardTitle}>Твои ответы</h2>
               <div className={styles.answersGrid}>
-                {quizStructures.map((structure) => {
+                {atlasStructures.map((structure) => {
                   const ok =
                     answers[structure.id].name === structure.id &&
                     answers[structure.id].func === structure.id;
@@ -300,7 +300,9 @@ export function QuizScreen() {
             </section>
 
             <aside className={styles.successCard}>
-              <p className={styles.successScore}>12 / 12</p>
+              <p className={styles.successScore}>
+                {TOTAL} / {TOTAL}
+              </p>
               <h2 className={styles.successTitle}>Структуры изучены</h2>
               <p className={styles.successHint}>
                 Объясните хотя бы три выбранные функции своими словами.
@@ -316,35 +318,26 @@ export function QuizScreen() {
         <div className={styles.body}>
           <div className={styles.diagramWrap}>
             <AtlasDiagram />
-            {atlasStructures.map((structure) =>
-              structure.reference ? (
-                <span
-                  key={structure.id}
-                  className={styles.markerHot}
-                  style={MARKER_POSITIONS[structure.id]}
-                  aria-label={`Номер ${pad(structure.id)} — справка`}
-                />
-              ) : (
-                <button
-                  key={structure.id}
-                  type="button"
-                  className={
-                    structure.id === current
-                      ? `${styles.markerHot} ${styles.markerHotSelected}`
-                      : styles.markerHot
-                  }
-                  style={MARKER_POSITIONS[structure.id]}
-                  onClick={() => openNumber(structure.id)}
-                  aria-label={`Номер ${pad(structure.id)}`}
-                />
-              ),
-            )}
+            {atlasStructures.map((structure) => (
+              <button
+                key={structure.id}
+                type="button"
+                className={
+                  structure.id === current
+                    ? `${styles.markerHot} ${styles.markerHotSelected}`
+                    : styles.markerHot
+                }
+                style={MARKER_POSITIONS[structure.id]}
+                onClick={() => openNumber(structure.id)}
+                aria-label={`Номер ${pad(structure.id)}`}
+              />
+            ))}
           </div>
 
           <aside className={styles.card}>
-            <h2 className={styles.cardTitle}>12 структур · названия</h2>
+            <h2 className={styles.cardTitle}>{TOTAL} структур · названия</h2>
             <div className={styles.slots}>
-              {quizStructures.map((structure) => {
+              {atlasStructures.map((structure) => {
                 const answer = answers[structure.id];
                 return (
                   <button
@@ -365,8 +358,8 @@ export function QuizScreen() {
             </div>
             <p className={styles.progress}>
               {allComplete
-                ? '12 / 12 · Можно отправлять на проверку'
-                : `${completeCount} из 12 пар выбрано`}
+                ? `${TOTAL} / ${TOTAL} · Можно отправлять на проверку`
+                : `${completeCount} из ${TOTAL} пар выбрано`}
             </p>
             <p className={styles.hint}>
               {allComplete
@@ -379,29 +372,20 @@ export function QuizScreen() {
         <div className={styles.body}>
           <div className={styles.diagramWrap}>
             <AtlasDiagram />
-            {atlasStructures.map((structure) =>
-              structure.reference ? (
-                <span
-                  key={structure.id}
-                  className={styles.markerHot}
-                  style={MARKER_POSITIONS[structure.id]}
-                  aria-label={`Номер ${pad(structure.id)} — справка`}
-                />
-              ) : (
-                <button
-                  key={structure.id}
-                  type="button"
-                  className={
-                    structure.id === current
-                      ? `${styles.markerHot} ${styles.markerHotSelected}`
-                      : styles.markerHot
-                  }
-                  style={MARKER_POSITIONS[structure.id]}
-                  onClick={() => openNumber(structure.id)}
-                  aria-label={`Номер ${pad(structure.id)}`}
-                />
-              ),
-            )}
+            {atlasStructures.map((structure) => (
+              <button
+                key={structure.id}
+                type="button"
+                className={
+                  structure.id === current
+                    ? `${styles.markerHot} ${styles.markerHotSelected}`
+                    : styles.markerHot
+                }
+                style={MARKER_POSITIONS[structure.id]}
+                onClick={() => openNumber(structure.id)}
+                aria-label={`Номер ${pad(structure.id)}`}
+              />
+            ))}
           </div>
 
           <aside className={styles.card}>

@@ -2,7 +2,7 @@ import type { AtlasStructure } from '../types';
 
 // Структуры клетки с названиями и основными функциями
 // (экраны «03 / Атлас клетки» и «04–06 / Задание»).
-// Тексты — из макета Figma; позиция 13 справочная.
+// Тексты — из макета Figma; в задании проверяются все 13 позиций.
 export const atlasStructures: AtlasStructure[] = [
   {
     id: 1,
@@ -68,9 +68,5 @@ export const atlasStructures: AtlasStructure[] = [
     id: 13,
     name: 'Транспортные пузырьки',
     func: 'Переносят белки и липиды по секреторному пути: от рибосом ЭПР к аппарат Гольджи и к мембране.',
-    reference: true,
   },
 ];
-
-// Структуры, которые проверяются в задании (01–12); 13 — только на схеме.
-export const quizStructures: AtlasStructure[] = atlasStructures.filter((s) => !s.reference);
