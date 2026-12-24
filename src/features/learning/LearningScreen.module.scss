@@ -1,94 +1,6 @@
 @use '../../styles/tokens' as *;
 
-// ── Вид «Видео» ─────────────────────────────────────────────────────
-.videoGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
-  gap: $space-3;
-  align-items: stretch;
-  text-align: left;
-}
-
-.playerCard {
-  display: flex;
-  flex-direction: column;
-  padding: $space-3;
-  border-radius: $radius-screen;
-  background-color: $color-teal-100;
-}
-
-.playerCover {
-  max-width: 460px;
-  margin: 0 auto;
-}
-
-.playerTitle {
-  margin: $space-2 0 0;
-  font-size: 18px;
-  color: $color-blue-950;
-}
-
-.playerNote {
-  margin: 4px 0 0;
-  font-size: $font-size-caption;
-  color: $color-caption;
-}
-
-.sideCard {
-  display: flex;
-  flex-direction: column;
-  gap: $space-2;
-  padding: $space-3;
-  border-radius: $radius-screen;
-  background-color: $color-surface;
-}
-
-.sideTitle {
-  margin: 0;
-  font-size: 20px;
-  color: $color-blue-950;
-}
-
-.sectionList {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sectionItem {
-  display: flex;
-  gap: 10px;
-  font-size: 14px;
-  color: $color-blue-950;
-}
-
-.sectionNumber {
-  font-weight: 700;
-  color: $color-teal-500;
-}
-
-.sideNoteTitle {
-  margin: $space-1 0 0;
-  font-size: 12px;
-  font-weight: 700;
-  color: $color-blue-800;
-}
-
-.sideNote {
-  margin: 0;
-  font-size: $font-size-caption;
-  color: $color-caption;
-}
-
-.sideButton {
-  width: 100%;
-  margin-top: auto;
-}
-
-// ── Вид «Конспект» ──────────────────────────────────────────────────
+// ── Конспект ────────────────────────────────────────────────────────
 .notesView {
   display: flex;
   flex-direction: column;
@@ -172,10 +84,6 @@
 
 // Макет рассчитан на 1440px; на узких экранах раскладка складывается.
 @media (max-width: 1100px) {
-  .videoGrid {
-    grid-template-columns: 1fr;
-  }
-
   .notesGrid {
     grid-template-columns: 1fr;
   }

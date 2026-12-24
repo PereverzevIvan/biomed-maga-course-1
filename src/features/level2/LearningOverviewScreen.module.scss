@@ -1,6 +1,6 @@
 @use '../../styles/tokens' as *;
 
-// Экран «01a · Видеолекция»: обзор слева, переключатель формата справа.
+// Экран «01a»: обзор секреторного пути слева, разделы и переход справа.
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -45,12 +45,6 @@
     width: 100%;
     height: auto;
   }
-}
-
-.overviewNote {
-  margin: $space-3 0 0;
-  font-size: 13px;
-  color: $color-caption;
 }
 
 .side {

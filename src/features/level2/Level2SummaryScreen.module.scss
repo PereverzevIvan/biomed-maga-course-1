@@ -1,0 +1,99 @@
+@use '../../styles/tokens' as *;
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+// Счётчик «N / 4» и полоса прогресса.
+.counterRow {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-card;
+  background-color: $color-surface;
+}
+
+.counter {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: $color-blue-950;
+}
+
+.counterBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.counterLabel {
+  font-size: 15px;
+  color: $color-caption;
+}
+
+.bar {
+  height: 12px;
+  border-radius: $radius-button;
+  background-color: $color-teal-100;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: $radius-button;
+  background-color: $color-teal-500;
+  transition: width 0.3s ease;
+}
+
+// Строки этапов.
+.stages {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.stageRow {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: 16px 20px;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-card;
+  background-color: $color-surface;
+}
+
+.stageMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: $color-lab-canvas;
+  color: $color-caption;
+  font-size: 16px;
+}
+
+.stageMarkDone {
+  background-color: $color-teal-100;
+  color: $color-lab-success;
+  font-weight: 700;
+}
+
+.stageTitle {
+  flex: 1;
+  font-size: 15px;
+  color: $color-blue-950;
+}
+
+.stageStatus {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: $color-caption;
+}

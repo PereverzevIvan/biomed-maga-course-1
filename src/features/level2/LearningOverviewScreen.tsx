@@ -1,14 +1,13 @@
 import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { Button } from '../../components/ui/Button/Button';
-import { FormatToggle } from '../learning/FormatToggle';
 import { LEVEL2_LINKS } from './level2Header';
 import ribosomeEr from '../../components/illustrations/notes/ribosome-er.svg';
 import golgiCisternae from '../../components/illustrations/notes/golgi-cisternae.svg';
 import exocytosis from '../../components/illustrations/notes/exocytosis.svg';
-import styles from './VideoLectureScreen.module.scss';
+import styles from './LearningOverviewScreen.module.scss';
 
-// Разделы обзорной видеолекции (макет «01a · Видеолекция»).
+// Разделы обзорного экрана обучения (макет «01a»).
 const SECTIONS = [
   'Рибосомы',
   'Шероховатая ЭПС',
@@ -18,8 +17,8 @@ const SECTIONS = [
   'Плазматическая мембрана',
 ];
 
-/** Экран «01a · Видеолекция» уровня 02: выбор видеолекции или конспектов. */
-export function VideoLectureScreen() {
+/** Экран «01a» уровня 02: обзор секреторного пути и переход к мини-конспектам. */
+export function LearningOverviewScreen() {
   const navigate = useNavigate();
 
   const openNotes = () => navigate('/level2/notes/01');
@@ -30,7 +29,7 @@ export function VideoLectureScreen() {
       headerLinks={LEVEL2_LINKS}
       eyebrow="01 / Обучение"
       title="Секреторный путь белка"
-      subtitle="Посмотри обзор или открой мини-конспекты."
+      subtitle="Изучи процесс по мини-конспектам."
       footerNav
       backLabel="Назад"
       nextLabel="К конспектам"
@@ -56,20 +55,9 @@ export function VideoLectureScreen() {
               <img src={exocytosis} alt="Экзоцитоз" />
             </div>
           </div>
-
-          <p className={styles.overviewNote}>Видео пока не приложено — материал доступен в конспекте.</p>
         </section>
 
         <aside className={styles.side}>
-          <FormatToggle
-            view="video"
-            videoLabel="Видео"
-            notesLabel="Конспекты"
-            onChange={(view) => {
-              if (view === 'notes') openNotes();
-            }}
-          />
-
           <h2 className={styles.sideTitle}>В этом разделе</h2>
           <ol className={styles.sectionList}>
             {SECTIONS.map((title, index) => (

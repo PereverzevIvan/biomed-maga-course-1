@@ -1,0 +1,131 @@
+@use '../../../styles/tokens' as *;
+
+// Сетка экрана: схема секреторного пути слева, карточка процесса справа.
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: $space-3;
+  align-items: stretch;
+}
+
+// Схема змейкой: два ряда по три карточки со стрелками между ними.
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-3;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-card;
+  background-color: $color-surface;
+}
+
+.flowRow {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: $space-1;
+}
+
+.flowDown {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: $space-4;
+}
+
+.arrow {
+  align-self: center;
+  font-size: 22px;
+  color: $color-teal-500;
+}
+
+// Карточка процесса: иллюстрация, номер и название, подпись состояния.
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: $space-2;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-card;
+  background-color: $color-lab-canvas;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  img {
+    width: 120px;
+    height: 110px;
+    object-fit: contain;
+  }
+
+  &:hover {
+    border-color: $color-teal-500;
+  }
+}
+
+.cardSelected {
+  border-color: $color-teal-500;
+  background-color: $color-teal-100;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: $color-blue-950;
+}
+
+.cardHint {
+  font-size: 12px;
+  color: $color-caption;
+}
+
+// Карточка выбранного процесса.
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-3;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-card;
+  background-color: $color-surface;
+  text-align: left;
+}
+
+.detailTitle {
+  margin: 0;
+  font-size: 22px;
+  color: $color-blue-950;
+}
+
+.detailImage {
+  align-self: center;
+  max-width: 260px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.detailText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: $color-caption;
+}
+
+.detailButton {
+  margin-top: auto;
+  width: 100%;
+}
+
+// Макет рассчитан на 1440px; на узких экранах раскладка складывается.
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flowRow {
+    flex-wrap: wrap;
+  }
+}

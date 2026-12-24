@@ -5,6 +5,7 @@ import { AtlasDiagram } from '../../components/illustrations/AtlasDiagram/AtlasD
 import { Button } from '../../components/ui/Button/Button';
 import { atlasStructures } from '../../data/atlas';
 import { MARKER_POSITIONS } from '../atlas/markerPositions';
+import { CellMarkers } from '../atlas/CellMarkers';
 import { useProgress } from '../progress/progressStore';
 import styles from './QuizScreen.module.scss';
 
@@ -318,20 +319,11 @@ export function QuizScreen() {
         <div className={styles.body}>
           <div className={styles.diagramWrap}>
             <AtlasDiagram />
-            {atlasStructures.map((structure) => (
-              <button
-                key={structure.id}
-                type="button"
-                className={
-                  structure.id === current
-                    ? `${styles.markerHot} ${styles.markerHotSelected}`
-                    : styles.markerHot
-                }
-                style={MARKER_POSITIONS[structure.id]}
-                onClick={() => openNumber(structure.id)}
-                aria-label={`Номер ${pad(structure.id)}`}
-              />
-            ))}
+            <CellMarkers
+              activeId={current}
+              onSelect={openNumber}
+              ariaLabel={(id) => `Номер ${pad(id)}`}
+            />
           </div>
 
           <aside className={styles.card}>
@@ -372,20 +364,11 @@ export function QuizScreen() {
         <div className={styles.body}>
           <div className={styles.diagramWrap}>
             <AtlasDiagram />
-            {atlasStructures.map((structure) => (
-              <button
-                key={structure.id}
-                type="button"
-                className={
-                  structure.id === current
-                    ? `${styles.markerHot} ${styles.markerHotSelected}`
-                    : styles.markerHot
-                }
-                style={MARKER_POSITIONS[structure.id]}
-                onClick={() => openNumber(structure.id)}
-                aria-label={`Номер ${pad(structure.id)}`}
-              />
-            ))}
+            <CellMarkers
+              activeId={current}
+              onSelect={openNumber}
+              ariaLabel={(id) => `Номер ${pad(id)}`}
+            />
           </div>
 
           <aside className={styles.card}>

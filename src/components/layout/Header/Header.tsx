@@ -12,20 +12,29 @@ export interface HeaderLink {
 export interface HeaderProps {
   /** Количество активных этапов (1–5) для точек-индикаторов. */
   activeStages?: number;
+  /** Общее число точек-индикаторов (уровень 01 — 5, уровень 02 — 4). */
+  totalStages?: number;
   /** Заголовок по центру; по умолчанию — уровень 01. */
   title?: string;
   /** Ссылки навигации; по умолчанию — уровень 01. */
   links?: HeaderLink[];
+  /** Показывать точки-индикаторы этапов (на экране выбора уровня скрыты). */
+  showStages?: boolean;
 }
 
 const DEFAULT_LINKS: HeaderLink[] = [
-  { label: 'Атлас клетки', to: '/atlas' },
   { label: 'Мой прогресс', to: '/progress', badge: true },
 ];
 
 /** Шапка экранов: логотип «CELL LAB», заголовок, ссылки навигации
  *  и точки этапов. */
-export function Header({ activeStages = 0, title = 'Обобщённая животная клетка', links }: HeaderProps) {
+export function Header({
+  activeStages = 0,
+  totalStages = 5,
+  title = 'Обобщённая животная клетка',
+  links,
+  showStages = true,
+}: HeaderProps) {
   const navLinks = links ?? DEFAULT_LINKS;
 
   return (
@@ -46,7 +55,7 @@ export function Header({ activeStages = 0, title = 'Обобщённая жив�
             </Link>
           ))}
         </div>
-        <ProgressSteps total={5} active={activeStages} />
+        {showStages && <ProgressSteps total={totalStages} active={activeStages} />}
       </nav>
     </header>
   );

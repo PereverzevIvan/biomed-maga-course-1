@@ -28,6 +28,8 @@ export function LevelSelectScreen() {
       eyebrow="Интерактивная биология"
       title="Выбери уровень"
       subtitle="Две лаборатории: от устройства клетки до секреторного пути белка."
+      headerLinks={[]}
+      showStages={false}
     >
       <div className={styles.levels}>
         {LEVELS.map((level) => (

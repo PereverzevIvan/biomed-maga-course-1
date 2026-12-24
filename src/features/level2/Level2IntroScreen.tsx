@@ -7,7 +7,7 @@ import styles from './Level2IntroScreen.module.scss';
 
 // Задания уровня 02 (макет); пока экраны не реализованы — карточки статичны.
 const TASKS = [
-  { id: 1, title: 'Изучи основы', caption: 'Видео или мини-конспекты' },
+  { id: 1, title: 'Изучи основы', caption: 'Мини-конспекты' },
   { id: 2, title: 'Открой путь белка', caption: '6 процессов и их функции' },
   { id: 3, title: 'Пройди лабораторию', caption: '6 этапов секреторного пути' },
   { id: 4, title: 'Проверь себя', caption: 'Результат и прогресс' },
@@ -32,8 +32,8 @@ export function Level2IntroScreen() {
             Узнай, как органеллы взаимодействуют при синтезе, обработке и выделении белка за пределы
             клетки.
           </p>
-          <Button onClick={() => navigate('/level2/video')}>Начать игру →</Button>
-          <p className={styles.note}>Уровень в разработке: доступен этап обучения (видеолекция и конспекты).</p>
+          <Button onClick={() => navigate('/level2/overview')}>Начать игру →</Button>
+          <p className={styles.note}>Уровень в разработке: доступен этап обучения (мини-конспекты).</p>
         </div>
 
         <div className={styles.heroIllustration}>

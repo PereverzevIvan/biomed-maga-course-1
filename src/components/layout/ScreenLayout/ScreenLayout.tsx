@@ -10,12 +10,16 @@ export interface ScreenLayoutProps {
   headerTitle?: string;
   /** Ссылки шапки (по умолчанию — уровень 01). */
   headerLinks?: HeaderLink[];
+  /** Показывать точки-индикаторы этапов в шапке. */
+  showStages?: boolean;
   /** Заголовок экрана. */
   title?: string;
   /** Подзаголовок под заголовком. */
   subtitle?: string;
   /** Количество активных этапов в шапке (0–4). */
   activeStages?: number;
+  /** Общее число точек-индикаторов в шапке (уровень 01 — 5, уровень 02 — 4). */
+  totalStages?: number;
   /** Подпись шага в нижней навигации; без неё навигация не рендерится. */
   stepLabel?: string;
   /** Рендерить нижнюю навигацию («← Назад» / «Продолжить →») без подписи шага. */
@@ -38,9 +42,11 @@ export function ScreenLayout({
   eyebrow,
   headerTitle,
   headerLinks,
+  showStages,
   title,
   subtitle,
   activeStages,
+  totalStages,
   stepLabel,
   footerNav,
   align = 'center',
@@ -53,7 +59,13 @@ export function ScreenLayout({
 }: ScreenLayoutProps) {
   return (
     <div className={styles.screen}>
-      <Header activeStages={activeStages} title={headerTitle} links={headerLinks} />
+      <Header
+        activeStages={activeStages}
+        totalStages={totalStages}
+        title={headerTitle}
+        links={headerLinks}
+        showStages={showStages}
+      />
 
       <div className={styles.card}>
         <main className={[styles.content, align === 'left' ? styles.contentLeft : ''].filter(Boolean).join(' ')}>

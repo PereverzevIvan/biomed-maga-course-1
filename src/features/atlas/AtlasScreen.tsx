@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { AtlasDiagram } from '../../components/illustrations/AtlasDiagram/AtlasDiagram';
 import { atlasStructures } from '../../data/atlas';
-import { MARKER_POSITIONS } from './markerPositions';
+import { CellMarkers } from './CellMarkers';
 import { useScreenNav } from '../../app/navigation';
 import { useProgress } from '../progress/progressStore';
 import styles from './AtlasScreen.module.scss';
@@ -39,22 +39,7 @@ export function AtlasScreen() {
         <div className={styles.diagramColumn}>
           <div className={styles.diagramWrap}>
             <AtlasDiagram />
-
-            {atlasStructures.map((structure) => (
-              <button
-                key={structure.id}
-                type="button"
-                className={
-                  structure.id === selectedId
-                    ? `${styles.markerHot} ${styles.markerHotSelected}`
-                    : styles.markerHot
-                }
-                style={MARKER_POSITIONS[structure.id]}
-                onClick={() => setSelectedId(structure.id)}
-                aria-label={structure.name}
-                title={structure.name}
-              />
-            ))}
+            <CellMarkers activeId={selectedId} onSelect={setSelectedId} />
           </div>
           <p className={styles.caption}>
             Учебная схема: положение и размеры структур условны. Цитоплазма — не только светлая

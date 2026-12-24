@@ -2,7 +2,7 @@ import type { LabStage, RouteStep } from '../types';
 
 // Маршрут исследования с экрана «00 / Старт» (5 этапов).
 export const routeSteps: RouteStep[] = [
-  { id: 1, title: 'Изучение основ', caption: 'Видео или конспект' },
+  { id: 1, title: 'Изучение основ', caption: 'Конспект' },
   { id: 2, title: 'Просмотр атласа', caption: '12 структур и их функции' },
   { id: 3, title: 'Сборка клетки', caption: 'Номера, названия и функции структур' },
   { id: 4, title: 'Сборка мембраны', caption: 'Пять этапов в лаборатории' },

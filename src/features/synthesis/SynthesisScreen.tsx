@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { useScreenNav } from '../../app/navigation';
-import cellUrl from '../../components/illustrations/CellDiagram/cell.png';
+import cellUrl from '../../components/illustrations/CellDiagram/cell.svg';
 import styles from './SynthesisScreen.module.scss';
 
 interface SynthesisCard {
@@ -17,19 +17,19 @@ const CARDS: SynthesisCard[] = [
     eyebrow: '01 / РИБОСОМЫ',
     title: 'Синтез белка',
     text: 'Соединяют аминокислоты в порядке, заданном информационной РНК.',
-    crop: { width: 1800, left: -1209.78, top: -770.28 },
+    crop: { width: 534.6, left: -77.4, top: -218.1 },
   },
   {
     eyebrow: '02 / ШЕРОХОВАТАЯ ЭПР',
     title: 'Начальная обработка',
     text: 'Обеспечивает сворачивание и начальную обработку многих секретируемых и мембранных белков.',
-    crop: { width: 1152, left: -268.45, top: -334.75 },
+    crop: { width: 516.8, left: -136, top: -418.9 },
   },
   {
     eyebrow: '03 / АППАРАТ ГОЛЬДЖИ',
     title: 'Сортировка',
     text: 'Изменяет, сортирует и направляет белки и липиды к месту назначения.',
-    crop: { width: 1152, left: -717.81, top: -312.83 },
+    crop: { width: 620.2, left: -416.2, top: -163.2 },
   },
 ];
 

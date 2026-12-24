@@ -6,7 +6,6 @@ import { MitochondriaSchema } from '../../components/illustrations/MitochondriaS
 import { CytoskeletonSchema } from '../../components/illustrations/CytoskeletonSchema/CytoskeletonSchema';
 import { detailPages, type DetailPage, type FractionScale } from '../../data/details';
 import { useProgress } from '../progress/progressStore';
-import { FormatToggle } from './FormatToggle';
 import { NotesTabs } from './NotesTabs';
 import styles from './DetailScreen.module.scss';
 
@@ -182,15 +181,11 @@ export function DetailScreen({ page }: { page: DetailPage }) {
         </>
       ) : page.diagram ? (
         <>
-          <div className={styles.toggleRow}>
-            <FormatToggle
-              view="notes"
-              onChange={(view) => {
-                if (view === 'video') navigate('/learning');
-              }}
-            />
-            {page.moreCaption && <span className={styles.moreCaption}>{page.moreCaption}</span>}
-          </div>
+          {page.moreCaption && (
+            <div className={styles.toggleRow}>
+              <span className={styles.moreCaption}>{page.moreCaption}</span>
+            </div>
+          )}
 
           <div className={styles.diagramGrid}>
             <div className={styles.diagramCard}>{Diagram && <Diagram />}</div>

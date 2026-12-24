@@ -1,0 +1,53 @@
+@use '../../styles/tokens' as *;
+
+// Слой выносных линий поверх схемы (под чипами).
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.line {
+  fill: none;
+  stroke: $color-blue-800;
+  stroke-width: 1.5;
+  opacity: 0.75;
+}
+
+// Выносная выбранной органеллы: коралловая и жирнее, как активный чип.
+.lineActive {
+  stroke: $color-coral-500;
+  stroke-width: 2.5;
+  opacity: 1;
+}
+
+// Номерной чип-маркер в боковом коридоре (в 1.5 раза крупнее прежнего).
+.chip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border: 2px solid $color-surface;
+  border-radius: 50%;
+  background-color: $color-teal-500;
+  color: $color-surface;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(12, 67, 84, 0.35);
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: $color-blue-800;
+  }
+}
+
+.chipActive {
+  background-color: $color-coral-500;
+}
