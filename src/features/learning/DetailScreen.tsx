@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Navigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
@@ -7,6 +8,7 @@ import { CytoskeletonSchema } from '../../components/illustrations/CytoskeletonS
 import { detailPages, type DetailPage, type FractionScale } from '../../data/details';
 import { useProgress } from '../progress/progressStore';
 import { NotesTabs } from './NotesTabs';
+import { CompositionView, type CompositionKind } from './CompositionView';
 import styles from './DetailScreen.module.scss';
 
 /** Шкала массовой доли: трек, выделенный диапазон и засечки границ. */
@@ -39,9 +41,16 @@ const DIAGRAMS = {
 
 /** Страница-подробность конспекта (02a–02e).
  *  С макетом «схемой»: переключатель формата, карточка схемы и карточки справа. */
-export function DetailScreen({ page }: { page: DetailPage }) {
+export function DetailScreen({
+  page,
+  compositionKind,
+}: {
+  page: DetailPage;
+  compositionKind?: CompositionKind;
+}) {
   const navigate = useNavigate();
   const { completeStage } = useProgress();
+  const [showNew, setShowNew] = useState(false);
   const Diagram = page.diagram ? DIAGRAMS[page.diagram] : null;
 
   return (
@@ -66,7 +75,56 @@ export function DetailScreen({ page }: { page: DetailPage }) {
       <>
         <NotesTabs />
 
-        {page.elements ? (
+        {compositionKind && (
+          <div
+            style={{
+              display: 'inline-flex',
+              gap: 4,
+              marginBottom: 16,
+              padding: 4,
+              border: '1px solid rgba(12, 67, 84, 0.18)',
+              borderRadius: 999,
+              background: '#fff',
+            }}
+          >
+            <button
+              type="button"
+              style={{
+                padding: '8px 16px',
+                border: 'none',
+                borderRadius: 999,
+                background: showNew ? 'transparent' : '#d5efeb',
+                color: '#0c4354',
+                fontWeight: showNew ? 400 : 600,
+                fontSize: 13,
+                cursor: 'pointer',
+              }}
+              onClick={() => setShowNew(false)}
+            >
+              Текущий вид
+            </button>
+            <button
+              type="button"
+              style={{
+                padding: '8px 16px',
+                border: 'none',
+                borderRadius: 999,
+                background: showNew ? '#d5efeb' : 'transparent',
+                color: '#0c4354',
+                fontWeight: showNew ? 600 : 400,
+                fontSize: 13,
+                cursor: 'pointer',
+              }}
+              onClick={() => setShowNew(true)}
+            >
+              Новый вид
+            </button>
+          </div>
+        )}
+
+        {showNew && compositionKind ? (
+          <CompositionView kind={compositionKind} />
+        ) : page.elements ? (
           <>
             {page.treeLabel && (
             <div className={styles.tree}>
@@ -221,5 +279,7 @@ export function DetailRoute() {
   const page = detailPages[slug ?? ''];
 
   if (!page) return <Navigate to="/learning" replace />;
-  return <DetailScreen page={page} />;
+  const kind: CompositionKind | undefined =
+    slug === 'atomic' ? 'atomic' : slug === 'molecular' ? 'molecular' : undefined;
+  return <DetailScreen page={page} compositionKind={kind} />;
 }

@@ -1,4 +1,4 @@
-import erSchemaUrl from './er-schema.png';
+import erSchemaUrl from './er-schema.svg';
 import styles from './ErSchema.module.scss';
 
 export interface ErSchemaProps {
