@@ -21,7 +21,7 @@ export function ModulesScreen() {
       subtitle="Шесть этапов секреторного пути. Изучи процесс, затем воспроизведи его в лабораторной."
       footerNav
       onBack={() => navigate('/level2')}
-      onNext={() => navigate('/level2/module/1')}
+      onNext={() => navigate('/level2/lab/01')}
     >
       <div className={styles.grid}>
         {level2Modules.map((module) => (

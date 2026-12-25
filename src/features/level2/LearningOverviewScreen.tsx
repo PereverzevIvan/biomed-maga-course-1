@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { Button } from '../../components/ui/Button/Button';
 import { LEVEL2_LINKS } from './level2Header';
+import { completedCount } from './level2Progress';
 import ribosomeEr from '../../components/illustrations/notes/ribosome-er.svg';
 import golgiCisternae from '../../components/illustrations/notes/golgi-cisternae.svg';
 import exocytosis from '../../components/illustrations/notes/exocytosis.svg';
@@ -27,6 +28,8 @@ export function LearningOverviewScreen() {
     <ScreenLayout
       headerTitle="Почта клетки"
       headerLinks={LEVEL2_LINKS}
+      totalStages={4}
+      activeStages={completedCount()}
       eyebrow="01 / Обучение"
       title="Секреторный путь белка"
       subtitle="Изучи процесс по мини-конспектам."

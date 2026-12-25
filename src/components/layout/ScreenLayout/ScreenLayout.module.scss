@@ -58,14 +58,4 @@
   text-align: center;
   color: $color-caption;
 }
-/* The protein course uses the typography and spacing of its own Figma frames. */
-.level2 {
-  font-family: Nunito, system-ui, sans-serif;
-  color:#174f60;
-  .card { padding-inline: max(40px, calc((100% - 1360px) / 2)); padding-bottom:30px }
-  .content { padding-top:22px }
-  .eyebrow {color:#10576b; font-size:13px; letter-spacing:0; font-weight:700; margin-bottom:12px}
-  .title {font-size:36px; margin-bottom:6px; color:#174f60}
-  .subtitle {font-size:17px; color:#557781; max-width:none; margin-bottom:25px}
-}
-@media (max-width:720px) { .level2 .card {padding-inline:16px} }
+

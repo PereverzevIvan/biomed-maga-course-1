@@ -68,15 +68,4 @@
   color: $color-header-bg;
   font-size: 11px;
 }
-.level2 {
-  .logo {font-size:20px; letter-spacing:0;font-weight:700}
-  .title {font-size:34px;font-weight:800}
-  .link {font-weight:700;font-size:17px}
-  .links {gap:30px}
-}
-@media(max-width:980px) {
-  .level2 {grid-template-columns:auto 1fr; gap:8px; padding:12px 16px}
-  .level2 .nav {grid-column:1/-1; justify-self:stretch; align-items:center}
-  .level2 .title {font-size:24px}
-  .level2 .links {gap:18px;flex-wrap:wrap;justify-content:center}
-}
+

@@ -1,0 +1,150 @@
+@use '../../styles/tokens' as *;
+
+// Домашний экран уровня 02: та же раскладка, что и у «00 / Старт» уровня 01.
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: $space-4;
+  align-items: center;
+  text-align: left;
+}
+
+.eyebrow {
+  margin: 0 0 $space-2;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-teal-500;
+}
+
+.title {
+  margin: 0 0 $space-2;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: $color-blue-950;
+}
+
+.subtitle {
+  margin: 0 0 $space-3;
+  font-size: 24px;
+  font-weight: 700;
+  color: $color-blue-800;
+}
+
+.text {
+  max-width: 520px;
+  margin: 0 0 $space-4;
+  font-size: 16px;
+  line-height: 1.55;
+  color: $color-blue-800;
+}
+
+.note {
+  margin: $space-2 0 0;
+  font-size: $font-size-caption;
+  color: $color-caption;
+}
+
+.heroDiagram {
+  max-width: 620px;
+  justify-self: end;
+}
+
+.route {
+  margin-top: $space-4;
+  text-align: left;
+}
+
+.routeTitle {
+  margin: 0 0 $space-2;
+  font-size: 24px;
+  color: $color-blue-950;
+}
+
+.routeList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.routeCard {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-2;
+  width: 100%;
+  padding: $space-2;
+  border: none;
+  border-radius: $radius-card;
+  background-color: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.65);
+  }
+}
+
+.routeMarker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: $color-teal-100;
+  color: $color-teal-500;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.routeBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.routeName {
+  font-size: 17px;
+  font-weight: 700;
+  color: $color-blue-950;
+}
+
+.routeCaption {
+  font-size: 13px;
+  color: $color-caption;
+}
+
+// Макет рассчитан на 1440px; на узких экранах раскладка складывается в колонку.
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .heroDiagram {
+    justify-self: start;
+    max-width: 480px;
+  }
+
+  .routeList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 40px;
+  }
+
+  .routeList {
+    grid-template-columns: 1fr;
+  }
+}

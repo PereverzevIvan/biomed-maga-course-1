@@ -1,5 +1,8 @@
 import { SortingScreen, ExperimentScreen, IntroductionScreen, RouteScreen, SimulationScreen, SimulationCompleteScreen, SourcesScreen } from '../features/level2/practice/PracticeScreens';
-import { FigmaScreen, FigmaNoteRoute } from '../features/level2/figma-screens/FigmaScreen';
+import { Level2HomeScreen } from '../features/level2/Level2HomeScreen';
+import { LearningOverviewScreen } from '../features/level2/LearningOverviewScreen';
+import { ModulesScreen } from '../features/level2/modules/ModulesScreen';
+import { NoteScreen } from '../features/level2/notes/NoteScreen';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProgressProvider } from '../features/progress/ProgressContext';
 import { LevelSelectScreen } from '../features/levels/LevelSelectScreen';
@@ -34,11 +37,11 @@ export default function App() {
         <Routes>
           <Route path="/" element={<LevelSelectScreen />} />
           <Route path="/level1" element={<StartScreen />} />
-          <Route path="/level2" element={<FigmaScreen page="home" />} />
-          <Route path="/level2/overview" element={<FigmaScreen page="video" />} />
-          <Route path="/level2/notes" element={<FigmaScreen page="notes" />} />
-          <Route path="/level2/notes/:id" element={<FigmaNoteRoute />} />
-          <Route path="/level2/modules" element={<FigmaScreen page="modules" />} />
+          <Route path="/level2" element={<Level2HomeScreen />} />
+          <Route path="/level2/overview" element={<LearningOverviewScreen />} />
+          <Route path="/level2/notes" element={<Navigate to="/level2/notes/01" replace />} />
+          <Route path="/level2/notes/:id" element={<NoteScreen />} />
+          <Route path="/level2/modules" element={<ModulesScreen />} />
           <Route path="/level2/lab/:id" element={<LabScreen />} />
           <Route path="/level2/sort/:id" element={<SortingScreen />} />
           <Route path="/level2/experiments" element={<ExperimentScreen />} />
