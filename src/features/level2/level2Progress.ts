@@ -23,7 +23,7 @@ export const LEVEL2_STAGES: Level2Stage[] = [
   {
     id: 3,
     title: 'Симуляция · 6 этапов',
-    caption: 'Воспроизведи путь белка в лаборатории',
+    caption: 'Шесть этапов пути белка в симуляции',
   },
   {
     id: 4,
@@ -101,7 +101,31 @@ export function completedModules(): number[] {
   try { return JSON.parse(localStorage.getItem(MODULE_KEY) || '[]'); }
   catch { return []; }
 }
+
+// Пройденные этапы симуляции пути белка: по одному на каждый экран
+// /level2/simulation/N. Когда пройдены все — этап 3 завершён.
+export const SIM_STAGE_COUNT = 6;
+const SIM_KEY = 'cell-lab-level2-simulation';
+export function markSimulation(id: number) {
+  try {
+    const ids = new Set<number>(JSON.parse(localStorage.getItem(SIM_KEY) || '[]'));
+    ids.add(id);
+    localStorage.setItem(SIM_KEY, JSON.stringify([...ids]));
+  } catch { /* local storage unavailable */ }
+}
+export function completedSimulations(): number[] {
+  try { return JSON.parse(localStorage.getItem(SIM_KEY) || '[]'); }
+  catch { return []; }
+}
+export function isSimulationComplete(): boolean {
+  return completedSimulations().length >= SIM_STAGE_COUNT;
+}
+
 export function resetLevel2() {
-  try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(MODULE_KEY); }
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(MODULE_KEY);
+    localStorage.removeItem(SIM_KEY);
+  }
   catch { /* local storage unavailable */ }
 }

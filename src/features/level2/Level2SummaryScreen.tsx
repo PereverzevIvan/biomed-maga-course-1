@@ -17,7 +17,7 @@ import styles from './Level2SummaryScreen.module.scss';
 const STAGE_ROUTES: Record<number, string> = {
   1: '/level2/overview',
   2: '/level2/path',
-  3: '/level2/modules',
+  3: '/level2/simulation/1',
   4: '/level2/quiz/0',
 };
 

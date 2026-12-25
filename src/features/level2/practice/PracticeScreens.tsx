@@ -4,9 +4,8 @@ import { ScreenLayout } from '../../../components/layout/ScreenLayout/ScreenLayo
 import { Button } from '../../../components/ui/Button/Button';
 import { CellDiagram } from '../../../components/illustrations/CellDiagram/CellDiagram';
 import { LEVEL2_LINKS } from '../level2Header';
-import { markModule, completedCount } from '../level2Progress';
+import { markModule, completedCount, markSimulation, isSimulationComplete, completeStage } from '../level2Progress';
 import { pathProcesses } from '../path/pathData';
-import { MARKER_POSITIONS } from '../../atlas/markerPositions';
 import transcription from '../../../components/illustrations/notes/nuclear-transcription.svg';
 import pore from '../../../components/illustrations/notes/nuclear-pore-export.svg';
 import ribosome from '../figma-assets/9b9ca0046459ebb2.svg';
@@ -132,33 +131,78 @@ const pointData=[
   {letter:'A',name:'Секреторная везикула',marker:14},{letter:'G',name:'Плазматическая мембрана',marker:1},
   {letter:'F',name:'Митохондрия',marker:7},{letter:'C',name:'Ядрышко',marker:4},{letter:'E',name:'Лизосома',marker:11},
 ];
-const coords=pointData.map(p=>p.marker===14 ? {left:'83%',top:'27%'} : MARKER_POSITIONS[p.marker]);
-function RouteMap({chosen,onChoose}:{chosen:number;onChoose?:(i:number)=>void}) {
+// Позиции букв на схеме клетки (cell.svg): каждая буква стоит на своей
+// органелле — проценты от размеров изображения.
+const ROUTE_COORDS: Record<string, { left: string; top: string }> = {
+  D: { left: '28%', top: '46%' }, // рибосомы
+  H: { left: '35%', top: '82%' }, // шероховатый ЭПР
+  B: { left: '65%', top: '43%' }, // транспортная везикула
+  I: { left: '77%', top: '41%' }, // аппарат Гольджи
+  A: { left: '91%', top: '40%' }, // секреторная везикула
+  G: { left: '50%', top: '4%' }, // плазматическая мембрана
+  F: { left: '9%', top: '47%' }, // митохондрия
+  C: { left: '36%', top: '64%' }, // ядрышко
+  E: { left: '32%', top: '29%' }, // лизосома
+};
+const coords=pointData.map(p=>ROUTE_COORDS[p.letter]);
+function RouteMap({route,onChoose,wrongAt}:{route:number[];onChoose?:(i:number)=>void;wrongAt?:number}) {
   return <div className={styles.map}>
     <CellDiagram/>
     <svg className={styles.connections} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      {Array.from({length:Math.max(chosen-1,0)},(_,i)=><line key={i} x1={parseFloat(coords[i].left)} y1={parseFloat(coords[i].top)} x2={parseFloat(coords[i+1].left)} y2={parseFloat(coords[i+1].top)} />)}
+      {Array.from({length:Math.max(route.length-1,0)},(_,k)=><line key={k} x1={parseFloat(coords[route[k]].left)} y1={parseFloat(coords[route[k]].top)} x2={parseFloat(coords[route[k+1]].left)} y2={parseFloat(coords[route[k+1]].top)} />)}
     </svg>
-    {pointData.map((p,i)=><button key={p.letter} className={`${styles.point} ${i<chosen?styles.chosen:''}`} style={coords[i]} aria-label={`${p.letter} · ${p.name}`} disabled={!onChoose} type="button" onClick={()=>onChoose?.(i)}>{p.letter}{i<chosen?`·${i+1}`:''}</button>)}
+    {pointData.map((p,i)=>{
+      const pos=route.indexOf(i);
+      const wrong=wrongAt!==undefined&&pos===wrongAt;
+      return <button key={p.letter} className={[styles.point,pos>=0?styles.chosen:'',wrong?styles.pointWrong:''].filter(Boolean).join(' ')} style={coords[i]} aria-label={`${p.letter} · ${p.name}`} disabled={!onChoose} type="button" onClick={()=>onChoose?.(i)}>{p.letter}{pos>=0?`·${pos+1}`:''}</button>;
+    })}
   </div>;
 }
+
+/** Последствия для клетки, если этап маршрута пропущен или заменён. */
+const STAGE_CONSEQUENCES = [
+  'Без синтеза на рибосомах белка не существует: секреторный путь не начинается.',
+  'Без обработки в ЭПР полипептид не сворачивается в функциональный белок и не получает начальную модификацию.',
+  'Без транспортной везикулы белок не покидает ЭПР и не доходит до аппарата Гольджи.',
+  'Без аппарата Гольджи белок не модифицируется, не сортируется и не упаковывается в везикулы.',
+  'Без секреторной везикулы обработанный белок не доходит до мембраны клетки.',
+  'Без слияния с мембраной белок не выходит за пределы клетки: секреция не происходит.',
+];
+
 export function RouteScreen(){
-  const navigate=useNavigate();const [chosen,setChosen]=useState(0);const [message,setMessage]=useState('');
+  const navigate=useNavigate();
+  // Маршрут строится кликами в любом порядке: ошибки допустимы.
+  const [route,setRoute]=useState<number[]>([]);
+  const [message,setMessage]=useState('');
   function choose(i:number){
-    if(i===chosen&&i<6){setChosen(i+1);setMessage('');}
-    else if(i<chosen)setMessage('Эта структура уже выбрана. Можно отменить последний шаг.');
-    else if(i>=6)setMessage(`${pointData[i].name} — другое назначение. Для типичного секретируемого белка эта структура не входит в маршрут.`);
-    else setMessage('Пропущен необходимый этап. Вспомни, что должно произойти с белком непосредственно перед этим.');
+    if(route.includes(i)){setMessage('Эта структура уже стоит в маршруте. Можно отменить последний шаг.');return;}
+    if(route.length>=6){setMessage('В маршруте уже шесть точек. Отмени шаг или сбрось маршрут.');return;}
+    setRoute(prev=>[...prev,i]);
+    setMessage('');
   }
+  // Первая ошибка — позиция, где выбранная точка не совпадает с этапом.
+  const wrongAt=route.length===6?route.findIndex((point,k)=>point!==k):-1;
+  const report=wrongAt>=0
+    ? `Первая ошибка на шаге ${wrongAt+1}: ты выбрал(а) «${pointData[route[wrongAt]].name}», а здесь должен быть «${pointData[wrongAt].name}». ${STAGE_CONSEQUENCES[wrongAt]}${route[wrongAt]>=6?` Кроме того, «${pointData[route[wrongAt]].name}» имеет другое назначение и не входит в маршрут типичного секретируемого белка.`:''}`
+    : null;
+  const asideMessage=report
+    ? report
+    : route.length===6
+      ? 'Маршрут верный — можно запускать симуляцию.'
+      : message||'Нажми на точки на клетке. Порядок можно изменить до запуска.';
   return <ScreenLayout headerTitle="Почта клетки" headerLinks={LEVEL2_LINKS} totalStages={4} activeStages={completedCount()}
     align="left" eyebrow="03 / Самостоятельная работа" title="Построй путь белка" subtitle="Соедини этапы на клетке. Затем запусти симуляцию."
-    footerNav onBack={()=>navigate('/level2/introduction/3')} onNext={chosen===6?()=>navigate('/level2/simulation/1'):undefined} nextLabel="Запустить симуляцию">
+    footerNav onBack={()=>navigate('/level2/introduction/3')} onNext={route.length===6&&wrongAt<0?()=>navigate('/level2/simulation/1'):undefined} nextLabel="Запустить симуляцию">
     <div className={styles.split}>
-      <section className={styles.field}><RouteMap chosen={chosen} onChoose={choose}/><small>Условная карта: точки — этапы, линии — порядок, а не физические траектории.</small>
+      <section className={styles.field}><RouteMap route={route} onChoose={choose} wrongAt={wrongAt>=0?wrongAt:undefined}/><small>Условная карта: точки — этапы, линии — порядок, а не физические траектории.</small>
       <div className={styles.legend}>{[...pointData].sort((a,b)=>a.letter.localeCompare(b.letter)).map(p=><button type="button" key={p.letter} onClick={()=>choose(pointData.indexOf(p))}>{p.letter} · {p.name}</button>)}</div></section>
-      <aside className={styles.dark}><h2>Твой маршрут · {chosen}/6</h2><div className={styles.routeList}>{phases.map((_,i)=><div key={i}>{i+1} &nbsp; {i<chosen?pointData[i].name:'Выбери точку'}</div>)}</div><p aria-live="polite">{message||'Нажми на точки на клетке. Порядок можно изменить до запуска.'}</p>
-      <div className={styles.actions}><Button variant="outline" disabled={!chosen} onClick={()=>{setChosen(v=>v-1);setMessage('');}}>Отменить шаг</Button><Button variant="teal" onClick={()=>{setChosen(0);setMessage('');}}>Сбросить</Button></div>
-      <Button variant="outline" onClick={()=>setMessage(chosen<6?`Следующий этап: ${pointData[chosen].name}.`:'Маршрут готов.')}>Нужна подсказка?</Button></aside>
+      <aside className={styles.dark}><h2>Твой маршрут · {route.length}/6</h2><div className={styles.routeList}>{phases.map((_,i)=>{
+        const picked=i<route.length?route[i]:null;
+        const isWrong=wrongAt===i;
+        return <div key={i} className={isWrong?styles.routeRowWrong:undefined}>{i+1} &nbsp; {picked!==null?pointData[picked].name:'Выбери точку'}{isWrong?' · ошибка':''}</div>;
+      })}</div><p aria-live="polite">{asideMessage}</p>
+      <div className={styles.actions}><Button variant="outline" disabled={!route.length} onClick={()=>{setRoute(v=>v.slice(0,-1));setMessage('');}}>Отменить шаг</Button><Button variant="teal" onClick={()=>{setRoute([]);setMessage('');}}>Сбросить</Button></div>
+      <Button variant="outline" onClick={()=>setMessage(route.length<6?`Следующий этап: ${pointData[route.length].name}.`:'Маршрут заполнен.')}>Нужна подсказка?</Button></aside>
     </div>
   </ScreenLayout>;
 }
@@ -169,15 +213,15 @@ export function SimulationScreen(){
   const process=pathProcesses[i];
   return <ScreenLayout headerTitle="Почта клетки" headerLinks={LEVEL2_LINKS} totalStages={4} activeStages={completedCount()} align="left"
     eyebrow={`03 / Симуляция · Этап ${i+1} из 6`} title={process.title} subtitle="Наблюдай, как меняется состояние белка."
-    footerNav onBack={()=>navigate(i>0?`/level2/simulation/${i}`:'/level2/route')} onNext={()=>navigate(animationRoutes[i])}>
-    <Chips active={i}/><div className={styles.split}><section className={styles.field}><RouteMap chosen={i+1}/></section><aside className={styles.dark}><h2>{process.title}</h2><img className={styles.simArt} src={process.image} alt={process.title}/><p>{process.description}</p><Button variant="outline" onClick={()=>navigate(process.noteTo)}>К конспекту</Button></aside></div>
+    footerNav onBack={()=>navigate(i>0?`/level2/simulation/${i}`:'/level2/route')} onNext={()=>{markSimulation(i+1);if(isSimulationComplete())completeStage(3);navigate(animationRoutes[i]);}}>
+    <Chips active={i}/><div className={styles.split}><section className={styles.field}><RouteMap route={Array.from({length:i+1},(_,k)=>k)}/></section><aside className={styles.dark}><h2>{process.title}</h2><img className={styles.simArt} src={process.image} alt={process.title}/><p>{process.description}</p><Button variant="outline" onClick={()=>navigate(process.noteTo)}>К конспекту</Button></aside></div>
   </ScreenLayout>;
 }
 export function SimulationCompleteScreen(){
   const navigate=useNavigate();
   
   return <ScreenLayout headerTitle="Почта клетки" headerLinks={LEVEL2_LINKS} totalStages={4} activeStages={completedCount()} align="left" eyebrow="03 / Симуляция" title="Белок выделен за пределы клетки" subtitle="Все этапы типичного секреторного пути завершены." footerNav onBack={()=>navigate('/level2/check/3')} onNext={()=>navigate('/level2/quiz/0')} nextLabel="К проверке знаний">
-    <div className={styles.split}><section className={styles.field}><RouteMap chosen={6}/><div className={styles.legend}>{pointData.map(p=><span key={p.letter}>{p.letter} · {p.name}</span>)}</div></section><aside className={styles.dark}><h2>✓ 6 из 6 этапов</h2><p>Синтез, начальная обработка, везикулярный перенос, модификация, сортировка и секреция завершены.</p><p>Это путь растворимого секретируемого белка. Другие белки могут оставаться в клетке.</p><Button variant="outline" onClick={()=>navigate('/level2/route')}>Повторить симуляцию</Button></aside></div>
+    <div className={styles.split}><section className={styles.field}><RouteMap route={[0,1,2,3,4,5]}/><div className={styles.legend}>{pointData.map(p=><span key={p.letter}>{p.letter} · {p.name}</span>)}</div></section><aside className={styles.dark}><h2>✓ 6 из 6 этапов</h2><p>Синтез, начальная обработка, везикулярный перенос, модификация, сортировка и секреция завершены.</p><p>Это путь растворимого секретируемого белка. Другие белки могут оставаться в клетке.</p><Button variant="outline" onClick={()=>navigate('/level2/route')}>Повторить симуляцию</Button></aside></div>
   </ScreenLayout>;
 }
 export function SourcesScreen(){

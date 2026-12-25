@@ -51,6 +51,10 @@
 .connections line {stroke:#f56745;stroke-width:1.25;stroke-linecap:round;stroke-dasharray:2 1;}
 .point {position:absolute;transform:translate(-50%,-50%);border:2px solid #10576b;border-radius:999px;background:white;color:#10576b;min-width:42px;height:42px;font:800 17px Nunito,sans-serif;cursor:pointer;box-shadow:0 2px 3px #0c43543b;}
 .point.chosen {background:#f56745;color:white;border-color:white;}
+// Точка маршрута с первой ошибкой пользователя.
+.point.pointWrong {background:#ad3528;color:white;border-color:white;}
+// Строка маршрута с ошибкой в списке справа.
+.routeList div.routeRowWrong {border-color:#ad3528;background:#f8e3df;color:#ad3528;font-weight:700;}
 .legend {display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px;}
 .legend button {border:1px solid #c6dfde;border-radius:10px;background:white;padding:8px;cursor:pointer;color:#10576b;font:inherit;text-align:left;}
 .actions {display:flex;gap:8px;flex-wrap:wrap}

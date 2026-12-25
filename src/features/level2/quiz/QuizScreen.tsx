@@ -47,7 +47,7 @@ function QuizView({ kind, id }: { kind: QuizItem['kind']; id?: string }) {
     if (selected !== null) {
       const ok = selected === item.correct;
       setStatus(ok ? 'correct' : 'error');
-      if (ok && kind === 'checkpoint' && isLast) completeStage(3);
+      // Этап 3 завершается прохождением симуляции, а не контрольными вопросами.
       if (ok && kind === 'question' && isLast) completeStage(4);
     }
   };
