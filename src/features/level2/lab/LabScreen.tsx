@@ -3,7 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ScreenLayout } from '../../../components/layout/ScreenLayout/ScreenLayout';
 import { Button } from '../../../components/ui/Button/Button';
 import { LEVEL2_LINKS } from '../level2Header';
-import { markModule, completedCount } from '../level2Progress';
+import { markModule, completedCount, isModuleUnlocked } from '../level2Progress';
 import { findLab, labs, type LabContext, type LabTask } from './labData';
 import styles from './LabScreen.module.scss';
 
@@ -97,6 +97,11 @@ function LabView({ id }: { id?: string }) {
   }, [task, selected, placements]);
 
   if (!lab || !task) return <Navigate to="/level2/modules" replace />;
+
+  // Закрытый модуль (предыдущие не завершены) — возврат на хаб модулей.
+  if (lab.id > 1 && !isModuleUnlocked(lab.id)) {
+    return <Navigate to="/level2/modules" replace />;
+  }
 
   const isCorrect = (): boolean => {
     if (task.kind === 'choice') return selected === task.correct;

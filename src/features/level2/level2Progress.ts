@@ -5,13 +5,31 @@ export interface Level2Stage {
   id: number;
   /** Название этапа в итогах и прогрессе. */
   title: string;
+  /** Подпись этапа в строках «Моего прогресса». */
+  caption: string;
 }
 
 export const LEVEL2_STAGES: Level2Stage[] = [
-  { id: 1, title: 'Обучение · мини-конспекты' },
-  { id: 2, title: 'Путь белка · сопоставление' },
-  { id: 3, title: 'Симуляция · 6 этапов' },
-  { id: 4, title: 'Проверка знаний · 5 заданий' },
+  {
+    id: 1,
+    title: 'Обучение · мини-конспекты',
+    caption: 'Видео или мини-конспекты секреторного пути',
+  },
+  {
+    id: 2,
+    title: 'Путь белка · сопоставление',
+    caption: 'Сопоставь структуры, процессы и функции белка',
+  },
+  {
+    id: 3,
+    title: 'Симуляция · 6 этапов',
+    caption: 'Воспроизведи путь белка в лаборатории',
+  },
+  {
+    id: 4,
+    title: 'Проверка знаний · 5 заданий',
+    caption: 'Контрольные вопросы и итоги уровня',
+  },
 ];
 
 const STORAGE_KEY = 'cell-lab-level2-figma-dec25-progress';
@@ -70,6 +88,15 @@ export function markModule(id: number) {
     localStorage.setItem(MODULE_KEY, JSON.stringify([...ids]));
   } catch { /* local storage unavailable */ }
 }
+/** Открыт ли модуль: все предыдущие модули завершены. */
+export function isModuleUnlocked(id: number): boolean {
+  const done = completedModules();
+  for (let prev = 1; prev < id; prev += 1) {
+    if (!done.includes(prev)) return false;
+  }
+  return true;
+}
+
 export function completedModules(): number[] {
   try { return JSON.parse(localStorage.getItem(MODULE_KEY) || '[]'); }
   catch { return []; }

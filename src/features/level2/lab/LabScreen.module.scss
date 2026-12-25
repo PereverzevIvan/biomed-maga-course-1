@@ -240,9 +240,7 @@
   gap: $space-1;
   min-height: 150px;
   padding: $space-2;
-  border: 1px dashed $color-border-light;
   border-radius: $radius-card;
-  background-color: $color-lab-canvas;
   font: inherit;
   cursor: pointer;
 
@@ -253,9 +251,17 @@
   }
 }
 
+// Перетаскиваемая карточка: белая «плашка» с тенью — выглядит как
+// предмет, который можно взять и перенести.
 .card {
-  border-style: solid;
+  border: 1px solid $color-border-light;
   background-color: $color-surface;
+  box-shadow: 0 2px 10px rgba(12, 67, 84, 0.14);
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
 }
 
 .cardSelected {
@@ -263,8 +269,11 @@
   box-shadow: 0 0 0 2px rgba(21, 156, 176, 0.35);
 }
 
+// Пустой слот: голубоватое поле с яркой пунктирной рамкой — место,
+// куда нужно перетащить карточку.
 .slot {
-  border-style: dashed;
+  border: 2px dashed $color-teal-500;
+  background-color: rgba(21, 156, 176, 0.08);
 }
 
 .cardLabel {
@@ -275,7 +284,7 @@
 
 .slotHint {
   font-size: 13px;
-  color: $color-caption;
+  color: $color-teal-500;
 }
 
 .fieldNote {
@@ -318,20 +327,14 @@
   color: $color-blue-950;
 }
 
-.placedItem {
-  padding: 6px 12px;
-  border-radius: $radius-button;
-  background-color: $color-teal-100;
-  color: $color-blue-950;
-  font-size: 13px;
-}
-
 .itemsRow {
   display: flex;
   flex-wrap: wrap;
   gap: $space-1;
 }
 
+// Перетаскиваемый блок: белая «плашка» с тенью и курсором grab —
+// её видно среди полей-приёмников.
 .item {
   padding: 12px 18px;
   border: 1px solid $color-border-light;
@@ -340,10 +343,15 @@
   color: $color-blue-950;
   font: inherit;
   font-size: 14px;
-  cursor: pointer;
+  cursor: grab;
+  box-shadow: 0 2px 10px rgba(12, 67, 84, 0.14);
 
   &:hover {
     border-color: $color-teal-500;
+  }
+
+  &:active {
+    cursor: grabbing;
   }
 }
 
@@ -386,8 +394,10 @@
 .zone {border:0; background:transparent; min-height: 400px; padding: 0 0 12px; justify-content:space-between}
 .zone img {width:auto; max-width:100%; height: auto; max-height: 268px}
 .zoneLabel {font-size:22px}
-.placedItem {display:flex; align-items:center; justify-content:center; min-height:70px; border: 1px solid #c6dfde; background:#fbf7ed; width:100%; border-radius:12px; font-size:18px}
+// Поле-приёмник: голубоватое поле с пунктирной рамкой — сюда перетаскивают.
+.placedItem {display:flex; align-items:center; justify-content:center; min-height:70px; border: 1px dashed #159cb0; background:rgba(21, 156, 176, 0.08); width:100%; border-radius:12px; font-size:18px}
 .itemsRow {display:grid; grid-template-columns: repeat(2,1fr)}
-.item {border-radius:12px; min-height:60px; font-size:18px; background:#fbf7ed}
+// Перетаскиваемый блок: белая «плашка» с тенью (см. основной блок .item выше).
+.item {border-radius:12px; min-height:60px; font-size:18px; background:#fff}
 .itemSelected,.cardSelected {outline:3px solid #159cb0}
 @media (max-width:900px) { .stages{grid-template-columns:repeat(3,minmax(0,1fr))} .zone{min-height:250px} .field{min-height:0} }
