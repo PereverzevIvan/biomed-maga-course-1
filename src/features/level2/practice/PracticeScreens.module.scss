@@ -58,6 +58,23 @@
 .legend {display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px;}
 .legend button {border:1px solid #c6dfde;border-radius:10px;background:white;padding:8px;cursor:pointer;color:#10576b;font:inherit;text-align:left;}
 .actions {display:flex;gap:8px;flex-wrap:wrap}
-.simArt {display:block;width:100%;max-height:300px;object-fit:contain;background:#d5efeb;border-radius:20px;padding:16px;}
+.simArt {display:block;width:100%;max-height:300px;object-fit:contain;background:#d5efeb;border-radius:20px;padding:16px;animation:simPulse 1.8s ease;}
+@keyframes simPulse {from{transform:scale(0.96);opacity:0.6;}to{transform:scale(1);opacity:1;}}
+@media(prefers-reduced-motion:reduce){.simArt{animation:none}}
+// Пошаговое наблюдение: точки шагов, подпись состояния и подсказка.
+.simDots {display:flex;gap:6px;justify-content:center;margin:12px 0 0;}
+.simDot,.simDotOn {width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.35);}
+.simDotOn {background:#f56745;}
+.simCaption {margin:12px 0 0;font-size:15px;line-height:1.5;color:#fff;min-height:66px;}
+.simHint {margin:8px 0 0;font-size:13px;color:rgba(255,255,255,0.75);}
+// «Путь белка до этого места» под картой на экранах симуляции.
+.pathSoFar {margin-top:16px;text-align:left;}
+.pathSoFar h3 {margin:0 0 4px;font-size:16px;color:#0c4354;}
+.pathLegend {margin:0 0 10px;font-size:12px;color:#52717a;}
+.pathSoFar ol {margin:0;padding:0;list-style:none;display:grid;gap:8px;}
+.pathSoFar li {padding:10px 12px;border:1px solid #c6dfde;border-radius:12px;background:#fff;}
+.pathSoFar li strong {font-size:14px;color:#174f60;}
+.pathSoFar li p {margin:4px 0 0;font-size:13px;line-height:1.45;color:#52717a;}
+.pathCurrent {border-color:#159cb0;box-shadow:0 0 0 2px rgba(21,156,176,0.25);}
 @media(max-width:900px){.split{grid-template-columns:1fr}.chips,.introGrid{grid-template-columns:repeat(2,1fr)}.field{min-height:0}.legend{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.cargo{transition:none}}

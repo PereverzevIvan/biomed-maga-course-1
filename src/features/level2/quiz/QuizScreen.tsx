@@ -31,8 +31,9 @@ function QuizView({ kind, id }: { kind: QuizItem['kind']; id?: string }) {
 
   const isLast = !next;
   const nextRoute = () => {
-    if (next) return kind === 'checkpoint' ? `/level2/simulation/${[2,3,5][pos]}` : `/level2/quiz/${next.id}`;
-    return kind === 'checkpoint' ? '/level2/simulation-complete' : '/level2/results';
+    // Чекпоинты идут после проверки маршрута: check/0…3, затем вопросы.
+    if (next) return kind === 'checkpoint' ? `/level2/check/${next.id}` : `/level2/quiz/${next.id}`;
+    return kind === 'checkpoint' ? '/level2/quiz/0' : '/level2/results';
   };
 
   const handlePrimary = () => {
@@ -103,7 +104,13 @@ function QuizView({ kind, id }: { kind: QuizItem['kind']; id?: string }) {
       backLabel="Назад"
       nextLabel={nextLabel}
       onBack={() =>
-        navigate(prev ? `/${kind === 'checkpoint' ? 'level2/check' : 'level2/quiz'}/${prev.id}` : '/level2/overview')
+        navigate(
+          prev
+            ? `/${kind === 'checkpoint' ? 'level2/check' : 'level2/quiz'}/${prev.id}`
+            : kind === 'checkpoint'
+              ? '/level2/route'
+              : '/level2/overview',
+        )
       }
       onNext={selected !== null || status !== 'idle' ? handlePrimary : undefined}
     >

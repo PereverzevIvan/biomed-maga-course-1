@@ -118,10 +118,10 @@ export function IntroductionScreen() {
     align="left" eyebrow="03 / Самостоятельная работа · Введение" title="Сначала информация, затем белок"
     subtitle="Коротко вспомним, что происходит до начала секреторного пути." footerNav
     onBack={()=>navigate(i>0?`/level2/introduction/${i}`:'/level2/lab/06')}
-    onNext={()=>navigate(i===2?'/level2/route':`/level2/introduction/${i+2}`)} nextLabel={i===2?'К маршруту':'Продолжить'}>
+    onNext={()=>navigate(i===2?'/level2/simulation/1':`/level2/introduction/${i+2}`)} nextLabel={i===2?'К симуляции':'Продолжить'}>
     <div className={styles.introGrid}>{intro.map((item,k)=><article key={item.name} className={`${styles.card} ${i===k?styles.activeCard:''}`}><h2>0{k+1} {item.name}</h2><img src={item.image} alt={item.name}/><p>{item.label}</p></article>)}</div>
     <div className={styles.banner}><h2>{intro[i].name}</h2><p>{intro[i].text}</p></div>
-    <Button variant="outline" onClick={()=>navigate('/level2/route')}>Пропустить вступление</Button>
+    <Button variant="outline" onClick={()=>navigate('/level2/simulation/1')}>Пропустить вступление</Button>
   </ScreenLayout>;
 }
 
@@ -191,8 +191,8 @@ export function RouteScreen(){
       ? 'Маршрут верный — можно запускать симуляцию.'
       : message||'Нажми на точки на клетке. Порядок можно изменить до запуска.';
   return <ScreenLayout headerTitle="Почта клетки" headerLinks={LEVEL2_LINKS} totalStages={4} activeStages={completedCount()}
-    align="left" eyebrow="03 / Самостоятельная работа" title="Построй путь белка" subtitle="Соедини этапы на клетке. Затем запусти симуляцию."
-    footerNav onBack={()=>navigate('/level2/introduction/3')} onNext={route.length===6&&wrongAt<0?()=>navigate('/level2/simulation/1'):undefined} nextLabel="Запустить симуляцию">
+    align="left" eyebrow="03 / Проверка" title="Построй путь белка" subtitle="Соедини этапы на клетке — проверь, помнишь ли ты путь белка."
+    footerNav onBack={()=>navigate('/level2/simulation-complete')} onNext={route.length===6&&wrongAt<0?()=>navigate('/level2/check/0'):undefined} nextLabel="К проверке">
     <div className={styles.split}>
       <section className={styles.field}><RouteMap route={route} onChoose={choose} wrongAt={wrongAt>=0?wrongAt:undefined}/><small>Условная карта: точки — этапы, линии — порядок, а не физические траектории.</small>
       <div className={styles.legend}>{[...pointData].sort((a,b)=>a.letter.localeCompare(b.letter)).map(p=><button type="button" key={p.letter} onClick={()=>choose(pointData.indexOf(p))}>{p.letter} · {p.name}</button>)}</div></section>
@@ -206,22 +206,73 @@ export function RouteScreen(){
     </div>
   </ScreenLayout>;
 }
-const animationRoutes=['/level2/check/0','/level2/check/1','/level2/simulation/4','/level2/check/2','/level2/simulation/6','/level2/check/3'];
 export function SimulationScreen(){
-  const {id}=useParams();const i=Number(id)-1;const navigate=useNavigate();
+  const {id}=useParams();const i=Number(id)-1;
   if(!Number.isInteger(i)||i<0||i>5)return <Navigate to="/level2/simulation/1" replace/>;
+  // key по номеру этапа: наблюдение каждого этапа начинается заново.
+  return <SimulationView key={id} i={i}/>;
+}
+
+/** Экран «03 / Симуляция · Этап N из 6»: пошаговое наблюдение за состоянием
+ *  белка. Наблюдение пройдено до последнего шага — только тогда доступен
+ *  переход дальше. */
+function SimulationView({i}:{i:number}){
+  const navigate=useNavigate();
   const process=pathProcesses[i];
+  const total=process.states.length;
+  // -1 — наблюдение не запущено; 0..total-1 — текущий шаг.
+  const [step,setStep]=useState(-1);
+  const observed=step>=total-1;
+  useEffect(()=>{
+    if(step<0||observed)return;
+    const timer=setTimeout(()=>setStep(s=>s+1),1800);
+    return ()=>clearTimeout(timer);
+  },[step,observed]);
   return <ScreenLayout headerTitle="Почта клетки" headerLinks={LEVEL2_LINKS} totalStages={4} activeStages={completedCount()} align="left"
     eyebrow={`03 / Симуляция · Этап ${i+1} из 6`} title={process.title} subtitle="Наблюдай, как меняется состояние белка."
-    footerNav onBack={()=>navigate(i>0?`/level2/simulation/${i}`:'/level2/route')} onNext={()=>{markSimulation(i+1);if(isSimulationComplete())completeStage(3);navigate(animationRoutes[i]);}}>
-    <Chips active={i}/><div className={styles.split}><section className={styles.field}><RouteMap route={Array.from({length:i+1},(_,k)=>k)}/></section><aside className={styles.dark}><h2>{process.title}</h2><img className={styles.simArt} src={process.image} alt={process.title}/><p>{process.description}</p><Button variant="outline" onClick={()=>navigate(process.noteTo)}>К конспекту</Button></aside></div>
+    footerNav onBack={()=>navigate(i>0?`/level2/simulation/${i}`:'/level2/introduction/3')}
+    onNext={observed?()=>{markSimulation(i+1);if(isSimulationComplete())completeStage(3);navigate(i<5?`/level2/simulation/${i+2}`:'/level2/simulation-complete');}:undefined}
+    nextLabel={observed?'Продолжить':'Наблюдение не завершено'}>
+    <Chips active={i}/><div className={styles.split}><section className={styles.field}>
+      <RouteMap route={Array.from({length:i+1},(_,k)=>k)}/>
+      {/* Путь белка до текущего этапа: что преодолел и что делает здесь. */}
+      <div className={styles.pathSoFar}>
+        <h3>Путь белка до этого места</h3>
+        <p className={styles.pathLegend}>✓ — этап преодолён, → — текущий этап.</p>
+        <ol>
+          {pathProcesses.slice(0,i+1).map((p,k)=>(
+            <li key={p.id} className={k===i?styles.pathCurrent:undefined}>
+              <strong>{k===i?'→':'✓'} {p.id} · {p.title}</strong>
+              <p>{p.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+    <aside className={styles.dark}>
+      <h2>{process.title}</h2>
+      <img key={step} className={styles.simArt} src={process.image} alt={process.title}/>
+      <div className={styles.simDots} aria-hidden="true">{process.states.map((_,k)=><span key={k} className={k<=step?styles.simDotOn:styles.simDot}/>)}</div>
+      <p className={styles.simCaption} aria-live="polite">
+        {step<0
+          ? 'Нажми «Запустить наблюдение» — состояние белка будет меняться по шагам.'
+          : process.states[step]}
+      </p>
+      {step<0
+        ? <Button variant="teal" onClick={()=>setStep(0)}>Запустить наблюдение</Button>
+        : observed
+          ? <p className={styles.simHint}>✓ Наблюдение завершено: можно продолжать.</p>
+          : <p className={styles.simHint}>Наблюдение… шаг {step+1} из {total}.</p>}
+      <p>{process.description}</p>
+      <Button variant="outline" onClick={()=>navigate(process.noteTo)}>К конспекту</Button>
+    </aside></div>
   </ScreenLayout>;
 }
 export function SimulationCompleteScreen(){
   const navigate=useNavigate();
   
-  return <ScreenLayout headerTitle="Почта клетки" headerLinks={LEVEL2_LINKS} totalStages={4} activeStages={completedCount()} align="left" eyebrow="03 / Симуляция" title="Белок выделен за пределы клетки" subtitle="Все этапы типичного секреторного пути завершены." footerNav onBack={()=>navigate('/level2/check/3')} onNext={()=>navigate('/level2/quiz/0')} nextLabel="К проверке знаний">
-    <div className={styles.split}><section className={styles.field}><RouteMap route={[0,1,2,3,4,5]}/><div className={styles.legend}>{pointData.map(p=><span key={p.letter}>{p.letter} · {p.name}</span>)}</div></section><aside className={styles.dark}><h2>✓ 6 из 6 этапов</h2><p>Синтез, начальная обработка, везикулярный перенос, модификация, сортировка и секреция завершены.</p><p>Это путь растворимого секретируемого белка. Другие белки могут оставаться в клетке.</p><Button variant="outline" onClick={()=>navigate('/level2/route')}>Повторить симуляцию</Button></aside></div>
+  return <ScreenLayout headerTitle="Почта клетки" headerLinks={LEVEL2_LINKS} totalStages={4} activeStages={completedCount()} align="left" eyebrow="03 / Симуляция" title="Белок выделен за пределы клетки" subtitle="Все этапы типичного секреторного пути завершены." footerNav onBack={()=>navigate('/level2/simulation/6')} onNext={()=>navigate('/level2/route')} nextLabel="К маршруту">
+    <div className={styles.split}><section className={styles.field}><RouteMap route={[0,1,2,3,4,5]}/><div className={styles.legend}>{pointData.map(p=><span key={p.letter}>{p.letter} · {p.name}</span>)}</div></section><aside className={styles.dark}><h2>✓ 6 из 6 этапов</h2><p>Синтез, начальная обработка, везикулярный перенос, модификация, сортировка и секреция завершены.</p><p>Это путь растворимого секретируемого белка. Другие белки могут оставаться в клетке.</p><Button variant="outline" onClick={()=>navigate('/level2/simulation/1')}>Повторить симуляцию</Button></aside></div>
   </ScreenLayout>;
 }
 export function SourcesScreen(){
