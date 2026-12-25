@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ProgressSteps } from '../../ui/ProgressSteps/ProgressSteps';
 import styles from './Header.module.scss';
 
@@ -20,6 +20,10 @@ export interface HeaderProps {
   links?: HeaderLink[];
   /** Показывать точки-индикаторы этапов (на экране выбора уровня скрыты). */
   showStages?: boolean;
+  /** Optional label for the progress indicator. */
+  progressLabel?: string;
+  /** Optional destination for the progress label. */
+  progressTo?: string;
 }
 
 const DEFAULT_LINKS: HeaderLink[] = [
@@ -34,11 +38,14 @@ export function Header({
   title = 'Обобщённая животная клетка',
   links,
   showStages = true,
+  progressLabel,
+  progressTo,
 }: HeaderProps) {
   const navLinks = links ?? DEFAULT_LINKS;
+  const location = useLocation();
 
   return (
-    <header className={styles.header}>
+    <header className={progressLabel ? `${styles.header} ${styles.labeledHeader}` : styles.header}>
       <Link to="/" className={styles.logo}>
         <span className={styles.mark}>◉</span>
         CELL LAB
@@ -55,7 +62,7 @@ export function Header({
             </Link>
           ))}
         </div>
-        {showStages && <ProgressSteps total={totalStages} active={activeStages} />}
+        {showStages && (progressLabel ? <div className={styles.labeledProgress}>{progressTo ? <Link to={progressTo} state={{ returnTo: location.pathname === progressTo ? location.state?.returnTo : location.pathname + location.search }} className={styles.link}>{progressLabel}</Link> : <span>{progressLabel}</span>}<ProgressSteps total={totalStages} active={activeStages} /></div> : <ProgressSteps total={totalStages} active={activeStages} />)}
       </nav>
     </header>
   );

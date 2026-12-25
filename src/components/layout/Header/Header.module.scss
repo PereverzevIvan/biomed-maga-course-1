@@ -68,3 +68,29 @@
   color: $color-header-bg;
   font-size: 11px;
 }
+/* Level 2 uses a dedicated progress link and indicator. */
+.labeledHeader {
+  padding-right: max(56px, calc((100% - 1328px) / 2));
+  .title { font-size: 35px; font-weight: 800; }
+  .logo { font-size: 20px; font-weight: 700; letter-spacing: 0; }
+  .mark { display: none; }
+  .nav { flex-direction: row; align-items: flex-start; gap: 60px; }
+  .link { font-size: 17px; font-weight: 700; }
+  .labeledProgress { display: flex; flex-direction: column; align-items: center; gap: 10px; white-space: nowrap; font-size: 17px; font-weight: 700; }
+  .labeledProgress > :last-child { gap: 14px; }
+}
+
+@media (min-width: 1000px) {
+  .labeledHeader .title { transform: translateX(-30px); }
+}
+
+@media (max-width: 980px) { .labeledHeader .nav { gap: 20px; } }
+@media (max-width: 760px) {
+  .labeledHeader {
+    grid-template-columns: 1fr auto; padding-inline: 16px; gap: 8px;
+    .title { font-size: 22px; text-align: right; }
+    .logo { font-size: 16px; }
+    .nav { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; align-items: center; }
+    .link, .labeledProgress { font-size: 14px; }
+  }
+}
