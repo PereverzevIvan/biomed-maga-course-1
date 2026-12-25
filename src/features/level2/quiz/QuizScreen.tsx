@@ -3,7 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ScreenLayout } from '../../../components/layout/ScreenLayout/ScreenLayout';
 import { Button } from '../../../components/ui/Button/Button';
 import { LEVEL2_LINKS } from '../level2Header';
-import { completeStage } from '../level2Progress';
+import { completeStage, completedCount } from '../level2Progress';
 import { checkpoints, findQuiz, questions, type QuizItem } from './quizData';
 import styles from './QuizScreen.module.scss';
 
@@ -31,8 +31,8 @@ function QuizView({ kind, id }: { kind: QuizItem['kind']; id?: string }) {
 
   const isLast = !next;
   const nextRoute = () => {
-    if (next) return `/${kind === 'checkpoint' ? 'level2/check' : 'level2/quiz'}/${next.id}`;
-    return kind === 'checkpoint' ? '/level2/quiz/0' : '/level2/results';
+    if (next) return kind === 'checkpoint' ? `/level2/simulation/${[2,3,5][pos]}` : `/level2/quiz/${next.id}`;
+    return kind === 'checkpoint' ? '/level2/simulation-complete' : '/level2/results';
   };
 
   const handlePrimary = () => {
@@ -47,7 +47,8 @@ function QuizView({ kind, id }: { kind: QuizItem['kind']; id?: string }) {
     if (selected !== null) {
       const ok = selected === item.correct;
       setStatus(ok ? 'correct' : 'error');
-      if (ok && kind === 'question' && item.id === '4') completeStage(4);
+      if (ok && kind === 'checkpoint' && isLast) completeStage(3);
+      if (ok && kind === 'question' && isLast) completeStage(4);
     }
   };
 
@@ -87,7 +88,7 @@ function QuizView({ kind, id }: { kind: QuizItem['kind']; id?: string }) {
       headerTitle="Почта клетки"
       headerLinks={LEVEL2_LINKS}
       totalStages={4}
-      activeStages={kind === 'checkpoint' ? 2 : 3}
+      activeStages={completedCount()}
       align="left"
       eyebrow={item.eyebrow}
       title={item.title}
@@ -104,7 +105,7 @@ function QuizView({ kind, id }: { kind: QuizItem['kind']; id?: string }) {
       onBack={() =>
         navigate(prev ? `/${kind === 'checkpoint' ? 'level2/check' : 'level2/quiz'}/${prev.id}` : '/level2/overview')
       }
-      onNext={handlePrimary}
+      onNext={selected !== null || status !== 'idle' ? handlePrimary : undefined}
     >
       <div className={styles.grid}>
         {kind === 'checkpoint' ? (

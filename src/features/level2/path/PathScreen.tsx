@@ -1,3 +1,4 @@
+import { completedCount } from '../level2Progress';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../../components/layout/ScreenLayout/ScreenLayout';
@@ -46,7 +47,7 @@ export function PathScreen() {
       headerTitle="Почта клетки"
       headerLinks={LEVEL2_LINKS}
       totalStages={4}
-      activeStages={1}
+      activeStages={completedCount()}
       align="left"
       eyebrow="02 / Путь белка"
       title="Секреторный путь: наглядный образец"

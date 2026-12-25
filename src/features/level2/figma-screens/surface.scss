@@ -1,0 +1,26 @@
+.figma-surface {
+  min-height: 100vh;
+  background: #fbf7ed;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.figma-viewport { position: relative; flex: none; }
+.figma-canvas {
+  position: absolute;
+  width: 1440px;
+  height: 960px;
+  transform-origin: top left;
+  background: #fbf7ed;
+  font-family: Nunito, sans-serif;
+  line-height: normal;
+  color: #174f60;
+}
+.figma-canvas p { margin: 0; }
+.figma-canvas a { color: inherit; text-decoration: none; }
+.figma-canvas a[href], .figma-canvas [role=link] { cursor: pointer; }
+.figma-canvas a:focus-visible, .figma-canvas [role=link]:focus-visible { outline: 3px solid #f56745; outline-offset: 3px; }
+.figma-canvas .figma-primary { background: #f56745; color: white; font: 800 20px/26px Nunito, sans-serif; padding: 0 12px; }
+.figma-canvas .figma-primary:hover { background-color: #e85d3e; }
+@media (max-width: 800px) { .figma-surface { justify-content: flex-start; } }

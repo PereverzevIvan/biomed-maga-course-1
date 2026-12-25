@@ -38,9 +38,9 @@ export function Header({
   const navLinks = links ?? DEFAULT_LINKS;
 
   return (
-    <header className={styles.header}>
-      <Link to="/" className={styles.logo}>
-        <span className={styles.mark}>◉</span>
+    <header className={title === "Почта клетки" ? styles.header + " " + styles.level2 : styles.header}>
+      <Link to={title === "Почта клетки" ? "/level2" : "/"} className={styles.logo}>
+        {title !== "Почта клетки" && <span className={styles.mark}>◉</span>}
         CELL LAB
       </Link>
 

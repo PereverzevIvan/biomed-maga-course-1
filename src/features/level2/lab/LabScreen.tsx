@@ -1,17 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type DragEvent } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ScreenLayout } from '../../../components/layout/ScreenLayout/ScreenLayout';
 import { Button } from '../../../components/ui/Button/Button';
 import { LEVEL2_LINKS } from '../level2Header';
-import { completeStage } from '../level2Progress';
+import { markModule, completedCount } from '../level2Progress';
 import { findLab, labs, type LabContext, type LabTask } from './labData';
 import styles from './LabScreen.module.scss';
 
 /** Чипы этапов секреторного пути (шапка рабочего поля лабораторной). */
 const STAGE_LABELS = [
   'Синтез белка',
-  'Обработка в ЭПС',
-  'Транспорт из ЭПС',
+  'Обработка в ЭПР',
+  'Транспорт из ЭПР',
   'Аппарат Гольджи',
   'Секреторная везикула',
   'Экзоцитоз',
@@ -75,6 +75,7 @@ function ContextView({ context }: { context?: LabContext }) {
 /** Обёртка: ключ по id сбрасывает состояние задания при переходе между модулями. */
 export function LabScreen() {
   const { id } = useParams();
+  if (id === "05" || id === "5") return <Navigate to="/level2/experiments" replace />;
   return <LabView key={id} id={id} />;
 }
 
@@ -110,7 +111,7 @@ function LabView({ id }: { id?: string }) {
 
   const handlePrimary = () => {
     if (status === 'correct') {
-      navigate(nextLab ? `/level2/lab/${String(nextLab.id).padStart(2, '0')}` : '/level2/modules');
+      navigate(lab.id === 4 ? '/level2/sort/2' : lab.id === 6 ? '/level2/introduction/1' : nextLab?.id === 5 ? '/level2/experiments' : nextLab ? `/level2/lab/${String(nextLab.id).padStart(2, '0')}` : '/level2/introduction/1');
       return;
     }
     if (status === 'error') {
@@ -120,24 +121,32 @@ function LabView({ id }: { id?: string }) {
     if (complete) {
       const ok = isCorrect();
       setStatus(ok ? 'correct' : 'error');
-      if (ok && lab.id === 6) completeStage(3);
+      if (ok && lab.id !== 4) markModule(lab.id);
     }
   };
 
   const nextLabel = status === 'correct' ? 'Следующий этап' : status === 'error' ? 'Исправить' : 'Проверить';
 
   // Расстановка нажатием: выбрать карточку/элемент → нажать слот/зону.
-  const place = (slot: number) => {
-    if (selected === null) return;
+  const place = (slot: number, item: number | null = selected) => {
+    if (item === null) {
+      setPlacements((prev) => prev.map((v, i) => i === slot ? null : v));
+      setStatus('idle');
+      return;
+    }
     setPlacements((prev) => {
       const next = [...prev];
-      const from = next.indexOf(selected);
+      const from = next.indexOf(item);
       if (from !== -1) next[from] = null;
-      next[slot] = selected;
+      next[slot] = item;
       return next;
     });
     setSelected(null);
+    setStatus('idle');
   };
+
+  const drag = (event: DragEvent, index: number) => { event.dataTransfer.setData('text/plain', String(index)); event.dataTransfer.effectAllowed = 'move'; };
+  const drop = (event: DragEvent, slot: number) => { event.preventDefault(); const raw = event.dataTransfer.getData('text/plain'); if (raw !== '' && Number.isInteger(Number(raw)) && Number(raw) >= 0 && Number(raw) < taskLength(task)) place(slot, Number(raw)); };
 
   const renderField = () => {
     if (task.kind === 'choice') {
@@ -182,6 +191,7 @@ function LabView({ id }: { id?: string }) {
                   key={card.label}
                   type="button"
                   className={[styles.card, selected === i ? styles.cardSelected : ''].filter(Boolean).join(' ')}
+                  draggable onDragStart={(event) => drag(event, i)}
                   onClick={() => setSelected(selected === i ? null : i)}
                 >
                   <img src={card.image} alt="" />
@@ -194,7 +204,7 @@ function LabView({ id }: { id?: string }) {
             {task.cards.map((_, slot) => {
               const cardIndex = placements[slot];
               return (
-                <button key={slot} type="button" className={styles.slot} onClick={() => place(slot)}>
+                <button key={slot} type="button" className={styles.slot} onDragOver={(event) => event.preventDefault()} onDrop={(event) => drop(event, slot)} onClick={() => place(slot)}>
                   {cardIndex !== null && cardIndex !== undefined ? (
                     <>
                       <img src={task.cards[cardIndex].image} alt="" />
@@ -220,12 +230,10 @@ function LabView({ id }: { id?: string }) {
           {task.zones.map((zone, zoneIndex) => {
             const itemIndex = placements[zoneIndex];
             return (
-              <button key={zone.label} type="button" className={styles.zone} onClick={() => place(zoneIndex)}>
+              <button key={zone.label} type="button" className={styles.zone} onDragOver={(event) => event.preventDefault()} onDrop={(event) => drop(event, zoneIndex)} onClick={() => place(zoneIndex)}>
                 <span className={styles.zoneLabel}>{zone.label}</span>
                 <img src={zone.image} alt="" />
-                {itemIndex !== null && itemIndex !== undefined && (
-                  <span className={styles.placedItem}>{task.items[itemIndex].label}</span>
-                )}
+                <span className={styles.placedItem}>{itemIndex !== null && itemIndex !== undefined ? task.items[itemIndex].label : 'Перенеси белок сюда'}</span>
               </button>
             );
           })}
@@ -237,7 +245,8 @@ function LabView({ id }: { id?: string }) {
                 key={item.label}
                 type="button"
                 className={[styles.item, selected === i ? styles.itemSelected : ''].filter(Boolean).join(' ')}
-                onClick={() => setSelected(selected === i ? null : i)}
+                draggable onDragStart={(event) => drag(event, i)}
+                  onClick={() => setSelected(selected === i ? null : i)}
               >
                 {item.label}
               </button>
@@ -253,7 +262,7 @@ function LabView({ id }: { id?: string }) {
       headerTitle="Почта клетки"
       headerLinks={LEVEL2_LINKS}
       totalStages={4}
-      activeStages={2}
+      activeStages={completedCount()}
       align="left"
       eyebrow={`03 / Лаборатория · Этап ${lab.id} из 6`}
       title={lab.title}
@@ -264,7 +273,7 @@ function LabView({ id }: { id?: string }) {
       onBack={() =>
         navigate(lab.id > 1 ? `/level2/lab/${String(lab.id - 1).padStart(2, '0')}` : '/level2/modules')
       }
-      onNext={handlePrimary}
+      onNext={complete || status !== 'idle' ? handlePrimary : undefined}
     >
       <div className={styles.stages}>
         {STAGE_LABELS.map((label, i) => (
@@ -295,7 +304,7 @@ function LabView({ id }: { id?: string }) {
 
           <p className={styles.panelHint}>{lab.instruction.hint}</p>
 
-          <Button variant="outline" className={styles.panelButton} onClick={() => navigate('/level2/notes/01')}>
+          <Button variant="outline" className={styles.panelButton} onClick={() => navigate(`/level2/notes/${['05','06','08','10','12','13'][lab.id-1]}`)}>
             Открыть конспект
           </Button>
         </aside>

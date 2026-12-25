@@ -39,7 +39,7 @@ export function Level2SummaryScreen({ mode }: { mode: 'results' | 'progress' }) 
       headerTitle="Почта клетки"
       headerLinks={LEVEL2_LINKS}
       totalStages={4}
-      activeStages={isResults ? 4 : Math.min(count, 4)}
+      activeStages={completedCount()}
       align="left"
       eyebrow={isResults ? '04 / Результаты' : 'Мой прогресс'}
       title={isResults ? (complete ? 'Уровень завершён!' : 'Результаты уровня') : 'Пройденные этапы'}

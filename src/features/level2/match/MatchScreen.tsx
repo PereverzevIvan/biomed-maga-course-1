@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../../components/layout/ScreenLayout/ScreenLayout';
 import { LEVEL2_LINKS } from '../level2Header';
-import { completeStage } from '../level2Progress';
+import { completeStage, completedCount } from '../level2Progress';
 import styles from './MatchScreen.module.scss';
 
 /** Структуры и процессы (левая колонка). */
 const STRUCTURES = [
   { id: '01', label: 'Рибосома' },
-  { id: '02', label: 'Шероховатая ЭПС' },
+  { id: '02', label: 'Шероховатый ЭПР' },
   { id: '03', label: 'Транспортная везикула' },
   { id: '04', label: 'Аппарат Гольджи' },
   { id: '05', label: 'Секреторная везикула' },
@@ -20,7 +20,7 @@ const FUNCTIONS = [
   { label: 'Модифицирует и сортирует белки', correct: 3 },
   { label: 'Синтезирует белковую цепь по мРНК', correct: 0 },
   { label: 'Слияние мембран и выделение белка', correct: 5 },
-  { label: 'Переносит белок из ЭПС к Гольджи', correct: 2 },
+  { label: 'Переносит белок из ЭПР к Гольджи', correct: 2 },
   { label: 'Начальная обработка и сворачивание', correct: 1 },
   { label: 'Переносит белок к мембране', correct: 4 },
 ];
@@ -73,7 +73,7 @@ export function MatchScreen() {
       headerTitle="Почта клетки"
       headerLinks={LEVEL2_LINKS}
       totalStages={4}
-      activeStages={1}
+      activeStages={completedCount()}
       align="left"
       eyebrow="02 / Задание"
       title="Что происходит с белком?"
@@ -82,7 +82,7 @@ export function MatchScreen() {
       backLabel="Назад"
       nextLabel={nextLabel}
       onBack={() => navigate('/level2/path')}
-      onNext={handlePrimary}
+      onNext={allMatched || status !== 'idle' ? handlePrimary : undefined}
     >
       <div className={styles.grid}>
         <section className={styles.column}>

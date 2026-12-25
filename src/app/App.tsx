@@ -1,11 +1,9 @@
+import { SortingScreen, ExperimentScreen, IntroductionScreen, RouteScreen, SimulationScreen, SimulationCompleteScreen, SourcesScreen } from '../features/level2/practice/PracticeScreens';
+import { FigmaScreen, FigmaNoteRoute } from '../features/level2/figma-screens/FigmaScreen';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProgressProvider } from '../features/progress/ProgressContext';
 import { LevelSelectScreen } from '../features/levels/LevelSelectScreen';
 import { StartScreen } from '../features/start/StartScreen';
-import { Level2IntroScreen } from '../features/level2/Level2IntroScreen';
-import { LearningOverviewScreen } from '../features/level2/LearningOverviewScreen';
-import { NoteScreen } from '../features/level2/notes/NoteScreen';
-import { ModulesScreen } from '../features/level2/modules/ModulesScreen';
 import { LabScreen } from '../features/level2/lab/LabScreen';
 import { PathScreen } from '../features/level2/path/PathScreen';
 import { QuizScreen as Level2QuizScreen } from '../features/level2/quiz/QuizScreen';
@@ -36,11 +34,19 @@ export default function App() {
         <Routes>
           <Route path="/" element={<LevelSelectScreen />} />
           <Route path="/level1" element={<StartScreen />} />
-          <Route path="/level2" element={<Level2IntroScreen />} />
-          <Route path="/level2/overview" element={<LearningOverviewScreen />} />
-          <Route path="/level2/notes/:id" element={<NoteScreen />} />
-          <Route path="/level2/modules" element={<ModulesScreen />} />
+          <Route path="/level2" element={<FigmaScreen page="home" />} />
+          <Route path="/level2/overview" element={<FigmaScreen page="video" />} />
+          <Route path="/level2/notes" element={<FigmaScreen page="notes" />} />
+          <Route path="/level2/notes/:id" element={<FigmaNoteRoute />} />
+          <Route path="/level2/modules" element={<FigmaScreen page="modules" />} />
           <Route path="/level2/lab/:id" element={<LabScreen />} />
+          <Route path="/level2/sort/:id" element={<SortingScreen />} />
+          <Route path="/level2/experiments" element={<ExperimentScreen />} />
+          <Route path="/level2/introduction/:id" element={<IntroductionScreen />} />
+          <Route path="/level2/route" element={<RouteScreen />} />
+          <Route path="/level2/simulation/:id" element={<SimulationScreen />} />
+          <Route path="/level2/simulation-complete" element={<SimulationCompleteScreen />} />
+          <Route path="/level2/sources" element={<SourcesScreen />} />
           <Route path="/level2/path" element={<PathScreen />} />
           <Route path="/level2/match" element={<MatchScreen />} />
           <Route path="/level2/results" element={<Level2SummaryScreen mode="results" />} />

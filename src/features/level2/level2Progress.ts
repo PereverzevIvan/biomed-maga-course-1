@@ -14,7 +14,7 @@ export const LEVEL2_STAGES: Level2Stage[] = [
   { id: 4, title: 'Проверка знаний · 5 заданий' },
 ];
 
-const STORAGE_KEY = 'cell-lab-level2-progress';
+const STORAGE_KEY = 'cell-lab-level2-figma-dec25-progress';
 
 function read(): number[] {
   try {
@@ -60,4 +60,21 @@ export function stageStatus(id: number): 'done' | 'active' | 'todo' {
   if (isStageComplete(id)) return 'done';
   const firstIncomplete = LEVEL2_STAGES.find((stage) => !isStageComplete(stage.id));
   return firstIncomplete?.id === id ? 'active' : 'todo';
+}
+
+const MODULE_KEY = 'cell-lab-level2-figma-dec25-modules';
+export function markModule(id: number) {
+  try {
+    const ids = new Set<number>(JSON.parse(localStorage.getItem(MODULE_KEY) || '[]'));
+    ids.add(id);
+    localStorage.setItem(MODULE_KEY, JSON.stringify([...ids]));
+  } catch { /* local storage unavailable */ }
+}
+export function completedModules(): number[] {
+  try { return JSON.parse(localStorage.getItem(MODULE_KEY) || '[]'); }
+  catch { return []; }
+}
+export function resetLevel2() {
+  try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(MODULE_KEY); }
+  catch { /* local storage unavailable */ }
 }

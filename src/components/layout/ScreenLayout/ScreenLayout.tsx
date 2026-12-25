@@ -58,7 +58,7 @@ export function ScreenLayout({
   children,
 }: ScreenLayoutProps) {
   return (
-    <div className={styles.screen}>
+    <div className={headerTitle === "Почта клетки" ? styles.screen + " " + styles.level2 : styles.screen}>
       <Header
         activeStages={activeStages}
         totalStages={totalStages}

@@ -1,0 +1,226 @@
+/* Screen styles generated from the supplied Figma layout, not a Tailwind dependency. */
+.figma-canvas .f0{background-color:#fbf7ed;border-width:1px;border-color:#10576b;border-style:solid;overflow:clip;position:relative;border-radius:40px;width:100%;height:100%}
+.figma-canvas .f1{position:absolute;background-color:#10576b;height:88px;left:-1px;overflow:clip;top:-1px;width:1440px}
+.figma-canvas .f2{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:32px;font-size:20px;color:#fff;top:29px;width:160px}
+.figma-canvas .f3{translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:normal;left:680px;font-size:34px;text-align:center;color:#fff;top:18px;width:560px}
+.figma-canvas .f4{overflow-wrap:break-word;position:absolute;display:block;cursor:pointer;font-family:Nunito, sans-serif;font-weight:700;line-height:0;left:950px;font-size:17px;color:#fff;top:27px;width:140px}
+.figma-canvas .f5{line-height:normal}
+.figma-canvas .f6{translate:-50% 0;overflow-wrap:break-word;position:absolute;display:block;cursor:pointer;font-family:Nunito, sans-serif;font-weight:700;line-height:0;left:1327px;font-size:17px;text-align:center;color:#fff;top:27px;width:160px}
+.figma-canvas .f7{position:absolute;left:1290px;width:10px;height:10px;top:61px}
+.figma-canvas .f8{position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%}
+.figma-canvas .f9{position:absolute;left:1314px;width:10px;height:10px;top:61px}
+.figma-canvas .f10{position:absolute;left:1338px;width:10px;height:10px;top:61px}
+.figma-canvas .f11{position:absolute;left:1362px;width:10px;height:10px;top:61px}
+.figma-canvas .f12{overflow-wrap:break-word;position:absolute;display:block;cursor:pointer;font-family:Nunito, sans-serif;font-weight:700;line-height:0;left:1100px;font-size:17px;color:#fff;top:27px;width:154px}
+.figma-canvas .f13{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:71px;color:#10576b;font-size:16px;top:149px;width:620px}
+.figma-canvas .f14{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:normal;left:71px;color:#174f60;font-size:68px;top:210px;width:710px}
+.figma-canvas .f15{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:normal;left:71px;color:#174f60;font-size:40px;top:304px;width:680px}
+.figma-canvas .f16{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:71px;color:#174f60;font-size:25px;top:374px;width:620px}
+.figma-canvas .f17{position:absolute;border-width:1px;border-color:white;border-style:solid;align-content:stretch;cursor:pointer;display:flex;gap:8px;height:60px;align-items:center;justify-content:center;left:71px;overflow:clip;border-radius:999px;box-shadow:0px 4px 0px 0px #a6381f8c;top:504px;width:300px}
+.figma-canvas .f18{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:71px;color:#557781;font-size:16px;top:580px;width:620px}
+.figma-canvas .f19{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:normal;left:71px;color:#174f60;font-size:28px;top:664px;width:1300px}
+.figma-canvas .f20{position:absolute;left:71px;width:54px;height:54px;top:724px}
+.figma-canvas .f21{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:81px;color:#10576b;font-size:20px;top:737px;width:42px}
+.figma-canvas .f22{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:135px;color:#174f60;font-size:22px;top:720px;width:260px}
+.figma-canvas .f23{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:135px;color:#557781;font-size:16px;top:753px;width:260px}
+.figma-canvas .f24{position:absolute;left:403px;width:54px;height:54px;top:724px}
+.figma-canvas .f25{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:413px;color:#10576b;font-size:20px;top:737px;width:42px}
+.figma-canvas .f26{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:467px;color:#174f60;font-size:22px;top:720px;width:260px}
+.figma-canvas .f27{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:467px;color:#557781;font-size:16px;top:753px;width:260px}
+.figma-canvas .f28{position:absolute;left:735px;width:54px;height:54px;top:724px}
+.figma-canvas .f29{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:745px;color:#10576b;font-size:20px;top:737px;width:42px}
+.figma-canvas .f30{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:799px;color:#174f60;font-size:22px;top:720px;width:260px}
+.figma-canvas .f31{translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:929px;color:#557781;font-size:16px;text-align:center;top:753px;width:260px}
+.figma-canvas .f32{position:absolute;left:1067px;width:54px;height:54px;top:724px}
+.figma-canvas .f33{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:1077px;color:#10576b;font-size:20px;top:737px;width:42px}
+.figma-canvas .f34{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:1131px;color:#174f60;font-size:22px;top:720px;width:260px}
+.figma-canvas .f35{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:1131px;color:#557781;font-size:16px;top:753px;width:260px}
+.figma-canvas .f36{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:71px;color:#557781;font-size:15px;top:871px;width:1280px}
+.figma-canvas .f37{position:absolute;height:612px;left:644px;overflow:clip;top:100px;width:816px}
+.figma-canvas .f38{position:absolute;inset:16.09% 46.77% 62.87% 15.82%}
+.figma-canvas .f39{position:absolute;inset:-1.41% -0.6%}
+.figma-canvas .f40{display:block;max-width:none;width:100%;height:100%}
+.figma-canvas .f41{position:absolute;inset:39.15% 40.39% 31.4% 12.19%}
+.figma-canvas .f42{position:absolute;inset:-1.01% -0.47%}
+.figma-canvas .f43{position:absolute;inset:30.53% 37.11% 54.91% 5.92%}
+.figma-canvas .f44{position:absolute;inset:-5.39% -1.96% -10.21% -1.96%}
+.figma-canvas .f45{position:absolute;inset:39.47% 71.21% 41.75% 19.94%}
+.figma-canvas .f46{position:absolute;inset:-1.19% -1.89%}
+.figma-canvas .f47{position:absolute;inset:39.12% 59.23% 41.93% 31.92%}
+.figma-canvas .f48{position:absolute;inset:-1.18% -1.89%}
+.figma-canvas .f49{position:absolute;inset:69.08% 35.66% 10% 4.47%}
+.figma-canvas .f50{position:absolute;inset:-3.51% -0.28% 0 -0.28%}
+.figma-canvas .f51{position:absolute;inset:66.27% 56.7% 21.07% 35.52%}
+.figma-canvas .f52{position:absolute;inset:-1.76% -2.15%}
+.figma-canvas .f53{position:absolute;inset:57.89% 60% 14.28% 29.36%}
+.figma-canvas .f54{position:absolute;inset:-3.21% -4.92% -3.21% -6.29%}
+.figma-canvas .f55{position:absolute;inset:37.99% 17.65% 15.84% 58.16%}
+.figma-canvas .f56{position:absolute;inset:-0.4% -0.58% -0.39% -0.58%}
+.figma-canvas .f57{position:absolute;inset:50.65% 21.86% 33.56% 66.3%}
+.figma-canvas .f58{position:absolute;inset:-1.41%}
+.figma-canvas .f59{position:absolute;display:flex;inset:6.61% 0.12% 58.45% 74.87%;align-items:center;justify-content:center}
+.figma-canvas .f60{flex:none;height:hypot(50.4108cqw,-64.9151cqh);rotate:-143.45deg;width:hypot(-49.5892cqw,-35.0849cqh)}
+.figma-canvas .f61{position:relative;width:100%;height:100%}
+.figma-canvas .f62{position:absolute;inset:-0.79% -1.08%}
+.figma-canvas .f63{background-color:#fbf7ed;border-width:1px;border-color:#10576b;border-style:solid;overflow:clip;position:relative;border-radius:40px;width:100%;height:100%}
+.figma-canvas .f64{overflow-wrap:break-word;position:absolute;display:block;cursor:pointer;font-family:Nunito, sans-serif;font-weight:700;line-height:0;left:32px;font-size:20px;color:#fff;top:29px;width:160px}
+.figma-canvas .f65{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:39px;color:#10576b;font-size:13px;top:109px;width:1360px}
+.figma-canvas .f66{translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:normal;left:719px;color:#174f60;font-size:36px;text-align:center;top:141px;width:1360px}
+.figma-canvas .f67{translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:719px;color:#557781;font-size:18px;text-align:center;top:198px;width:1360px}
+.figma-canvas .f68{position:absolute;background-color:#d5efeb;border-width:1px;border-color:#c6dfde;border-style:solid;height:560px;left:39px;overflow:clip;border-radius:24px;top:259px;width:870px}
+.figma-canvas .f69{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:0;left:31px;color:#10576b;font-size:48px;top:65px;width:810px}
+.figma-canvas .f70{line-height:normal;margin-bottom:0}
+.figma-canvas .f71{position:absolute;background-color:#d5efeb;border-width:1px;border-color:#c6dfde;border-style:solid;height:210px;left:31px;overflow:clip;border-radius:24px;top:234px;width:248px}
+.figma-canvas .f72{position:absolute;height:192px;left:19px;top:7px;width:204.8px}
+.figma-canvas .f73{position:absolute;inset:8.15% 3.12% 8.15% 3.13%}
+.figma-canvas .f74{position:absolute;inset:-0.8% -0.67%}
+.figma-canvas .f75{position:absolute;background-color:#d5efeb;border-width:1px;border-color:#c6dfde;border-style:solid;height:210px;left:301px;overflow:clip;border-radius:24px;top:234px;width:248px}
+.figma-canvas .f76{position:absolute;inset:1.27% 4.44%}
+.figma-canvas .f77{position:absolute;inset:-0.68% -0.69%}
+.figma-canvas .f78{position:absolute;background-color:#d5efeb;border-width:1px;border-color:#c6dfde;border-style:solid;height:210px;left:571px;overflow:clip;border-radius:24px;top:234px;width:248px}
+.figma-canvas .f79{position:absolute;inset:4.55% 3.12% 4.55% 3.13%}
+.figma-canvas .f80{position:absolute;inset:-0.73% -0.67%}
+.figma-canvas .f81{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:31px;color:#159cb0;font-size:18px;top:494px;width:800px}
+.figma-canvas .f82{position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;height:560px;left:933px;overflow:clip;border-radius:24px;top:259px;width:466px}
+.figma-canvas .f83{position:absolute;background-color:#10576b;border-width:1px;border-color:#c6dfde;border-style:solid;align-content:stretch;display:flex;height:52px;align-items:center;justify-content:center;left:23px;overflow:clip;border-radius:26px;top:21px;width:190px}
+.figma-canvas .f84{overflow-wrap:break-word;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;position:relative;flex-shrink:0;font-size:17px;color:#fff;width:166px}
+.figma-canvas .f85{position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;align-content:stretch;cursor:pointer;display:flex;height:52px;align-items:center;justify-content:center;left:217px;overflow:clip;border-radius:26px;top:21px;width:220px}
+.figma-canvas .f86{overflow-wrap:break-word;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;position:relative;flex-shrink:0;color:#10576b;font-size:17px;text-align:left;width:196px}
+.figma-canvas .f87{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:normal;left:25px;color:#174f60;font-size:26px;top:99px;width:410px}
+.figma-canvas .f88{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:25px;color:#174f60;font-size:19px;top:154px;width:400px;white-space:pre-wrap}
+.figma-canvas .f89{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:25px;color:#174f60;font-size:19px;top:200px;width:400px;white-space:pre-wrap}
+.figma-canvas .f90{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:25px;color:#174f60;font-size:19px;top:246px;width:400px;white-space:pre-wrap}
+.figma-canvas .f91{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:25px;color:#174f60;font-size:19px;top:292px;width:400px;white-space:pre-wrap}
+.figma-canvas .f92{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:25px;color:#174f60;font-size:19px;top:338px;width:400px;white-space:pre-wrap}
+.figma-canvas .f93{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:25px;color:#174f60;font-size:19px;top:384px;width:400px;white-space:pre-wrap}
+.figma-canvas .f94{position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;align-content:stretch;cursor:pointer;display:flex;height:52px;align-items:center;justify-content:center;left:25px;overflow:clip;border-radius:26px;top:477px;width:410px}
+.figma-canvas .f95{overflow-wrap:break-word;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;position:relative;flex-shrink:0;color:#10576b;font-size:17px;text-align:left;width:386px}
+.figma-canvas .f96{position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;align-content:stretch;cursor:pointer;display:flex;height:52px;align-items:center;justify-content:center;left:39px;overflow:clip;border-radius:26px;top:878px;width:220px}
+.figma-canvas .f97{position:absolute;border-width:1px;border-color:white;border-style:solid;align-content:stretch;cursor:pointer;display:flex;gap:8px;height:52px;align-items:center;justify-content:center;left:1179px;overflow:clip;border-radius:999px;box-shadow:0px 4px 0px 0px #a6381f8c;top:878px;width:220px}
+.figma-canvas .f98{position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;align-content:stretch;cursor:pointer;display:flex;height:52px;align-items:center;justify-content:center;left:39px;overflow:clip;border-radius:26px;top:251px;width:190px}
+.figma-canvas .f99{overflow-wrap:break-word;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;position:relative;flex-shrink:0;color:#10576b;font-size:17px;text-align:left;width:166px}
+.figma-canvas .f100{position:absolute;background-color:#10576b;border-width:1px;border-color:#c6dfde;border-style:solid;align-content:stretch;display:flex;height:52px;align-items:center;justify-content:center;left:235px;overflow:clip;border-radius:26px;top:251px;width:220px}
+.figma-canvas .f101{overflow-wrap:break-word;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;position:relative;flex-shrink:0;font-size:17px;color:#fff;width:196px}
+.figma-canvas .f102{overflow-wrap:break-word;position:absolute;background-color:#fff;display:block;border-width:1px;border-color:#c6dfde;border-style:solid;cursor:pointer;height:230px;line-height:normal;left:39px;overflow:clip;border-radius:24px;text-align:left;top:324px;width:440px}
+.figma-canvas .f103{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:23px;color:#174f60;font-size:24px;top:23px;width:390px}
+.figma-canvas .f104{position:absolute;font-family:Nunito, sans-serif;font-weight:400;left:23px;color:#174f60;font-size:18px;top:68px;width:390px}
+.figma-canvas .f105{position:absolute;font-family:Nunito, sans-serif;font-weight:700;left:23px;color:#10576b;font-size:16px;top:184px;width:390px;white-space:pre-wrap}
+.figma-canvas .f106{overflow-wrap:break-word;position:absolute;background-color:#fff;display:block;border-width:1px;border-color:#c6dfde;border-style:solid;cursor:pointer;height:230px;line-height:normal;left:499px;overflow:clip;border-radius:24px;text-align:left;top:324px;width:440px}
+.figma-canvas .f107{overflow-wrap:break-word;position:absolute;background-color:#fff;display:block;border-width:1px;border-color:#c6dfde;border-style:solid;cursor:pointer;height:230px;line-height:normal;left:959px;overflow:clip;border-radius:24px;text-align:left;top:324px;width:440px}
+.figma-canvas .f108{overflow-wrap:break-word;position:absolute;background-color:#fff;display:block;border-width:1px;border-color:#c6dfde;border-style:solid;cursor:pointer;height:230px;line-height:normal;left:39px;overflow:clip;border-radius:24px;text-align:left;top:574px;width:440px}
+.figma-canvas .f109{overflow-wrap:break-word;position:absolute;background-color:#fff;display:block;border-width:1px;border-color:#c6dfde;border-style:solid;cursor:pointer;height:230px;line-height:normal;left:499px;overflow:clip;border-radius:24px;text-align:left;top:574px;width:440px}
+.figma-canvas .f110{overflow-wrap:break-word;position:absolute;background-color:#fff;display:block;border-width:1px;border-color:#c6dfde;border-style:solid;cursor:pointer;height:230px;line-height:normal;left:959px;overflow:clip;border-radius:24px;text-align:left;top:574px;width:440px}
+.figma-canvas .f111{position:absolute;background-color:#0c4354;display:block;cursor:pointer;height:52px;left:479px;overflow:clip;border-radius:26px;top:251px;width:460px}
+.figma-canvas .f112{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:20px;font-size:18px;text-align:left;color:#fff;top:13px;width:420px}
+.figma-canvas .f113{position:absolute;background-color:#d5efeb;display:block;cursor:pointer;height:52px;left:959px;overflow:clip;border-radius:26px;top:251px;width:440px}
+.figma-canvas .f114{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:20px;color:#10576b;font-size:18px;text-align:left;top:13px;width:400px}
+.figma-canvas .f115{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:39px;font-size:13px;color:#10576b;top:109px;width:1300px}
+.figma-canvas .f116{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:normal;left:39px;font-size:36px;color:#174f60;top:139px;width:1360px}
+.figma-canvas .f117{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:39px;color:#557781;font-size:17px;top:195px;width:1360px}
+.figma-canvas .f118{position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;cursor:pointer;height:580px;left:39px;overflow:clip;border-radius:24px;top:259px;width:1360px}
+.figma-canvas .f119{position:absolute;background-color:#fff;display:block;border-width:1px;border-color:#c6dfde;border-style:solid;height:244px;left:23px;overflow:clip;border-radius:24px;top:23px;width:420px}
+.figma-canvas .f120{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:21px;font-size:13px;color:#10576b;text-align:left;top:19px;width:370px}
+.figma-canvas .f121{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:normal;left:21px;font-size:25px;color:#174f60;text-align:left;top:48px;width:376px}
+.figma-canvas .f122{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:21px;font-size:17px;color:#174f60;text-align:left;top:115px;width:376px}
+.figma-canvas .f123{position:absolute;background-color:#d5efeb;align-content:stretch;display:flex;align-items:flex-start;left:21px;overflow:clip;padding-inline:14px;padding-block:9px;border-radius:18px;top:187px;width:190px}
+.figma-canvas .f124{overflow-wrap:break-word;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;position:relative;flex-shrink:0;font-size:15px;color:#10576b;text-align:left;width:162px}
+.figma-canvas .f125{position:absolute;background-color:#fff;display:block;border-width:1px;border-color:#c6dfde;border-style:solid;height:244px;left:461px;overflow:clip;border-radius:24px;top:23px;width:420px}
+.figma-canvas .f126{position:absolute;background-color:#fbf7ed;align-content:stretch;display:flex;align-items:flex-start;left:21px;overflow:clip;padding-inline:14px;padding-block:9px;border-radius:18px;top:187px;width:190px}
+.figma-canvas .f127{position:absolute;background-color:#fff;display:block;border-width:1px;border-color:#c6dfde;border-style:solid;height:244px;left:899px;overflow:clip;border-radius:24px;top:23px;width:420px}
+.figma-canvas .f128{position:absolute;background-color:#fff;display:block;border-width:1px;border-color:#c6dfde;border-style:solid;height:244px;left:23px;overflow:clip;border-radius:24px;top:291px;width:420px}
+.figma-canvas .f129{position:absolute;background-color:#fff;display:block;border-width:1px;border-color:#c6dfde;border-style:solid;height:244px;left:461px;overflow:clip;border-radius:24px;top:291px;width:420px}
+.figma-canvas .f130{position:absolute;background-color:#fff;display:block;border-width:1px;border-color:#c6dfde;border-style:solid;height:244px;left:899px;overflow:clip;border-radius:24px;top:291px;width:420px}
+.figma-canvas .f131{overflow-wrap:break-word;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;position:relative;flex-shrink:0;font-size:17px;color:#10576b;text-align:left;width:170px}
+.figma-canvas .f132{overflow-wrap:break-word;position:absolute;background-color:#0c4354;border-width:1px;border-color:#0c4354;border-style:solid;height:112px;line-height:normal;left:39px;overflow:clip;border-radius:24px;top:244px;width:1360px}
+.figma-canvas .f133{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:23px;font-size:24px;color:#fff;top:19px;width:1312px}
+.figma-canvas .f134{position:absolute;font-family:Nunito, sans-serif;font-weight:400;left:23px;color:#b9e6df;font-size:18px;top:59px;width:1312px}
+.figma-canvas .f135{overflow-wrap:break-word;position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;height:442px;line-height:normal;left:39px;overflow:clip;border-radius:24px;top:377px;width:676px}
+.figma-canvas .f136{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:23px;color:#174f60;font-size:30px;top:23px;width:626px}
+.figma-canvas .f137{position:absolute;font-family:Nunito, sans-serif;font-weight:400;left:23px;color:#557781;font-size:18px;top:69px;width:620px}
+.figma-canvas .f138{position:absolute;background-color:#fbf7ed;border-width:1px;border-color:#c6dfde;border-style:solid;height:78px;left:23px;overflow:clip;border-radius:24px;color:#174f60;top:121px;width:628px}
+.figma-canvas .f139{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:15px;font-size:28px;top:18px;width:66px}
+.figma-canvas .f140{position:absolute;font-family:Nunito, sans-serif;font-weight:700;left:81px;font-size:19px;top:16px;width:520px}
+.figma-canvas .f141{position:absolute;background-color:#fbf7ed;border-width:1px;border-color:#c6dfde;border-style:solid;height:78px;left:23px;overflow:clip;border-radius:24px;color:#174f60;top:214px;width:628px}
+.figma-canvas .f142{position:absolute;background-color:#fbf7ed;border-width:1px;border-color:#c6dfde;border-style:solid;height:78px;left:23px;overflow:clip;border-radius:24px;color:#174f60;top:307px;width:628px}
+.figma-canvas .f143{position:absolute;font-family:Nunito, sans-serif;font-weight:400;left:23px;color:#557781;font-size:15px;top:409px;width:610px}
+.figma-canvas .f144{overflow-wrap:break-word;position:absolute;background-color:#d5efeb;border-width:1px;border-color:#c6dfde;border-style:solid;height:442px;line-height:normal;left:723px;overflow:clip;border-radius:24px;top:377px;width:676px}
+.figma-canvas .f145{position:absolute;background-color:#b9e6df;border-width:1px;border-color:#c6dfde;border-style:solid;height:78px;left:23px;overflow:clip;border-radius:24px;color:#174f60;top:121px;width:628px}
+.figma-canvas .f146{position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;height:575px;left:39px;overflow:clip;border-radius:24px;top:244px;width:830px}
+.figma-canvas .f147{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:normal;left:23px;color:#174f60;font-size:28px;top:23px;width:780px}
+.figma-canvas .f148{position:absolute;height:318px;left:41px;overflow:clip;top:69px;width:740px}
+.figma-canvas .f149{position:absolute;inset:5.66% 11.08% 6.92% 5.41%}
+.figma-canvas .f150{position:absolute;inset:0 -0.65% -0.45% -0.12%}
+.figma-canvas .f151{overflow-wrap:break-word;position:absolute;display:contents;font-family:Nunito, sans-serif;font-weight:700;inset:0.94% 4.73% 1.89% 1.62%;line-height:normal;color:#0c4354;white-space:nowrap}
+.figma-canvas .f152{position:absolute;inset:7.23% 89.46% 86.48% 1.62%;font-size:15px}
+.figma-canvas .f153{position:absolute;inset:12.58% 85.27% 81.13% 1.62%;font-size:15px}
+.figma-canvas .f154{position:absolute;inset:44.97% 92.84% 48.74% 1.89%;font-size:15px}
+.figma-canvas .f155{position:absolute;inset:78.62% 92.7% 15.09% 1.62%;font-size:15px}
+.figma-canvas .f156{position:absolute;inset:91.82% 4.73% 1.89% 75.27%;font-size:15px}
+.figma-canvas .f157{position:absolute;inset:0.94% 8.11% 92.77% 77.03%;font-size:15px}
+.figma-canvas .f158{position:absolute;inset:60.38% 66.08% 34.91% 30.68%;font-size:11px}
+.figma-canvas .f159{position:absolute;inset:60.38% 53.65% 34.91% 43.11%;font-size:11px}
+.figma-canvas .f160{position:absolute;inset:60.38% 41.08% 34.91% 55.68%;font-size:11px}
+.figma-canvas .f161{position:absolute;inset:71.38% 65% 23.9% 31.62%;font-size:11px}
+.figma-canvas .f162{position:absolute;inset:71.38% 52.57% 23.9% 44.19%;font-size:11px}
+.figma-canvas .f163{position:absolute;inset:71.38% 39.86% 23.9% 56.76%;font-size:11px}
+.figma-canvas .f164{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:23px;color:#174f60;font-size:20px;top:396px;width:780px}
+.figma-canvas .f165{position:absolute;background-color:#10576b;border-width:1px;border-color:#10576b;border-style:solid;height:60px;left:23px;overflow:clip;border-radius:24px;top:489px;width:180px}
+.figma-canvas .f166{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:normal;left:14px;font-size:21px;color:#fff;top:11px;width:150px}
+.figma-canvas .f167{position:absolute;background-color:#10576b;border-width:1px;border-color:#10576b;border-style:solid;height:60px;left:218px;overflow:clip;border-radius:24px;top:489px;width:180px}
+.figma-canvas .f168{position:absolute;background-color:#10576b;border-width:1px;border-color:#10576b;border-style:solid;height:60px;left:413px;overflow:clip;border-radius:24px;top:489px;width:180px}
+.figma-canvas .f169{position:absolute;background-color:#10576b;border-width:1px;border-color:#10576b;border-style:solid;height:60px;left:608px;overflow:clip;border-radius:24px;top:489px;width:180px}
+.figma-canvas .f170{overflow-wrap:break-word;position:absolute;background-color:#0c4354;border-width:1px;border-color:#0c4354;border-style:solid;height:178px;line-height:normal;left:893px;overflow:clip;border-radius:24px;top:244px;width:506px}
+.figma-canvas .f171{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:23px;color:#b9e6df;font-size:48px;top:16px;width:458px}
+.figma-canvas .f172{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:23px;font-size:23px;color:#fff;top:83px;width:458px}
+.figma-canvas .f173{position:absolute;font-family:Nunito, sans-serif;font-weight:400;left:23px;font-size:17px;color:#fff;top:119px;width:458px}
+.figma-canvas .f174{overflow-wrap:break-word;position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;height:178px;line-height:normal;left:893px;overflow:clip;border-radius:24px;top:435px;width:506px}
+.figma-canvas .f175{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:23px;color:#10576b;font-size:48px;top:16px;width:458px}
+.figma-canvas .f176{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:23px;color:#174f60;font-size:23px;top:83px;width:458px}
+.figma-canvas .f177{position:absolute;font-family:Nunito, sans-serif;font-weight:400;left:23px;color:#557781;font-size:17px;top:119px;width:458px}
+.figma-canvas .f178{overflow-wrap:break-word;position:absolute;background-color:#0c4354;border-width:1px;border-color:#0c4354;border-style:solid;height:193px;line-height:normal;left:893px;overflow:clip;border-radius:24px;top:626px;width:506px}
+.figma-canvas .f179{position:absolute;background-color:#d5efeb;border-width:1px;border-color:#c6dfde;border-style:solid;height:575px;left:39px;overflow:clip;border-radius:24px;top:244px;width:790px}
+.figma-canvas .f180{position:absolute;height:354px;left:206px;top:49px;width:377.6px}
+.figma-canvas .f181{position:absolute;inset:8.15% 3.13%}
+.figma-canvas .f182{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:23px;color:#174f60;font-size:18px;top:43px;width:210px}
+.figma-canvas .f183{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:23px;color:#174f60;font-size:18px;top:276px;width:250px}
+.figma-canvas .f184{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:700;line-height:normal;left:23px;color:#174f60;font-size:18px;top:384px;width:250px}
+.figma-canvas .f185{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:23px;color:#174f60;font-size:20px;top:454px;width:738px}
+.figma-canvas .f186{overflow-wrap:break-word;position:absolute;background-color:#0c4354;border-width:1px;border-color:#0c4354;border-style:solid;height:575px;line-height:normal;left:853px;overflow:clip;border-radius:24px;top:244px;width:546px}
+.figma-canvas .f187{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:27px;font-size:28px;color:#fff;top:25px;width:486px}
+.figma-canvas .f188{position:absolute;background-color:#d5efeb;border-width:1px;border-color:#c6dfde;border-style:solid;height:85px;left:25px;overflow:clip;border-radius:24px;top:99px;width:494px}
+.figma-canvas .f189{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:14px;color:#10576b;font-size:27px;top:19px;width:60px}
+.figma-canvas .f190{position:absolute;font-family:Nunito, sans-serif;font-weight:700;left:77px;color:#174f60;font-size:19px;top:14px;width:390px}
+.figma-canvas .f191{position:absolute;background-color:#d5efeb;border-width:1px;border-color:#c6dfde;border-style:solid;height:85px;left:25px;overflow:clip;border-radius:24px;top:203px;width:494px}
+.figma-canvas .f192{position:absolute;background-color:#d5efeb;border-width:1px;border-color:#c6dfde;border-style:solid;height:85px;left:25px;overflow:clip;border-radius:24px;top:307px;width:494px}
+.figma-canvas .f193{position:absolute;font-family:Nunito, sans-serif;font-weight:700;left:27px;color:#b9e6df;font-size:18px;top:442px;width:488px}
+.figma-canvas .f194{position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;height:374px;left:39px;overflow:clip;border-radius:24px;top:244px;width:440px}
+.figma-canvas .f195{position:absolute;height:255px;left:82px;top:11px;width:272px}
+.figma-canvas .f196{position:absolute;inset:31.77% 6.09%}
+.figma-canvas .f197{position:absolute;inset:-7.77% -3.03% -7.78% -3.03%}
+.figma-canvas .f198{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:normal;left:23px;color:#174f60;font-size:25px;top:269px;width:390px}
+.figma-canvas .f199{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:23px;color:#174f60;font-size:18px;top:308px;width:390px}
+.figma-canvas .f200{position:absolute;background-color:#d5efeb;border-width:1px;border-color:#c6dfde;border-style:solid;height:374px;left:499px;overflow:clip;border-radius:24px;top:244px;width:440px}
+.figma-canvas .f201{position:absolute;inset:15.87% 21.44%}
+.figma-canvas .f202{position:absolute;inset:-0.98% -1.09% -0.98% -1.1%}
+.figma-canvas .f203{position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;height:374px;left:959px;overflow:clip;border-radius:24px;top:244px;width:440px}
+.figma-canvas .f204{position:absolute;inset:26.32% 12.34%}
+.figma-canvas .f205{position:absolute;inset:-6.34% -3.73% -6.33% -3.74%}
+.figma-canvas .f206{overflow-wrap:break-word;position:absolute;background-color:#0c4354;border-width:1px;border-color:#0c4354;border-style:solid;height:178px;line-height:normal;left:39px;overflow:clip;border-radius:24px;top:641px;width:660px}
+.figma-canvas .f207{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:23px;font-size:24px;color:#fff;top:19px;width:612px}
+.figma-canvas .f208{position:absolute;font-family:Nunito, sans-serif;font-weight:400;left:23px;color:#b9e6df;font-size:18px;top:59px;width:612px}
+.figma-canvas .f209{overflow-wrap:break-word;position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;height:178px;line-height:normal;left:723px;overflow:clip;border-radius:24px;color:#174f60;top:641px;width:676px}
+.figma-canvas .f210{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:23px;font-size:24px;top:19px;width:628px}
+.figma-canvas .f211{position:absolute;font-family:Nunito, sans-serif;font-weight:400;left:23px;font-size:18px;top:59px;width:628px}
+.figma-canvas .f212{position:absolute;background-color:#d5efeb;border-width:1px;border-color:#c6dfde;border-style:solid;height:575px;left:39px;overflow:clip;border-radius:24px;top:244px;width:850px}
+.figma-canvas .f213{position:absolute;height:375px;left:214px;top:9px;width:400px}
+.figma-canvas .f214{position:absolute;inset:12.67% 15%}
+.figma-canvas .f215{position:absolute;inset:-0.89%}
+.figma-canvas .f216{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:800;line-height:normal;left:35px;color:#174f60;font-size:22px;top:404px;width:390px}
+.figma-canvas .f217{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:35px;color:#174f60;font-size:20px;top:448px;width:770px}
+.figma-canvas .f218{overflow-wrap:break-word;position:absolute;font-family:Nunito, sans-serif;font-weight:400;line-height:normal;left:35px;color:#557781;font-size:15px;top:519px;width:770px}
+.figma-canvas .f219{overflow-wrap:break-word;position:absolute;background-color:#0c4354;border-width:1px;border-color:#0c4354;border-style:solid;height:270px;line-height:normal;left:913px;overflow:clip;border-radius:24px;top:244px;width:486px}
+.figma-canvas .f220{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:23px;font-size:24px;color:#fff;top:19px;width:438px}
+.figma-canvas .f221{position:absolute;font-family:Nunito, sans-serif;font-weight:400;left:23px;color:#b9e6df;font-size:18px;top:59px;width:438px}
+.figma-canvas .f222{overflow-wrap:break-word;position:absolute;background-color:#fff;border-width:1px;border-color:#c6dfde;border-style:solid;height:281px;line-height:normal;left:913px;overflow:clip;border-radius:24px;color:#174f60;top:538px;width:486px}
+.figma-canvas .f223{position:absolute;font-family:Nunito, sans-serif;font-weight:800;left:23px;font-size:24px;top:19px;width:438px}
+.figma-canvas .f224{position:absolute;font-family:Nunito, sans-serif;font-weight:400;left:23px;font-size:18px;top:59px;width:438px}

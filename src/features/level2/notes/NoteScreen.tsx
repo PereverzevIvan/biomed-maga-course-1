@@ -2,7 +2,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ScreenLayout } from '../../../components/layout/ScreenLayout/ScreenLayout';
 import { LEVEL2_LINKS } from '../level2Header';
 import { NotesPartsNav } from './NotesPartsNav';
-import { completeStage } from '../level2Progress';
+import { completeStage, completedCount } from '../level2Progress';
 import {
   findNote,
   noteScreens,
@@ -145,13 +145,15 @@ export function NoteScreen() {
       headerTitle="Почта клетки"
       headerLinks={LEVEL2_LINKS}
       align="left"
+      totalStages={4}
+      activeStages={completedCount()}
       footerNav
       eyebrow={`01 / Обучение · Конспект ${note.id} / 16`}
       title={note.title}
       subtitle={note.subtitle}
       backLabel="Назад"
       nextLabel={note.nextLabel ?? 'Продолжить'}
-      onBack={prev ? () => navigate(`/level2/notes/${prev.id}`) : () => navigate('/level2')}
+      onBack={prev ? () => navigate(`/level2/notes/${prev.id}`) : () => navigate('/level2/notes')}
       onNext={
         next
           ? () => navigate(`/level2/notes/${next.id}`)

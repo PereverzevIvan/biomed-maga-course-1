@@ -1,7 +1,8 @@
 // Данные лабораторных модулей уровня 02 «Почта клетки» (экраны M1–M6 макета).
 // Иллюстрации — векторные экспорты, уже лежащие в проекте (папка illustrations/notes).
-import ribosome from '../../../components/illustrations/notes/ribosome.png';
-import ribosomeEr from '../../../components/illustrations/notes/ribosome-er.svg';
+import ribosome from '../figma-assets/9b9ca0046459ebb2.svg';
+import ribosomeEr from '../figma-assets/e3a12a80557ec47b.svg';
+import cellPolypeptide from '../figma-assets/a068713a67ed6a8f.svg';
 import polypeptide from '../../../components/illustrations/notes/polypeptide.svg';
 import budding from '../../../components/illustrations/notes/budding.svg';
 import transportVesicle from '../../../components/illustrations/notes/transport-vesicle.svg';
@@ -70,18 +71,18 @@ export const labs: LabData[] = [
   {
     id: 1,
     title: 'Выбери рибосому по назначению белка',
-    subtitle: 'Секретируемый белок содержит сигнал ЭПС; фермент гликолиза остаётся в цитозоле.',
+    subtitle: 'Секретируемый белок содержит сигнал ЭПР; фермент гликолиза остаётся в цитозоле.',
     instruction: {
       title: 'Что нужно сделать?',
       description:
-        'Секретируемый белок содержит сигнал ЭПС; фермент гликолиза остаётся в цитозоле. Перенеси белки к подходящим рибосомам.',
+        'Секретируемый белок содержит сигнал ЭПР; фермент гликолиза остаётся в цитозоле. Перенеси белки к подходящим рибосомам.',
       hint: 'Вспомни теорию или открой путь белка, если нужна подсказка.',
     },
     task: {
       kind: 'match',
       zones: [
         { label: 'Свободная рибосома', image: ribosome },
-        { label: 'Рибосома на мембране ЭПС', image: ribosomeEr },
+        { label: 'Рибосома на мембране ЭПР', image: ribosomeEr },
       ],
       items: [
         { label: 'Секретируемый белок', zone: 1 },
@@ -96,7 +97,7 @@ export const labs: LabData[] = [
     instruction: {
       title: 'Предскажи результат',
       description:
-        'В обеих клетках синтезируется один и тот же белок, а начальная модификация проходит в ЭПС. От выбора зависит, дойдёт ли белок до конца.',
+        'В обеих клетках синтезируется один и тот же белок. В клетке Б нарушена работа шаперонов. Где возникнет первое нарушение его нормального пути?',
       hint: 'Выбери один прогноз.',
     },
     task: {
@@ -104,14 +105,14 @@ export const labs: LabData[] = [
       context: {
         kind: 'cells',
         cells: [
-          { title: 'Клетка А', text: 'Шапероны ЭПС функционируют нормально.', image: polypeptide },
-          { title: 'Клетка Б', text: 'Работа шаперонов ЭПС нарушена.', image: polypeptide },
+          { title: 'Клетка А', text: 'Шапероны ЭПР функционируют нормально.', image: cellPolypeptide },
+          { title: 'Клетка Б', text: 'Работа шаперонов ЭПР нарушена.', image: cellPolypeptide },
         ],
       },
       answers: [
-        { letter: 'A', text: 'Белок покидает ЭПС, но задерживается в аппарате Гольджи.' },
-        { letter: 'B', text: 'Часть белка задерживается в ЭПС, и меньше зрелого белка поступает в Гольджи.' },
-        { letter: 'C', text: 'Белок достигает плазматической мембраны, но остаётся в секреторных гранулах.' },
+        { letter: 'A', text: 'Белок покидает ЭПР, но задерживается в аппарате Гольджи.' },
+        { letter: 'B', text: 'Часть белка задерживается в ЭПР, и меньше зрелого белка поступает в Гольджи.' },
+        { letter: 'C', text: 'Белок достигает плазматической мембраны, но остаётся в секреторной везикуле.' },
       ],
       correct: 1,
     },
@@ -174,7 +175,7 @@ export const labs: LabData[] = [
       title: 'Что нужно сделать?',
       description:
         'Наблюдай за перемещением везикулы по цитоскелету и измени условия опытов, чтобы найти фактор направленности.',
-      hint: 'Опыты лаборатории будут добавлены отдельно.',
+      hint: 'Сравни результаты четырёх опытов.',
     },
     task: {
       kind: 'choice',

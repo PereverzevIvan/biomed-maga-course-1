@@ -10,7 +10,7 @@ import styles from './LearningOverviewScreen.module.scss';
 // Разделы обзорного экрана обучения (макет «01a»).
 const SECTIONS = [
   'Рибосомы',
-  'Шероховатая ЭПС',
+  'Шероховатый ЭПР',
   'Транспортная везикула',
   'Аппарат Гольджи',
   'Секреторная везикула',
@@ -46,7 +46,7 @@ export function LearningOverviewScreen() {
 
           <div className={styles.tiles}>
             <div className={styles.tile}>
-              <img src={ribosomeEr} alt="Рибосома на мембране ЭПС" />
+              <img src={ribosomeEr} alt="Рибосома на мембране ЭПР" />
             </div>
             <div className={styles.tile}>
               <img src={golgiCisternae} alt="Цистерны аппарата Гольджи" />
