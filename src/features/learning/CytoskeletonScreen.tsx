@@ -31,9 +31,10 @@ export function CytoskeletonScreen() {
       eyebrow="Конспект / Структуры клетки"
       title="Цитоскелет"
       subtitle="Цитоскелет — система белковых нитей и трубочек, поддерживающая форму клетки и участвующая во внутриклеточном транспорте."
+      activeStages={1}
       footerNav
       backLabel="К списку структур"
-      nextLabel="Открыть атлас"
+      nextLabel="Транспортные пузырьки"
       onBack={() => navigate('/learning/structure/11')}
       onNext={() => navigate('/learning/structure/13')}
     >

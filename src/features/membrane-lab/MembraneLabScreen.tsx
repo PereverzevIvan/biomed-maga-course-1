@@ -247,6 +247,11 @@ export function MembraneLabScreen() {
     recordLab(stage - (stageDone ? 0 : 1), isDone);
   }, [stage, stageDone, isDone, recordLab]);
 
+  // Этап 4 отмечается завершённым только после удачной сборки мембраны.
+  useEffect(() => {
+    if (isDone) completeStage(4);
+  }, [isDone, completeStage]);
+
   const checkExplanation = () => {
     if (explanation === null) return;
     if (explanation === CORRECT_EXPLANATION) {
@@ -286,10 +291,7 @@ export function MembraneLabScreen() {
       onBack={goBack}
       onNext={
         isDone
-          ? () => {
-              completeStage(4);
-              navigate('/synthesis');
-            }
+          ? () => navigate('/synthesis')
           : isQuiz
             ? explanation !== null
               ? checkExplanation

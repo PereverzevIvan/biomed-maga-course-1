@@ -2,11 +2,18 @@ import { createContext, useContext } from 'react';
 
 const STORAGE_KEY = 'cell-lab:progress';
 
+/** Версия схемы хранилища. Правила отметки этапов менялись: отметки,
+ *  записанные прежней логикой, несовместимы с текущей — при загрузке
+ *  такой прогресс сбрасывается, а не показывается как пройденный. */
+const STORAGE_VERSION = 2;
+
 /** Состояние, которое переживает перезагрузку страницы.
- *  Завершённость этапа — отдельный факт: он отмечается только реальным
- *  действием на экране этапа (прошёл задание, собрал мембрану, ответил),
- *  а не тем, на каком экране стоит пользователь. */
+ *  Завершённость этапа — отдельный факт: он отмечается экраном этапа
+ *  по правилам уровня (см. README), а не тем, на каком экране стоит
+ *  пользователь. */
 export interface ProgressState {
+  /** Версия схемы; устаревшие записи не загружаются. */
+  version: number;
   /** Завершённые этапы (1–5). */
   completed: number[];
   /** Уровень завершён (посещён экран «21 / Финал»). */
@@ -21,13 +28,13 @@ export interface ProgressState {
 
 export type StageStatus = 'done' | 'current' | 'todo';
 
-/** Итог задания «Сборка клетки» (проверка 12 пар «номер → название → функция»). */
+/** Итог задания «Сборка клетки» (проверка 13 пар «номер → название → функция»). */
 export interface QuizResult {
   /** Задание отправлялось на проверку. */
   checked: boolean;
-  /** Верных пар при последней проверке (из 12). */
+  /** Верных пар при последней проверке (из 13). */
   correct: number;
-  /** Верных пар при первой проверке (из 12). */
+  /** Верных пар при первой проверке (из 13). */
   firstTryCorrect: number;
 }
 
@@ -57,11 +64,14 @@ export interface ProgressValue {
   recordQuizCheck: (correct: number) => void;
   /** Зафиксировать прогресс лаборатории. */
   recordLab: (stagesDone: number, done: boolean) => void;
+  /** Полностью очистить прогресс уровня 01 (кнопка на «Моем прогрессе»). */
+  resetProgress: () => void;
 }
 
 export const ProgressContext = createContext<ProgressValue | null>(null);
 
 const EMPTY: ProgressState = {
+  version: STORAGE_VERSION,
   completed: [],
   finalReached: false,
   lastPath: null,
@@ -74,7 +84,10 @@ export function load(): ProgressState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<ProgressState>;
+      // Запись старой схемы (или без версии) — начинаем с чистого листа.
+      if (parsed.version !== STORAGE_VERSION) return { ...EMPTY };
       return {
+        version: STORAGE_VERSION,
         completed: Array.isArray(parsed.completed)
           ? parsed.completed.filter((n) => typeof n === 'number')
           : [],
@@ -101,6 +114,15 @@ export function load(): ProgressState {
     // Повреждённое хранилище — начинаем с чистого листа.
   }
   return { ...EMPTY };
+}
+
+/** Полностью очищает сохранённый прогресс уровня 01. */
+export function reset(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Хранилище недоступно — очищаем хотя бы состояние в памяти.
+  }
 }
 
 export function save(state: ProgressState): void {

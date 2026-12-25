@@ -47,6 +47,7 @@ export function StructuresScreen() {
       eyebrow="Конспект / 04 · Органеллы и структуры"
       title="13 структур клетки"
       subtitle="Откройте любой материал. Номера совпадают с обозначениями в атласе."
+      activeStages={1}
       footerNav
       backLabel="К конспекту"
       nextLabel="К итоговой схеме"

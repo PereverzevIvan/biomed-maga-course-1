@@ -19,7 +19,7 @@ export function StartScreen() {
           <p className={styles.eyebrow}>Интерактивная биолоборатория / Уровень 01</p>
           <h1 className={styles.title}>Обобщённая животная клетка</h1>
           <p className={styles.subtitle}>
-            Найдите 12 структур животной клетки и соберите модель плазматической мембраны.
+            Найдите 13 структур животной клетки и соберите модель плазматической мембраны.
           </p>
           <Button onClick={() => navigate('/learning')}>Начать игру →</Button>
           <p className={styles.note}>Для школьников старших классов</p>

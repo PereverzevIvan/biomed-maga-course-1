@@ -24,6 +24,7 @@ export function LevelsScreen() {
       eyebrow="Конспект / Состав клетки · 3 из 3"
       title="Уровни организации в клетке"
       subtitle="Проследите три примера: от атомов и молекул до структур, которые работают вместе в клетке."
+      activeStages={1}
       footerNav
       backLabel="К молекулам"
       nextLabel="К структурам"

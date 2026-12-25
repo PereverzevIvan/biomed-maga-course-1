@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { AtlasDiagram } from '../../components/illustrations/AtlasDiagram/AtlasDiagram';
@@ -10,7 +10,7 @@ import styles from './AtlasScreen.module.scss';
 
 const pad = (id: number) => String(id).padStart(2, '0');
 
-/** Экран «03 / Атлас клетки»: схема с маркерами 01–12 и выносными линиями
+/** Экран «03 / Атлас клетки»: схема с маркерами 01–13 и выносными линиями
  *  (вшиты в SVG) и навигатор структур. */
 export function AtlasScreen() {
   const navigate = useNavigate();
@@ -19,6 +19,11 @@ export function AtlasScreen() {
   const [selectedId, setSelectedId] = useState<number>(3);
 
   const selected = atlasStructures.find((structure) => structure.id === selectedId);
+
+  // Этап 2 считается пройденным, когда пользователь побывал на странице атласа.
+  useEffect(() => {
+    completeStage(2);
+  }, [completeStage]);
 
   return (
     <ScreenLayout
@@ -31,7 +36,6 @@ export function AtlasScreen() {
       backLabel="К конспекту"
       onBack={() => navigate('/learning', { state: { view: 'notes' } })}
       onNext={() => {
-        completeStage(2);
         goNext?.();
       }}
     >

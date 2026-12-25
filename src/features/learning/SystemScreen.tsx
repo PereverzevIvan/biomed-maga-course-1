@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
+import { useProgress } from '../progress/progressStore';
 import cellUrl from '../../components/illustrations/CellDiagram/cell.svg';
 
 // Путь секретируемого белка (макет 02h): четыре шага от синтеза до доставки.
@@ -44,6 +46,13 @@ const stepStyle: CSSProperties = {
 /** Экран «02h / Клетка как целая система» уровня 1: итог — путь белка. */
 export function SystemScreen() {
   const navigate = useNavigate();
+  const { completeStage } = useProgress();
+
+  // Этап 1 считается пройденным, когда пользователь побывал на последнем
+  // экране конспекта («Итог»).
+  useEffect(() => {
+    completeStage(1);
+  }, [completeStage]);
 
   return (
     <ScreenLayout
@@ -52,6 +61,7 @@ export function SystemScreen() {
       eyebrow="Конспект / 05 · Итог"
       title="Клетка как целая система"
       subtitle="Проследите путь секретируемого белка: каждая структура выполняет свою часть работы."
+      activeStages={1}
       footerNav
       backLabel="К списку структур"
       nextLabel="Открыть атлас"

@@ -31,9 +31,10 @@ export function ErScreen() {
       eyebrow="Конспект / Структуры клетки"
       title="Шероховатый ЭПР"
       subtitle="Уплощённые цистерны с рибосомами на цитоплазматической поверхности."
+      activeStages={1}
       footerNav
       backLabel="К списку структур"
-      nextLabel="Митохондрии"
+      nextLabel="Рибосомы"
       onBack={() => navigate('/learning/structure/4')}
       onNext={() => navigate('/learning/structure/6')}
     >

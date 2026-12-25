@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { Button } from '../../components/ui/Button/Button';
-import { routeSteps, STAGE_TARGETS, RESULTS_STAGE_ID, TASK_STAGE_COUNT } from '../../data/stages';
+import { routeSteps, STAGE_TARGETS, TASK_STAGE_COUNT } from '../../data/stages';
 import { useProgress, type StageStatus } from './progressStore';
 import styles from './ProgressScreen.module.scss';
 
@@ -23,7 +23,19 @@ const STATUS_LABEL: Record<StageStatus, string> = {
  *  «Вернуться к текущему шагу» возвращает на последний посещённый экран. */
 export function ProgressScreen() {
   const navigate = useNavigate();
-  const { stageStatus, doneCount, currentPath, finalReached } = useProgress();
+  const { stageStatus, doneCount, currentPath, finalReached, resetProgress } = useProgress();
+
+  // Прогресс живёт в localStorage браузера; старый прогресс прошлых сессий
+  // можно очистить кнопкой сброса.
+  const handleReset = () => {
+    if (
+      window.confirm(
+        'Сбросить прогресс уровня 01? Завершённые этапы и итоги заданий будут очищены.',
+      )
+    ) {
+      resetProgress();
+    }
+  };
 
   const total = TASK_STAGE_COUNT;
   const subtitle = finalReached
@@ -63,31 +75,24 @@ export function ProgressScreen() {
 
       <ol className={styles.rows}>
         {routeSteps.map((step) => {
-          // «Проверка результатов» — просмотр итогов, а не задание:
-          // статус завершённости у него не показывается.
-          const isResults = step.id === RESULTS_STAGE_ID;
           const status = stageStatus(step.id);
           return (
             <li key={step.id} className={styles.row}>
-              {!isResults && (
-                <span
-                  className={`${styles.check} ${styles[`check_${status}`]}`}
-                  aria-hidden="true"
-                >
-                  {STATUS_MARK[status]}
-                </span>
-              )}
+              <span
+                className={`${styles.check} ${styles[`check_${status}`]}`}
+                aria-hidden="true"
+              >
+                {STATUS_MARK[status]}
+              </span>
               <div className={styles.rowText}>
                 <h2 className={styles.rowTitle}>
                   {String(step.id).padStart(2, '0')} · {step.title}
                 </h2>
                 <p className={styles.rowCaption}>{step.caption}</p>
               </div>
-              {!isResults && (
-                <span className={`${styles.status} ${styles[`status_${status}`]}`}>
-                  {STATUS_LABEL[status]}
-                </span>
-              )}
+              <span className={`${styles.status} ${styles[`status_${status}`]}`}>
+                {STATUS_LABEL[status]}
+              </span>
               <Link className={styles.badge} to={STAGE_TARGETS[step.id]}>
                 Открыть ↗
               </Link>
@@ -95,6 +100,13 @@ export function ProgressScreen() {
           );
         })}
       </ol>
+      <p className={styles.note}>
+        Прогресс хранится в этом браузере и переживает перезагрузку страницы.
+        {' '}
+        <button type="button" className={styles.resetLink} onClick={handleReset}>
+          Сбросить прогресс уровня 01
+        </button>
+      </p>
     </ScreenLayout>
   );
 }

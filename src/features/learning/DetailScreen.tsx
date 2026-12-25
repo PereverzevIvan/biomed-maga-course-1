@@ -6,7 +6,7 @@ import { ErSchema } from '../../components/illustrations/ErSchema/ErSchema';
 import { MitochondriaSchema } from '../../components/illustrations/MitochondriaSchema/MitochondriaSchema';
 import { CytoskeletonSchema } from '../../components/illustrations/CytoskeletonSchema/CytoskeletonSchema';
 import { detailPages, type DetailPage, type FractionScale } from '../../data/details';
-import { useProgress } from '../progress/progressStore';
+
 import { NotesTabs } from './NotesTabs';
 import { CompositionView, type CompositionKind } from './CompositionView';
 import styles from './DetailScreen.module.scss';
@@ -49,7 +49,6 @@ export function DetailScreen({
   compositionKind?: CompositionKind;
 }) {
   const navigate = useNavigate();
-  const { completeStage } = useProgress();
   const [showNew, setShowNew] = useState(false);
   const Diagram = page.diagram ? DIAGRAMS[page.diagram] : null;
 
@@ -66,7 +65,6 @@ export function DetailScreen({
       onNext={
         page.nextTo
           ? () => {
-              if (page.nextCompleteStage) completeStage(page.nextCompleteStage);
               navigate(page.nextTo as string);
             }
           : undefined
@@ -101,7 +99,7 @@ export function DetailScreen({
               }}
               onClick={() => setShowNew(false)}
             >
-              Текущий вид
+              Схема
             </button>
             <button
               type="button"
@@ -117,7 +115,7 @@ export function DetailScreen({
               }}
               onClick={() => setShowNew(true)}
             >
-              Новый вид
+              Круговая диаграмма
             </button>
           </div>
         )}

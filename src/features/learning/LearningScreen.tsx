@@ -2,7 +2,6 @@ import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { moreLinks, noteSections, referenceLinks } from '../../data/notes';
 import { useScreenNav } from '../../app/navigation';
-import { useProgress } from '../progress/progressStore';
 import { NotesTabs } from './NotesTabs';
 import styles from './LearningScreen.module.scss';
 
@@ -11,7 +10,6 @@ import styles from './LearningScreen.module.scss';
  *  TODO: экраны-подробности 02a–02c по ссылкам «Подробнее». */
 export function LearningScreen() {
   const { goBack } = useScreenNav();
-  const { completeStage } = useProgress();
   const navigate = useNavigate();
 
   return (
@@ -21,11 +19,11 @@ export function LearningScreen() {
       subtitle="Образовательный контент первого уровня"
       activeStages={1}
       stepLabel="Шаг 1 из 5 · Обучение"
-      // Цепочка конспекта: конспект → ЭПР → митохондрии → цитоскелет →
-      // атомарный состав → молекулярный состав → атлас клетки.
-      nextLabel="ЭПР"
+      // Цепочка конспекта повторяет порядок вкладок NotesTabs: конспект →
+      // структуры 01–13 → атомарный состав → молекулярный состав → итог.
+      nextLabel="Плазматическая мембрана"
       onBack={goBack}
-      onNext={() => navigate('/learning/er')}
+      onNext={() => navigate('/learning/structure/1')}
     >
       <div className={styles.notesView}>
         <NotesTabs />
@@ -68,15 +66,12 @@ export function LearningScreen() {
         <button
           type="button"
           className={styles.atlasLink}
-          onClick={() => {
-            completeStage(1);
-            navigate('/atlas');
-          }}
+          onClick={() => navigate('/atlas')}
         >
-          Атлас клетки · 12 структур и их функции →
+          Атлас клетки · 13 структур и их функции →
         </button>
 
-        <p className={styles.notesCaption}>Функции 12 структур — в атласе.</p>
+        <p className={styles.notesCaption}>Функции 13 структур — в атласе.</p>
       </div>
     </ScreenLayout>
   );

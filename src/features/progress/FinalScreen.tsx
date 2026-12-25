@@ -22,7 +22,7 @@ export function FinalScreen() {
         <div className={styles.heroText}>
           <h1 className={styles.heroTitle}>Задания завершены</h1>
           <p className={styles.heroCaption}>
-            Названия и функции 12 структур сопоставлены. Модель плазматической мембраны собрана.
+            Названия и функции 13 структур сопоставлены. Модель плазматической мембраны собрана.
           </p>
           <div className={styles.heroActions}>
             <Button onClick={() => navigate('/atlas')}>Открыть атлас</Button>

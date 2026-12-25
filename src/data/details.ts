@@ -78,8 +78,6 @@ export interface DetailPage {
   backLabel?: string;
   nextLabel?: string;
   nextTo?: string;
-  /** Этап маршрута, отмечаемый завершённым при переходе по nextTo. */
-  nextCompleteStage?: number;
 }
 
 export const detailPages: Record<string, DetailPage> = {
@@ -309,7 +307,5 @@ export const detailPages: Record<string, DetailPage> = {
     backTo: '/learning/atomic',
     nextLabel: 'К итогу',
     nextTo: '/learning/system',
-    // Конец цепочки конспекта: открываем атлас и отмечаем этап изученным.
-    nextCompleteStage: 1,
   },
 };

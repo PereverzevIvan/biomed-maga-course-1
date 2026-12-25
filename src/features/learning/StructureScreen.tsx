@@ -31,6 +31,7 @@ export function StructureScreen() {
       eyebrow={`Конспект / Структуры клетки · ${pad(structure.id)} из 13`}
       title={structure.name}
       subtitle={detail ? detail.subtitle : structure.func}
+      activeStages={1}
       footerNav
       backLabel="Назад"
       nextLabel={next ? 'Далее' : 'К атомарному составу'}

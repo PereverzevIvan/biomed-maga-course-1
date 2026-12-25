@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { Button } from '../../components/ui/Button/Button';
@@ -5,7 +6,11 @@ import { CellDiagram } from '../../components/illustrations/CellDiagram/CellDiag
 import { useScreenNav } from '../../app/navigation';
 import { useProgress } from '../progress/progressStore';
 import { TASK_STAGE_COUNT } from '../../data/stages';
+import { atlasStructures } from '../../data/atlas';
 import styles from './ResultsScreen.module.scss';
+
+// Число пар в задании «Сборка клетки» — по числу структур атласа.
+const TOTAL_STRUCTURES = atlasStructures.length;
 
 /** Экран «19 / Результаты»: реальные итоги заданий.
  *  Цифры берутся из хранилища прогресса (их фиксируют сами экраны
@@ -14,7 +19,15 @@ import styles from './ResultsScreen.module.scss';
 export function ResultsScreen() {
   const navigate = useNavigate();
   const { goBack, goNext } = useScreenNav();
-  const { quiz, lab, doneCount } = useProgress();
+  const { quiz, lab, doneCount, completeStage, completed } = useProgress();
+
+  // Этап 5 отмечается, когда пользователь побывал на странице проверки
+  // результатов, но только если завершены все предыдущие этапы.
+  useEffect(() => {
+    if ([1, 2, 3, 4].every((stage) => completed.includes(stage))) {
+      completeStage(5);
+    }
+  }, [completed, completeStage]);
 
   const levelDone = doneCount === TASK_STAGE_COUNT;
   const quizCorrect = quiz?.correct ?? 0;
@@ -23,16 +36,16 @@ export function ResultsScreen() {
 
   const stats = [
     {
-      score: quiz ? `${quizCorrect} / 12` : '— / 12',
+      score: quiz ? `${quizCorrect} / ${TOTAL_STRUCTURES}` : `— / ${TOTAL_STRUCTURES}`,
       title: 'Названия структур',
       caption: !quiz
         ? 'Задание не выполнено'
-        : quizCorrect === 12
+        : quizCorrect === TOTAL_STRUCTURES
           ? 'Все структуры определены'
-          : `Ошибочных пар: ${12 - quizCorrect}`,
+          : `Ошибочных пар: ${TOTAL_STRUCTURES - quizCorrect}`,
     },
     {
-      score: quiz ? `${firstTry} / 12` : '— / 12',
+      score: quiz ? `${firstTry} / ${TOTAL_STRUCTURES}` : `— / ${TOTAL_STRUCTURES}`,
       title: 'С первой проверки',
       caption: !quiz
         ? 'Задание не выполнено'
@@ -54,10 +67,10 @@ export function ResultsScreen() {
         label: 'Открыть атлас',
         to: '/atlas',
       }
-    : quiz && quizCorrect < 12
+    : quiz && quizCorrect < TOTAL_STRUCTURES
       ? {
           title: 'Исправь оставшиеся пары',
-          text: `В задании ещё ${12 - quizCorrect} пар(ы) не верны — вернись и исправь их.`,
+          text: `В задании ещё ${TOTAL_STRUCTURES - quizCorrect} пар(ы) не верны — вернись и исправь их.`,
           label: 'Повторить пары',
           to: '/quiz',
         }
@@ -80,7 +93,7 @@ export function ResultsScreen() {
       activeStages={5}
       stepLabel={
         quiz
-          ? `Проверка задания · ${quizCorrect} / 12 верно`
+          ? `Проверка задания · ${quizCorrect} / ${TOTAL_STRUCTURES} верно`
           : 'Задания ещё не выполнены'
       }
       nextLabel="Завершить уровень"
@@ -93,7 +106,7 @@ export function ResultsScreen() {
             {levelDone ? 'УРОВЕНЬ ЗАВЕРШЁН' : 'УРОВЕНЬ НЕ ЗАВЕРШЁН'}
           </p>
           <h2 className={styles.bannerTitle}>
-            {levelDone ? '12 структур животной клетки' : `Завершено этапов: ${doneCount} из 5`}
+            {levelDone ? '13 структур животной клетки' : `Завершено этапов: ${doneCount} из 5`}
           </h2>
           <p className={styles.bannerCaption}>
             {levelDone

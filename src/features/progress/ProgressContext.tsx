@@ -7,6 +7,7 @@ import {
   markCompleted,
   recordLab as recordLabState,
   recordQuizCheck as recordQuizCheckState,
+  reset as resetState,
   save,
   trackPath,
   type ProgressState,
@@ -62,6 +63,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setState((prev) => recordQuizCheckState(prev, correct)),
     recordLab: (stagesDone: number, done: boolean) =>
       setState((prev) => recordLabState(prev, stagesDone, done)),
+    resetProgress: () => {
+      resetState();
+      setState(load());
+    },
   };
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
