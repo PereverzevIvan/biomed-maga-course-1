@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import cytoSchemaUrl from '../../components/illustrations/CytoskeletonSchema/cyto-schema.svg';
+import { NotesTabs } from './NotesTabs';
 
 const grid: CSSProperties = {
   display: 'grid',
@@ -36,6 +37,8 @@ export function CytoskeletonScreen() {
       onBack={() => navigate('/learning/structure/11')}
       onNext={() => navigate('/learning/structure/13')}
     >
+      <NotesTabs />
+
       <div style={grid}>
         <img
           src={cytoSchemaUrl}

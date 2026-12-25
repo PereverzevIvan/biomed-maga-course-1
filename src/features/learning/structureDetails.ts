@@ -8,6 +8,7 @@ import centrosome09 from '../../components/illustrations/StructurePanels/centros
 import golgi10 from '../../components/illustrations/StructurePanels/golgi-10.svg';
 import lysosomes11 from '../../components/illustrations/StructurePanels/lysosomes-11.svg';
 import vesicles13 from '../../components/illustrations/StructurePanels/vesicles-13.svg';
+import mitochondria07 from '../../components/illustrations/StructurePanels/mitochondria-07.svg';
 
 // Bogатое содержимое экранов структур (макеты папки «Конспект/» уровня 1).
 // Ключ — id структуры (как в атласе). Заполняется по мере разбора макетов.
@@ -105,6 +106,20 @@ export const structureDetails: Record<string, StructureDetail> = {
       {
         title: 'Где находится и с чем связано',
         text: 'Работают свободно в цитозоле или временно связываются с наружной ядерной мембраной и шероховатым ЭПР со стороны цитоплазмы.',
+      },
+    ],
+  },
+  '7': {
+    subtitle: 'Митохондрии обеспечивают образование значительной части АТФ при клеточном дыхании.',
+    panelImage: mitochondria07,
+    cards: [
+      {
+        title: 'Строение и функции',
+        text: 'Наружная мембрана окружает митохондрию, а внутренняя образует складки — кристы. На внутренней мембране при клеточном дыхании образуется значительная часть АТФ.',
+      },
+      {
+        title: 'Где находятся',
+        text: 'Митохондрии располагаются в цитоплазме. Их число и распределение связаны с потребностью клетки в энергии. Внутренняя полость называется матриксом.',
       },
     ],
   },

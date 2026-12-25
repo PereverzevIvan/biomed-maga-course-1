@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { ErSchema } from '../../components/illustrations/ErSchema/ErSchema';
+import { NotesTabs } from './NotesTabs';
 
 const grid: CSSProperties = {
   display: 'grid',
@@ -36,6 +37,8 @@ export function ErScreen() {
       onBack={() => navigate('/learning/structure/4')}
       onNext={() => navigate('/learning/structure/6')}
     >
+      <NotesTabs />
+
       <div style={grid}>
         <section style={card}>
           <ErSchema />

@@ -2,6 +2,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
 import { atlasStructures } from '../../data/atlas';
 import { structureDetails } from './structureDetails';
+import { NotesTabs } from './NotesTabs';
 
 // Единая линия структур клетки: 01 → 13 (порядок атласа).
 const ORDER = atlasStructures.map((structure) => String(structure.id));
@@ -36,6 +37,8 @@ export function StructureScreen() {
       onBack={() => navigate(prev ? `/learning/structure/${prev}` : '/learning/levels')}
       onNext={() => navigate(next ? `/learning/structure/${next}` : '/learning/atomic')}
     >
+      <NotesTabs />
+
       {detail ? (
         <div
           style={{

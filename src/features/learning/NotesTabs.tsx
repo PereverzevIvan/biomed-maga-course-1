@@ -1,4 +1,5 @@
 import { useLocation, useNavigate } from 'react-router-dom';
+import { atlasStructures } from '../../data/atlas';
 import styles from './NotesTabs.module.scss';
 
 export interface NotesTab {
@@ -8,17 +9,19 @@ export interface NotesTab {
   view?: 'notes';
 }
 
-/** Страницы конспекта: основной конспект и подробности 02a–02e. */
+// Единая навигация теоретических материалов: сначала конспект, затем все
+// структурные элементы клетки (01–13), в конце атомарный и молекулярный составы.
 const NOTES_TABS: NotesTab[] = [
   { label: 'Конспект', path: '/learning', view: 'notes' },
-  { label: 'ЭПР', path: '/learning/er' },
-  { label: 'Митохондрии', path: '/learning/mitochondria' },
-  { label: 'Цитоскелет', path: '/learning/cytoskeleton' },
+  ...atlasStructures.map((structure) => ({
+    label: structure.name,
+    path: `/learning/structure/${structure.id}`,
+  })),
   { label: 'Атомарный состав', path: '/learning/atomic' },
   { label: 'Молекулярный состав', path: '/learning/molecular' },
 ];
 
-/** Переключатель страниц конспекта: активная вкладка = текущая страница. */
+/** Переключатель теоретических материалов: активная вкладка = текущая страница. */
 export function NotesTabs() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
