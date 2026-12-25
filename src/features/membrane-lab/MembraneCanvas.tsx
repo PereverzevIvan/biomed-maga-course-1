@@ -26,6 +26,8 @@ export interface MembraneCanvasProps {
   wrongProteinSlots: Set<number>;
   /** Выбранная в каталоге деталь этапа 2 — её слот подсвечивается. */
   selectedProtein: number | null;
+  /** Разрешено ли взаимодействие с установленными белками (только этап 2 до проверки). */
+  proteinsInteractive: boolean;
   /** Размещённый холестерин / углеводные цепи. */
   cholesterol: boolean[];
   selectedCholesterol: number | null;
@@ -43,6 +45,7 @@ export function MembraneCanvas({
   placedProteins,
   wrongProteinSlots,
   selectedProtein,
+  proteinsInteractive,
   cholesterol,
   selectedCholesterol,
   chains,
@@ -68,7 +71,11 @@ export function MembraneCanvas({
           const placed = MEMBRANE_PROTEINS[placedIndex];
           const wrong = wrongProteinSlots.has(slot);
           return (
-            <g key={slotPart.id} className={styles.placedClickable} onClick={() => onRemoveProtein(slot)}>
+            <g
+              key={slotPart.id}
+              className={proteinsInteractive ? styles.placedClickable : undefined}
+              onClick={proteinsInteractive ? () => onRemoveProtein(slot) : undefined}
+            >
               <image href={PROTEIN_URLS[placed.id]} x={x} y={y} width={w} height={h} />
               {wrong && <rect className={styles.slotError} x={x - 4} y={y - 4} width={w + 8} height={h + 8} rx={10} />}
               {slotPart.callout && (

@@ -136,6 +136,9 @@ export function MembraneLabScreen() {
 
   const bilayerDone = check === 'success';
   const proteinsDone = proteinCheck === 'success';
+  // Белки интерактивны только на этапе 2 до успешной проверки:
+  // на следующих этапах собранная мембрана остаётся нетронутой.
+  const proteinsInteractive = stage === 2 && !proteinsDone;
   const placedProteinCount = placedProteins.filter((part) => part !== null).length;
   const allProteinsPlaced = placedProteinCount === MEMBRANE_PROTEINS.length;
   const cholesterolDone = cholesterol.every(Boolean);
@@ -150,10 +153,10 @@ export function MembraneLabScreen() {
     setWrongKeys(new Set());
   };
 
-  /** «Добавить бислой» — оба ряда сразу в правильной ориентации. */
+  /** «Добавить бислой» — по одному ряду за нажатие: сначала наружный, затем внутренний. */
   const addBilayer = () => {
-    setOuterHeadUp(correctRow(true));
-    setInnerHeadUp(correctRow(false));
+    if (outerHeadUp === null) setOuterHeadUp(correctRow(true));
+    else if (innerHeadUp === null) setInnerHeadUp(correctRow(false));
     setCheck('idle');
     setWrongKeys(new Set());
   };
@@ -335,6 +338,7 @@ export function MembraneLabScreen() {
                   placedProteins={placedProteins}
                   wrongProteinSlots={wrongProteinSlots}
                   selectedProtein={selectedProtein}
+                  proteinsInteractive={proteinsInteractive}
                   cholesterol={cholesterol}
                   selectedCholesterol={selectedCholesterol}
                   chains={chains}
@@ -375,12 +379,15 @@ export function MembraneLabScreen() {
                     </button>
                   </div>
                   <p className={styles.sideHint}>
-                    Клик по слоту добавляет слой пачками в текущей ориентации, повторный клик заменяет
-                    слой. Клик по фосфолипиду переворачивает его по одному.
+                    Кнопка «Добавить бислой» добавляет по одному слою за нажатие: сначала наружный,
+                    затем внутренний. Клик по слоту добавляет тот же слой в текущей ориентации детали,
+                    повторный клик заменяет слой. Клик по фосфолипиду переворачивает его по одному.
                   </p>
-                  <Button variant="teal" onClick={addBilayer}>
-                    Добавить бислой
-                  </Button>
+                  {(outerHeadUp === null || innerHeadUp === null) && (
+                    <Button variant="teal" onClick={addBilayer}>
+                      Добавить бислой
+                    </Button>
+                  )}
                   {outerHeadUp !== null && innerHeadUp !== null && (
                     <Button onClick={checkBilayer}>Проверить ориентацию</Button>
                   )}
@@ -594,6 +601,7 @@ export function MembraneLabScreen() {
               placedProteins={MEMBRANE_PROTEINS.map((_, index) => index)}
               wrongProteinSlots={new Set()}
               selectedProtein={null}
+              proteinsInteractive={false}
               cholesterol={Array(MEMBRANE_CHOLESTEROL_IDS.length).fill(true)}
               selectedCholesterol={null}
               chains={Array(MEMBRANE_CHAINS_IDS.length).fill(true)}
