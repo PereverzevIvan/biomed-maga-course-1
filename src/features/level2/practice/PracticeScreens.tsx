@@ -104,7 +104,9 @@ export function ExperimentScreen() {
 
   <div
     className={`${styles.cargo} ${
-      state === 'running' &&
+      // Везикула едет к мембране и остаётся там до конца наблюдения
+      // (state !== 'ready'), кроме опытов с выключенным параметром.
+      state !== 'ready' &&
       !(index === 1 && disabled) &&
       !(index === 2 && disabled) &&
       !(index === 3 && disabled)

@@ -30,7 +30,7 @@ export function FooterNav({
 
       {stepLabel && <span className={styles.step}>{stepLabel}</span>}
 
-      <Button variant="primary" onClick={onNext} disabled={nextDisabled}>
+      <Button variant="primary" onClick={onNext} disabled={nextDisabled || !onNext}>
         {nextLabel} →
       </Button>
     </footer>
