@@ -11,6 +11,8 @@ import pore from '../../../components/illustrations/notes/nuclear-pore-export.sv
 import ribosome from '../figma-assets/9b9ca0046459ebb2.svg';
 import vesicle from '../figma-assets/2212378c011cacb4.svg';
 import golgi from '../figma-assets/2315f554ce98b842.svg';
+import atp from '../figma-assets/atp.svg';
+import motorprotein from '../figma-assets/motor-protein.svg';
 import styles from './PracticeScreens.module.scss';
 
 const phases = ['Синтез белка','Обработка в ЭПР','Транспорт из ЭПР','Аппарат Гольджи','Везикула','Экзоцитоз'];
@@ -85,13 +87,51 @@ export function ExperimentScreen() {
       <section className={styles.field}>
         <h2>{final?'Сравни результаты четырёх опытов':`Опыт ${index+1} из 4 · ${experiments[index][0]}`}</h2>
         {final?<div className={styles.experimentTable}>{experiments.map(([name,result],i)=><div key={name}><strong>0{i+1} · {name}</strong><p>{result}</p></div>)}</div>:<>
-          <div className={styles.model} aria-label="Упрощённая модель транспорта везикулы">
-            <span className={styles.start}>Старт</span><span className={styles.end}>К мембране</span>
-            <div className={styles.membrane}><span>Плазматическая мембрана</span></div>
-            <div className={`${styles.microtubule} ${index===1&&disabled?styles.hiddenTrack:''}`}><span>Микротрубочка</span></div>
-            <div className={`${styles.cargo} ${index===0&&state!=='ready'?styles.moving:''}`}><img src={vesicle} alt="Секреторная везикула"/>{!(index===2&&disabled)&&<span className={styles.motor}>Моторный белок</span>}</div>
-            <span className={styles.energy}>{index===3&&disabled?'АТФ недоступна':'АТФ'}</span>
-          </div>
+          
+<div className={styles.model} aria-label="Упрощённая модель транспорта везикулы">
+  <span className={styles.start}>Старт</span>
+  <span className={styles.end}>К мембране</span>
+
+  <div className={styles.membrane}>
+    <span>Плазматическая мембрана</span>
+  </div>
+
+  <div
+    className={`${styles.microtubule} ${
+      index === 1 && disabled ? styles.hiddenTrack : ''
+    }`}
+  />
+
+  <div
+    className={`${styles.cargo} ${
+      state === 'running' &&
+      !(index === 1 && disabled) &&
+      !(index === 2 && disabled) &&
+      !(index === 3 && disabled)
+        ? styles.moving
+        : ''
+    }`}
+  >
+    <img src={vesicle} alt="Секреторная везикула" />
+
+    {!(index === 2 && disabled) && (
+      <img
+        className={styles.motorImage}
+        src={motorprotein}
+        alt="Моторный белок кинезин"
+      />
+    )}
+
+    <img
+      className={`${styles.atpImage} ${
+        index === 3 && disabled ? styles.atpInactive : ''
+      }`}
+      src={atp}
+      alt="Молекула АТФ"
+    />
+  </div>
+</div>
+
           <div className={styles.switches}>{parameters.map((param,i)=><button key={param} type="button" disabled={index!==i+1||state!=='ready'} aria-pressed={!(index===i+1&&disabled)} onClick={()=>setDisabled(v=>!v)}><b>{param}</b><span>{index===i+1&&disabled?'ВЫКЛ':'ВКЛ'}</span><small>{index===i+1?'Измени условие':'Фиксированное условие'}</small></button>)}</div>
           <p aria-live="polite">{state==='running'?'Наблюдай за перемещением везикулы…':state==='observed'?experiments[index][1]:index===0?'Все условия выполнены. Запусти контрольный опыт.':`Отключи только параметр «${parameters[index-1]}».`}</p>
           <small>Один механизм транспорта · схема не в масштабе</small>
@@ -134,15 +174,15 @@ const pointData=[
 // Позиции букв на схеме клетки (cell.svg): каждая буква стоит на своей
 // органелле — проценты от размеров изображения.
 const ROUTE_COORDS: Record<string, { left: string; top: string }> = {
-  D: { left: '28%', top: '46%' }, // рибосомы
-  H: { left: '35%', top: '82%' }, // шероховатый ЭПР
-  B: { left: '65%', top: '43%' }, // транспортная везикула
-  I: { left: '77%', top: '41%' }, // аппарат Гольджи
-  A: { left: '91%', top: '40%' }, // секреторная везикула
-  G: { left: '50%', top: '4%' }, // плазматическая мембрана
-  F: { left: '9%', top: '47%' }, // митохондрия
-  C: { left: '36%', top: '64%' }, // ядрышко
-  E: { left: '32%', top: '29%' }, // лизосома
+  D: { left: '28%', top: '48%' }, // рибосомы
+  H: { left: '50%', top: '89%' }, // шероховатый ЭПР
+  B: { left: '50%', top: '43%' }, // транспортная везикула
+  I: { left: '67%', top: '41%' }, // аппарат Гольджи
+  A: { left: '75%', top: '60%' }, // секреторная везикула
+  G: { left: '50%', top: '3%' }, // плазматическая мембрана
+  F: { left: '23%', top: '47%' }, // митохондрия
+  C: { left: '40%', top: '64%' }, // ядрышко
+  E: { left: '75%', top: '39%' }, // лизосома
 };
 const coords=pointData.map(p=>ROUTE_COORDS[p.letter]);
 function RouteMap({route,onChoose,wrongAt}:{route:number[];onChoose?:(i:number)=>void;wrongAt?:number}) {
@@ -251,7 +291,6 @@ function SimulationView({i}:{i:number}){
     </section>
     <aside className={styles.dark}>
       <h2>{process.title}</h2>
-      <img key={step} className={styles.simArt} src={process.image} alt={process.title}/>
       <div className={styles.simDots} aria-hidden="true">{process.states.map((_,k)=><span key={k} className={k<=step?styles.simDotOn:styles.simDot}/>)}</div>
       <p className={styles.simCaption} aria-live="polite">
         {step<0
