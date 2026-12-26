@@ -27,9 +27,9 @@ export function LevelsScreen() {
       activeStages={1}
       footerNav
       backLabel="К молекулам"
-      nextLabel="К структурам"
+      nextLabel="К итогу"
       onBack={() => navigate('/learning/molecular')}
-      onNext={() => navigate('/learning/structure/1')}
+      onNext={() => navigate('/learning/system')}
     >
       <div className={styles.grid}>
         <div className={styles.levels}>

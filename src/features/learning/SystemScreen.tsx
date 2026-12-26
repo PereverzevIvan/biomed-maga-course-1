@@ -63,9 +63,9 @@ export function SystemScreen() {
       subtitle="Проследите путь секретируемого белка: каждая структура выполняет свою часть работы."
       activeStages={1}
       footerNav
-      backLabel="К списку структур"
+      backLabel="К уровням"
       nextLabel="Открыть атлас"
-      onBack={() => navigate('/learning/molecular')}
+      onBack={() => navigate('/learning/levels')}
       onNext={() => navigate('/atlas')}
     >
       <div style={gridStyle}>

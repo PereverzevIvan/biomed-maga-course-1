@@ -1,8 +1,31 @@
 import type { CSSProperties } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ScreenLayout } from '../../components/layout/ScreenLayout/ScreenLayout';
-import cytoSchemaUrl from '../../components/illustrations/CytoskeletonSchema/cyto-schema.svg';
+import cytoCellUrl from '../../components/illustrations/CytoskeletonSchema/cyto-cell.svg';
+import cytoActinUrl from '../../components/illustrations/CytoskeletonSchema/cyto-actin.svg';
+import cytoIntermediateUrl from '../../components/illustrations/CytoskeletonSchema/cyto-intermediate.svg';
+import cytoMicrotubuleUrl from '../../components/illustrations/CytoskeletonSchema/cyto-microtubule.svg';
 import { NotesTabs } from './NotesTabs';
+import styles from './CytoskeletonScreen.module.scss';
+
+// Легенда компонентов цитоскелета: название, размер и увеличенное изображение.
+const cytoComponents = [
+  {
+    title: 'Актиновые микрофиламенты',
+    size: '≈6–7 нм · движение, изменение формы',
+    img: cytoActinUrl,
+  },
+  {
+    title: 'Промежуточные филаменты',
+    size: '≈10 нм · механическая прочность',
+    img: cytoIntermediateUrl,
+  },
+  {
+    title: 'Микротрубочки',
+    size: '≈24–25 нм · транспорт и деление',
+    img: cytoMicrotubuleUrl,
+  },
+];
 
 const grid: CSSProperties = {
   display: 'grid',
@@ -20,7 +43,8 @@ const card: CSSProperties = {
 
 const cardTitle: CSSProperties = { margin: '0 0 10px', fontSize: 18, color: '#0c4354' };
 
-/** Экран «02c / Цитоскелет» уровня 1: панель нитей из макета + карточки справа. */
+/** Экран «02c / Цитоскелет» уровня 1: карточка схемы с легендой компонентов
+ *  (макет 02c) + карточки «Строение и функции» и «Где находится» справа. */
 export function CytoskeletonScreen() {
   const navigate = useNavigate();
 
@@ -41,11 +65,34 @@ export function CytoskeletonScreen() {
       <NotesTabs />
 
       <div style={grid}>
-        <img
-          src={cytoSchemaUrl}
-          alt="Белковые нити и трубочки цитоскелета"
-          style={{ width: '100%', height: 'auto' }}
-        />
+        <section className={styles.schemaCard}>
+          <div className={styles.schemaRow}>
+            <div>
+              <img
+                className={styles.schemaImg}
+                src={cytoCellUrl}
+                alt="Клетка с цитоскелетом: белковые нити и трубочки"
+              />
+              <p className={styles.schemaCaption}>
+                Размер и расположение органелл не соблюдены в масштабе.
+              </p>
+            </div>
+
+            <div className={styles.legend}>
+              {cytoComponents.map((component) => (
+                <div key={component.title}>
+                  <h3 className={styles.legendTitle}>{component.title}</h3>
+                  <p className={styles.legendSize}>{component.size}</p>
+                  <img className={styles.legendImg} src={component.img} alt={component.title} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <p className={styles.banner}>
+            Поддерживает форму клетки и образует пути для движения грузов внутри неё.
+          </p>
+        </section>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <section style={card}>

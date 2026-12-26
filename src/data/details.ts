@@ -305,7 +305,7 @@ export const detailPages: Record<string, DetailPage> = {
     ],
     backLabel: 'Атомарный состав',
     backTo: '/learning/atomic',
-    nextLabel: 'К итогу',
-    nextTo: '/learning/system',
+    nextLabel: 'К уровням',
+    nextTo: '/learning/levels',
   },
 };

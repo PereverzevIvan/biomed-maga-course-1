@@ -1,0 +1,77 @@
+@use '../../styles/tokens' as *;
+
+// Карточка «Подробная схема» из макета 02c: клетка с цитоскелетом,
+// легенда трёх компонентов в увеличении и бирюзовый баннер внизу.
+.schemaCard {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #cedfdc;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 4px 5px #0a404d1f;
+}
+
+.schemaRow {
+  display: grid;
+  grid-template-columns: minmax(0, 368px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.schemaImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.schemaCaption {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 16px;
+  color: #52717a;
+}
+
+// Легенда компонентов: название, размер и увеличенное изображение нити.
+.legend {
+  display: grid;
+  gap: 18px;
+}
+
+.legendTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #174f60;
+}
+
+.legendSize {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  line-height: 16px;
+  color: #174f60;
+}
+
+.legendImg {
+  display: block;
+  width: 100%;
+  max-width: 286px;
+  height: auto;
+}
+
+.banner {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #d5efeb;
+  font-size: 16px;
+  line-height: 20px;
+  color: #174f60;
+}
+
+@media (max-width: 900px) {
+  .schemaRow {
+    grid-template-columns: 1fr;
+  }
+}
