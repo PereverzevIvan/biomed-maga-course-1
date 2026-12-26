@@ -10,6 +10,7 @@ export interface FooterNavProps {
   nextLabel?: string;
   onBack?: () => void;
   onNext?: () => void;
+  nextDisabled?: boolean;
 }
 
 /** Нижняя навигация экрана: «← Назад», подпись шага, кнопка продолжения. */
@@ -19,6 +20,7 @@ export function FooterNav({
   nextLabel = 'Продолжить',
   onBack,
   onNext,
+  nextDisabled,
 }: FooterNavProps) {
   return (
     <footer className={styles.footer}>
@@ -28,7 +30,7 @@ export function FooterNav({
 
       {stepLabel && <span className={styles.step}>{stepLabel}</span>}
 
-      <Button variant="primary" onClick={onNext} disabled={!onNext}>
+      <Button variant="primary" onClick={onNext} disabled={nextDisabled}>
         {nextLabel} →
       </Button>
     </footer>

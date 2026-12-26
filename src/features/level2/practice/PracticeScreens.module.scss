@@ -78,3 +78,54 @@
 .pathCurrent {border-color:#159cb0;box-shadow:0 0 0 2px rgba(21,156,176,0.25);}
 @media(max-width:900px){.split{grid-template-columns:1fr}.chips,.introGrid{grid-template-columns:repeat(2,1fr)}.field{min-height:0}.legend{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.cargo{transition:none}}
+/* Изображения внутри модели транспорта */
+.cargo {
+  position: absolute;
+  top: 65px;
+  left: 8%;
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  transition: left 1.6s ease;
+}
+
+.cargo img {
+  display: block;
+  object-fit: contain;
+}
+
+.cargo > img:first-child {
+  width: 100px;
+  height: 100px;
+}
+
+/* Ножка моторного белка */
+.cargo .motorImage {
+  width: 75px;
+  height: 75px;
+  margin-top: -40px;
+  z-index: 2;
+}
+
+/* Молекула АТФ */
+.cargo .atpImage {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  top: 35px;
+  right: 40px;
+  z-index: 3;
+  opacity: 1;
+  visibility: visible;
+}
+
+.cargo .atpInactive {
+  opacity: 0.25;
+  filter: grayscale(1);
+}
+
+.moving {
+  left: 72%;
+}

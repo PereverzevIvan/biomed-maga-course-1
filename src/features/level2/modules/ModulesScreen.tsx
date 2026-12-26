@@ -25,6 +25,7 @@ export function ModulesScreen() {
       title="Лаборатория"
       subtitle="Шесть этапов секреторного пути. Изучи процесс, затем воспроизведи его в лабораторной."
       footerNav
+      nextDisabled={true}
       onBack={() => navigate('/level2')}
       // После всех модулей цепочка ведёт к вступлению и симуляции пути белка.
       onNext={() => navigate(nextModule ? nextModule.to : '/level2/introduction/1')}

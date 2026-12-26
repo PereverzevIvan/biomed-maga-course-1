@@ -31,6 +31,7 @@ export interface ScreenLayoutProps {
   nextLabel?: string;
   onBack?: () => void;
   onNext?: () => void;
+  nextDisabled?: boolean;
   /** Подпись в нижней строке без кнопок (экран «00 / Старт»). */
   footerNote?: string;
   children?: ReactNode;
@@ -54,6 +55,7 @@ export function ScreenLayout({
   nextLabel,
   onBack,
   onNext,
+  nextDisabled,
   footerNote,
   children,
 }: ScreenLayoutProps) {
@@ -82,6 +84,7 @@ export function ScreenLayout({
             nextLabel={nextLabel}
             onBack={onBack}
             onNext={onNext}
+            nextDisabled={nextDisabled}
           />
         ) : (
           footerNote && <footer className={styles.noteFooter}>{footerNote}</footer>
